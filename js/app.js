@@ -398,3 +398,14 @@ function siguientePregunta() {
     document.getElementById('btn-siguiente').style.display = 'none';
   }
 }
+
+// ==========================================
+// 4. FRASES INTERACTIVAS (UN DÍA EN CLASE)
+// ==========================================
+function mostrarPista(idCaja, textoHtml) {
+  const caja = document.getElementById(idCaja);
+  if (caja) {
+    caja.innerHTML = textoHtml;
+    caja.style.display = 'block';
+  }
+}
