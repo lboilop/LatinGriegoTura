@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latín 4.º ESO · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body onload="iniciarModuloEjercicios('eso4')">
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo">
+        <a href="index.html">Departamento de Latín y Griego</a>
+        <span>IES Turaniana · Roquetas de Mar</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="eso4.html" class="activo">Latín 4.º ESO</a></li>
+          <li><a href="bach1.html">1.º Bachillerato</a></li>
+          <li><a href="bach2.html">2.º Bachillerato</a></li>
+          <li><a href="pau.html">Selectividad (PAU)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan"><a href="index.html">Inicio</a> › Latín 4.º ESO</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)">A+</button>
+        <button class="btn-acc" onclick="leerTexto()">🔊 Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>Latín 4.º ESO</h1>
+    <p>Materiales curriculares, cuadernillos de iniciación a la lengua latina, cultura romana y ejercicios autocorregibles.</p>
+  </section>
+
+  <main id="contenido-principal">
+    <section>
+      <h2>Saberes básicos y criterios de evaluación (4.º ESO)</h2>
+      <div class="bloque-saberes">
+        <h3>Bloques de aprendizaje del curso</h3>
+        <ul>
+          <li><strong>El presente del pasado:</strong> Abecedario latino, pronunciación clásica y eclesiástica, y las lenguas romances.</li>
+          <li><strong>Morfología básica:</strong> Flexión nominal (1.ª, 2.ª y 3.ª declinaciones), adjetivos de 1.ª clase y sistema verbal de infectum (presente, imperfecto y futuro de indicativo + <em>sum</em>).</li>
+          <li><strong>Sintaxis oracional:</strong> Concordancia sujeto-verbo, funciones de los casos sin preposición y sintagmas preposicionales básicos.</li>
+          <li><strong>Civilización romana:</strong> Monarquía, República e Imperio; la familia, la educación, el ocio y la Hispania romana.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Materiales y cuadernillos descargables</h2>
+      <div class="tarjeta">
+        <div class="tarjeta-cuerpo">
+          <ul class="lista-recursos">
+            <li><span>Tema 1-3: Cuadernillo de 1.ª y 2.ª declinación + Verbo SUM</span><a href="descargas/4eso-declinaciones.pdf" class="btn-descarga" download>Descargar PDF</a></li>
+            <li><span>Tema 4-6: La 3.ª declinación y tiempos de infectum</span><a href="descargas/4eso-tercera-declinacion.pdf" class="btn-descarga" download>Descargar PDF</a></li>
+            <li><span>Cuaderno de lectura y traducción gradual (Fábulas y mitología)</span><a href="descargas/4eso-textos-graduales.docx" class="btn-descarga" download>Descargar Word</a></li>
+            <li><span>Dossier de Cultura Romana e Hispania</span><a href="descargas/4eso-cultura-romana.pdf" class="btn-descarga" download>Descargar PDF</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ejercicios interactivos de 4.º ESO</h2>
+      <div class="panel-practica">
+        <div class="bloques-nav">
+          <button class="bloque-btn activo" id="btn-blq-morfologia" onclick="cambiarBloque('morfologia')">Morfología</button>
+          <button class="bloque-btn" id="btn-blq-sintaxis" onclick="cambiarBloque('sintaxis')">Sintaxis y Oraciones</button>
+          <button class="bloque-btn" id="btn-blq-etimologia" onclick="cambiarBloque('etimologia')">Etimología y Evolución</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem; font-weight:600; color:var(--texto-suave);">
+          <span id="indicador-progreso"></span>
+          <span id="indicador-puntuacion"></span>
+        </div>
+        <div class="pregunta-card">
+          <div class="enunciado" id="texto-pregunta"></div>
+          <div class="opciones-lista" id="lista-opciones"></div>
+          <div class="explicacion-box" id="caja-explicacion"></div>
+        </div>
+        <button class="btn-principal" id="btn-siguiente" onclick="siguientePregunta()" style="display:none;">Siguiente →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><h4>IES Turaniana</h4><p>Departamento de Latín y Griego · Roquetas de Mar</p></div>
+      <div><h4>Cursos</h4><p><a href="index.html">Inicio</a> · <a href="bach1.html">1.º Bachillerato</a> · <a href="bach2.html">2.º Bachillerato</a> · <a href="pau.html">PAU</a></p></div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

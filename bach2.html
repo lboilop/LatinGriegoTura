@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2.º Bachillerato · Latín II y Griego II · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body onload="iniciarModuloEjercicios('bach2')">
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo">
+        <a href="index.html">Departamento de Latín y Griego</a>
+        <span>IES Turaniana · Roquetas de Mar</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="eso4.html">Latín 4.º ESO</a></li>
+          <li><a href="bach1.html">1.º Bachillerato</a></li>
+          <li><a href="bach2.html" class="activo">2.º Bachillerato</a></li>
+          <li><a href="pau.html">Selectividad (PAU)</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan"><a href="index.html">Inicio</a> › 2.º Bachillerato (Latín II y Griego II)</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)">A+</button>
+        <button class="btn-acc" onclick="leerTexto()">🔊 Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>2.º Bachillerato: Latín II y Griego II</h1>
+    <p>Sintaxis de la oración compuesta, morfología verbal completa, bloques de literatura clásica y práctica intensiva de traducción.</p>
+  </section>
+
+  <main id="contenido-principal">
+    <section>
+      <h2>Materiales curriculares por asignatura</h2>
+      <div class="grid-cards">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Latín II</span>
+            <h3>Bloques del curso</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Verbos deponentes e irregulares, infinitivos, participios, ablativo absoluto, gerundio y gerundivo, valores de <em>ut, cum, quod, ne</em>, evolución fonética y géneros literarios.</p>
+            <ul class="lista-recursos">
+              <li><span>Sintaxis de la oración compuesta en Latín II</span><a href="descargas/2bach-latin2-sintaxis.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Dossier de evolución fonética y dobletes</span><a href="descargas/2bach-latin2-fonetica.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Temario completo de Literatura Latina</span><a href="descargas/2bach-latin2-literatura.docx" class="btn-descarga" download>Word</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Griego II</span>
+            <h3>Bloques del curso</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Aoristos sigmáticos, temáticos y radicales; perfecto, voz pasiva, modos subjuntivo y optativo, participios concertados y genitivo absoluto, y géneros literarios griegos.</p>
+            <ul class="lista-recursos">
+              <li><span>Morfología verbal y sintaxis de Griego II</span><a href="descargas/2bach-griego2-sintaxis.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Los étimos griegos oficiales y prefijos/sufijos</span><a href="descargas/2bach-griego2-etimos.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Temario completo de Literatura Griega</span><a href="descargas/2bach-griego2-literatura.docx" class="btn-descarga" download>Word</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ejercicios interactivos de 2.º Bachillerato</h2>
+      <div class="panel-practica">
+        <div class="bloques-nav">
+          <button class="bloque-btn activo" id="btn-blq-morfologia" onclick="cambiarBloque('morfologia')">Morfología</button>
+          <button class="bloque-btn" id="btn-blq-sintaxis" onclick="cambiarBloque('sintaxis')">Sintaxis y Oraciones</button>
+          <button class="bloque-btn" id="btn-blq-etimologia" onclick="cambiarBloque('etimologia')">Etimología y Fonética</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem; font-weight:600; color:var(--texto-suave);">
+          <span id="indicador-progreso"></span>
+          <span id="indicador-puntuacion"></span>
+        </div>
+        <div class="pregunta-card">
+          <div class="enunciado" id="texto-pregunta"></div>
+          <div class="opciones-lista" id="lista-opciones"></div>
+          <div class="explicacion-box" id="caja-explicacion"></div>
+        </div>
+        <button class="btn-principal" id="btn-siguiente" onclick="siguientePregunta()" style="display:none;">Siguiente →</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><h4>IES Turaniana</h4><p>Departamento de Latín y Griego · Roquetas de Mar</p></div>
+      <div><h4>Acceso</h4><p><a href="pau.html">Ir a la sección especial de Selectividad (PAU) →</a></p></div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
