@@ -152,7 +152,112 @@
             <a href="bach2.html" class="btn-principal" style="margin-top: 1.2rem;">Ir a 2.º Bachillerato</a>
           </div>
         </article>
+<!-- SECCIÓN: ¿CÓMO ES UNA CLASE DE LATÍN Y GRIEGO? -->
+    <section id="un-dia-en-clase">
+      <h2>¿Cómo es una clase en nuestro departamento?</h2>
+      <p style="margin-bottom: 1.5rem; color: var(--texto-suave);">
+        Si nunca has estudiado Latín ni Griego, es normal que te preguntes qué hacemos exactamente en el aula. No se trata de memorizar listas interminables: nuestras sesiones combinan <strong>descubrimiento lingüístico, cultura clásica y retos prácticos</strong>.
+      </p>
 
+      <!-- 4 FASES DE LA SESIÓN -->
+      <div class="grid-cards" style="margin-bottom: 2rem;">
+        
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Fase 1 · Conexión</span>
+            <h3>🔍 1. La palabra del día</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Empezamos explorando una palabra latina o griega en la pizarra y tirando del hilo hasta llegar a tu vocabulario diario: por ejemplo, cómo de <em>lux, lucis</em> nacen <strong>luz, lucero, lúcido o elucubrar</strong>, o cómo <em>βίος</em> (vida) explica <strong>biología, biografía o microbio</strong>.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Fase 2 · Mecánica</span>
+            <h3>🧩 2. Desmontamos el código</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>El latín y el griego funcionan como un juego de construcción: las terminaciones nos dan pistas sobre quién realiza la acción y quién la recibe. Aprendemos a leer en voz alta (¡se pronuncia casi igual que se escribe!) y a identificar esas piezas paso a paso.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Fase 3 · Traducción</span>
+            <h3>📜 3. Textos con historia</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Traducimos juntos frases y relatos breves, desde anécdotas de la vida cotidiana en Roma hasta fábulas de Esopo o pasajes mitológicos. Cada texto es un pequeño misterio que resolvemos en equipo antes de pasar al siguiente nivel.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Fase 4 · Contexto y taller</span>
+            <h3>🏛️ 4. Más allá del papel</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Detrás de cada texto hay un mito, un edificio, un juego olímpico o un yacimiento cercano como nuestra propia <strong>Turaniana romana</strong>. Cerramos con debates, juegos de etimología, talleres de escritura antigua o curiosidades artísticas.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- DOS RETOS INTERACTIVOS PARA PROBAR EN EL MOMENTO -->
+      <div class="grid-cards">
+        
+        <!-- RETO LATÍN -->
+        <div class="panel-practica" style="margin-bottom: 0;">
+          <span class="etiqueta" style="background: var(--dorado-suave); color: var(--azul-oscuro); padding: 0.25rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem;">PRUÉBALO EN LATÍN</span>
+          <h3 style="color: var(--azul-oscuro); margin: 0.6rem 0;">Pulsa cada palabra para descifrar la frase</h3>
+          <p style="font-size: 0.92rem; color: var(--texto-suave); margin-bottom: 1rem;">
+            En latín no existen artículos y el orden es libre: la clave está en la terminación de cada palabra.
+          </p>
+
+          <div class="frase-interactiva" id="frase-latin">
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-latin', '<strong>Poeta</strong> (Nominativo singular): termina en <em>-a</em> porque es el <strong>Sujeto</strong> (quien realiza la acción).')">Poeta</button>
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-latin', '<strong>puellae</strong> (Dativo singular): termina en <em>-ae</em> porque es el <strong>Complemento Indirecto</strong> («a la chica»).')">puellae</button>
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-latin', '<strong>fabulas</strong> (Acusativo plural): termina en <em>-as</em> porque es el <strong>Complemento Directo</strong> («historias / fábulas»).')">fabulas</button>
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-latin', '<strong>narrat</strong> (Verbo en 3.ª pers. singular): su terminación <em>-t</em> indica «él/ella cuenta» (de ahí viene <em>narrar</em>).')">narrat.</button>
+          </div>
+
+          <div id="pista-latin" class="explicacion-box" style="display: block; margin-top: 1rem;">
+            👆 <em>Toca cualquiera de las cuatro palabras de arriba para ver qué función cumple.</em>
+          </div>
+
+          <p style="margin-top: 1rem; font-weight: 700; color: var(--azul-oscuro);">
+            Traducción: «El poeta cuenta historias a la chica.»
+          </p>
+        </div>
+
+        <!-- RETO GRIEGO -->
+        <div class="panel-practica" style="margin-bottom: 0;">
+          <span class="etiqueta" style="background: var(--azul-suave); color: var(--azul-oscuro); padding: 0.25rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem;">PRUÉBALO EN GRIEGO</span>
+          <h3 style="color: var(--azul-oscuro); margin: 0.6rem 0;">¡Ya sabes leer más griego del que crees!</h3>
+          <p style="font-size: 0.92rem; color: var(--texto-suave); margin-bottom: 1rem;">
+            Empezamos desde cero absoluto: en pocas semanas leerás con soltura el alfabeto de Homero y Platón. Pulsa cada palabra:
+          </p>
+
+          <div class="frase-interactiva" id="frase-griego">
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-griego', '<strong>ὁ</strong> (Artículo determinado masculino singular): equivale a nuestro «el».')">ὁ</button>
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-griego', '<strong>φιλόσοφος</strong> (<em>philósophos</em> = «el filósofo»): de <em>phílos</em> (amante) + <em>sophía</em> (sabiduría). ¡Se lee casi igual que en español!')">φιλόσοφος</button>
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-griego', '<strong>τὴν</strong> (Artículo determinado femenino singular en acusativo): equivale a «la».')">τὴν</button>
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-griego', '<strong>ἀλήθειαν</strong> (<em>alétheian</em> = «la verdad»): en acusativo singular porque es lo que se busca (CD).')">ἀλήθειαν</button>
+            <button type="button" class="palabra-btn" onclick="mostrarPista('pista-griego', '<strong>ζητεῖ</strong> (<em>zeteî</em> = «busca»): verbo en 3.ª persona del singular del presente.')">ζητεῖ.</button>
+          </div>
+
+          <div id="pista-griego" class="explicacion-box" style="display: block; margin-top: 1rem;">
+            👆 <em>Toca las palabras griegas para comprobar cómo se leen y qué significan.</em>
+          </div>
+
+          <p style="margin-top: 1rem; font-weight: 700; color: var(--azul-oscuro);">
+            Traducción: «El filósofo busca la verdad.»
+          </p>
+        </div>
+
+      </div>
+    </section>
       </div>
     </section>
 
