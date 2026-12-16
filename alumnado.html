@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información para el alumnado · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/jpeg" href="img/escudo-turaniana.jpg">
+</head>
+<body>
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo-marca">
+        <img src="img/escudo-turaniana.jpg" alt="Escudo del IES Turaniana" class="escudo-cabecera">
+        <div class="logo">
+          <a href="index.html">Departamento de Latín y Griego</a>
+          <span>IES Turaniana · Roquetas de Mar</span>
+        </div>
+      </div>
+    <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="materias.html">Materias</a></li>
+          <li><a href="alumnado.html" class="activo">Para el alumnado</a></li>
+          <li><a href="eso4.html">4.º ESO</a></li>
+          <li><a href="bach1.html">1.º Bach</a></li>
+          <li><a href="bach2.html">2.º Bach</a></li>
+          <li><a href="pau.html">PAU</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan"><a href="index.html">Inicio</a> › Información para el alumnado</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)" aria-label="Reducir letra">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)" aria-label="Aumentar letra">A+</button>
+        <button class="btn-acc" onclick="leerTexto()">🔊 Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>¿Has acabado 4.º de ESO? ¿Qué Bachillerato elegir?</h1>
+    <p>Descubre por qué el Bachillerato de Humanidades en el IES Turaniana es una opción estratégica para tu futuro universitario y profesional.</p>
+  </section>
+
+  <main id="contenido-principal">
+
+    <!-- Bloque principal de orientación -->
+    <section>
+      <h2>Bachillerato de Humanidades en el IES Turaniana</h2>
+      <p style="margin-bottom: 1.5rem; color: var(--texto-suave);">
+        Dentro de la <strong>Modalidad de Humanidades y Ciencias Sociales</strong>, con <strong>Latín I y Griego I en 1.º de Bachillerato</strong> y su continuación en 2.º de Bachillerato.
+      </p>
+
+      <div class="grid-cards">
+
+        <!-- Tarjeta 1: Qué es -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">1.º y 2.º Bachillerato</span>
+            <h3>¿Qué es este itinerario?</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <p style="margin-bottom: 0.8rem;">
+                <strong>Las dos materias empiezan desde cero:</strong> no hace falta haber cursado Latín en 4.º de ESO para matricularte y sacar muy buena nota.
+              </p>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li>Aprenderás a leer y traducir a los autores que inventaron la <strong>historia, la filosofía, el teatro y la democracia</strong>.</li>
+                <li>Entenderás el origen de miles de palabras del castellano, de las lenguas modernas, de la ciencia y del derecho.</li>
+                <li>Desarrollarás capacidad de análisis, rigor lógico y expresión escrita, habilidades clave en cualquier carrera universitaria.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 2: Por qué te conviene -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Salidas y Nota de Admisión</span>
+            <h3>¿Por qué te conviene?</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li><strong>No te cierra ninguna puerta:</strong> con el título de Bachillerato y la PAU puedes acceder a cualquier grado universitario.</li>
+                <li><strong>Ponderación en más de 120 grados:</strong> Latín II y Griego II suben la nota de admisión (ponderan 0,2) en más de 120 grados y dobles grados en las universidades de Andalucía: <em>Derecho, Educación Infantil y Primaria, Periodismo, Traducción e Interpretación, Historia, Filologías, Turismo, ADE, Comunicación Audiovisual...</em></li>
+                <li><strong>Excelentes resultados en la PAU:</strong> son materias con un temario bien delimitado donde el trabajo constante durante el curso se traduce en calificaciones muy altas en Selectividad.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tarjeta 3: Ventaja IES Turaniana -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Sede oficial de examen</span>
+            <h3>Haces la PAU aquí, en el IES Turaniana</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <p style="margin-bottom: 0.8rem;">
+                Estudiar Bachillerato en nuestro centro tiene una ventaja añadida decisiva para tu tranquilidad en 2.º de Bachillerato:
+              </p>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li><strong>Examen en tu propio instituto:</strong> El alumnado del IES Turaniana realiza las pruebas de la PAU (Selectividad) directamente en nuestras instalaciones, sin desplazamientos ni el estrés de examinarse en un lugar desconocido.</li>
+                <li><strong>Acompañamiento completo:</strong> Contarás con el apoyo directo del profesorado del departamento y con todos los materiales, antologías y simulacros disponibles en esta web.</li>
+              </ul>
+            </div>
+            <a href="pau.html" class="btn-principal" style="margin-top: 1.2rem;">Ver preparación de la PAU</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Pasos y plazos de matrícula -->
+    <section>
+      <h2>¿Qué tienes que hacer para matricularte?</h2>
+      <div class="bloque-saberes">
+        <h3>Pasos y calendario oficial en Andalucía</h3>
+        <ul>
+          <li><strong>Si ya estudias en el IES Turaniana:</strong> Antes de terminar 4.º de ESO, marca el <strong>itinerario de Humanidades</strong> (Latín I y Griego I) en tu sobre de matrícula.</li>
+          <li><strong>Si vienes de otro centro educativo:</strong> Solicita plaza de admisión en el IES Turaniana del <strong>1 al 31 de marzo</strong>.</li>
+          <li><strong>Formalización de matrícula:</strong> Del <strong>1 al 10 de julio</strong> para todo el alumnado de Bachillerato.</li>
+          <li><strong>Y después, en 2.º de Bachillerato:</strong> Continuarás con <strong>Latín II y Griego II</strong> (además de poder elegir <em>Mitología Clásica</em> como optativa) y realizarás la <strong>PAU en el propio IES Turaniana</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Dudas y contacto -->
+    <section>
+      <h2>¿Tienes dudas? Pregúntanos</h2>
+      <div class="tarjeta">
+        <div class="tarjeta-cuerpo">
+          <p style="margin-bottom: 0.8rem;">
+            Si necesitas consejo sobre qué optativas elegir o cómo combinar tus asignaturas de cara a la universidad, estamos a tu disposición:
+          </p>
+          <ul style="padding-left: 1.2rem; color: var(--texto);">
+            <li>Habla directamente con el profesorado del <strong>Departamento de Latín y Griego</strong> en el instituto.</li>
+            <li>Consulta también a tu <strong>tutor o tutora</strong> o acude al <strong>Departamento de Orientación</strong> del IES Turaniana.</li>
+            <li>Explora los materiales de cada nivel en esta web: <a href="materias.html">Información de las materias</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+<!-- Dudas y contacto -->
+    <section>
+      <h2>¿Tienes dudas? Pregúntanos</h2>
+      <div class="tarjeta">
+        <div class="tarjeta-cuerpo">
+          <p style="margin-bottom: 0.8rem;">
+            Si necesitas consejo sobre qué optativas elegir o cómo combinar tus asignaturas de cara a la universidad, estamos a tu disposición:
+          </p>
+          <ul style="padding-left: 1.2rem; color: var(--texto);">
+            <li><strong>Jefatura de Departamento:</strong> Laura Boix López (Departamento de Lenguas Clásicas) — <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></li>
+            <li><strong>Teléfono del IES Turaniana:</strong> <a href="tel:+34950156721">950 15 67 21</a> (para cualquier consulta de secretaría u orientación).</li>
+            <li><strong>En el centro:</strong> Habla directamente con el profesorado del departamento, tu tutor o tutora, o el Departamento de Orientación.</li>
+            <li><strong>Guía de asignaturas:</strong> Explora los contenidos de cada nivel en <a href="materias.html">Información de las materias</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<footer id="contacto">
+    <div class="footer-grid">
+      <div>
+        <h4>IES Turaniana</h4>
+        <p>Departamento de Lenguas Clásicas (Latín y Griego)<br>
+        Roquetas de Mar (Almería)<br>
+        Tel. Secretaría / Centro: <a href="tel:+34950156721">950 15 67 21</a></p>
+      </div>
+      <div>
+        <h4>Contacto del Departamento</h4>
+        <p><strong>Laura Boix López</strong><br>
+        Jefa del Departamento de Lenguas Clásicas<br>
+        Correo: <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <p><a href="index.html">Inicio</a> · <a href="materias.html">Materias</a> · <a href="alumnado.html">Alumnado</a><br>
+        <a href="eso4.html">4.º ESO</a> · <a href="bach1.html">1.º Bach</a> · <a href="bach2.html">2.º Bach</a> · <a href="pau.html">PAU</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

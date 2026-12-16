@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latín 4.º ESO · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/jpeg" href="img/escudo-turaniana.jpg">
+</head>
+<body onload="iniciarModuloEjercicios('eso4', 'decl12')">
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo-marca">
+        <img src="img/escudo-turaniana.jpg" alt="Escudo del IES Turaniana" class="escudo-cabecera">
+        <div class="logo">
+          <a href="index.html">Departamento de Latín y Griego</a>
+          <span>IES Turaniana · Roquetas de Mar</span>
+        </div>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="materias.html">Materias</a></li>
+          <li><a href="alumnado.html">Para el alumnado</a></li>
+          <li><a href="eso4.html" class="activo">4.º ESO</a></li>
+          <li><a href="bach1.html">1.º Bach</a></li>
+          <li><a href="bach2.html">2.º Bach</a></li>
+          <li><a href="pau.html">PAU</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan"><a href="index.html">Inicio</a> › Latín 4.º ESO</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)" aria-label="Reducir letra">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)" aria-label="Aumentar letra">A+</button>
+        <button class="btn-acc" onclick="leerTexto()">🔊 Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>Latín 4.º ESO</h1>
+    <p>Materiales curriculares, textos de traducción progresivos paso a paso y ejercicios autocorregibles separados por declinaciones y tiempos verbales.</p>
+  </section>
+
+  <main id="contenido-principal">
+
+    <!-- Saberes básicos -->
+    <section>
+      <h2>Saberes básicos y criterios de evaluación (4.º ESO)</h2>
+      <div class="bloque-saberes">
+        <h3>Bloques de aprendizaje del curso</h3>
+        <ul>
+          <li><strong>El presente del pasado:</strong> Abecedario latino, pronunciación clásica, evolución fonética básica y las lenguas romances.</li>
+          <li><strong>Morfología nominal:</strong> 1.ª, 2.ª (masculinos y neutros) y 3.ª declinación (temas en consonante y temas en <em>-i</em>) + adjetivos de 1.ª y 2.ª clase.</li>
+          <li><strong>Morfología verbal (Voz activa):</strong> Verbo <em>sum</em> y las 4 conjugaciones en Presente, Pretérito Imperfecto, Futuro Imperfecto y Pretérito Perfecto de indicativo.</li>
+          <li><strong>Civilización romana:</strong> Monarquía, República e Imperio; la familia, la vivienda, el ocio y la Hispania y Bética romana.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Descargas -->
+    <section>
+      <h2>Materiales y cuadernillos descargables</h2>
+      <div class="tarjeta">
+        <div class="tarjeta-cuerpo">
+          <ul class="lista-recursos">
+            <li><span>Tema 1-3: Cuadernillo de 1.ª y 2.ª declinación + Verbo SUM</span><a href="descargas/4eso-declinaciones.pdf" class="btn-descarga" download>Descargar PDF</a></li>
+            <li><span>Tema 4-6: La 3.ª declinación y los tiempos de indicativo</span><a href="descargas/4eso-tercera-declinacion.pdf" class="btn-descarga" download>Descargar PDF</a></li>
+            <li><span>Cuaderno de lectura y traducción gradual (Fábulas y mitología)</span><a href="descargas/4eso-textos-graduales.docx" class="btn-descarga" download>Descargar Word</a></li>
+            <li><span>Dossier de Cultura Romana e Hispania</span><a href="descargas/4eso-cultura-romana.pdf" class="btn-descarga" download>Descargar PDF</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEXTOS DE TRADUCCIÓN PROGRESIVOS -->
+    <section id="textos-progresivos">
+      <h2>Textos de traducción progresivos (Nivel Bajo → Medio)</h2>
+      <p style="margin-bottom: 1.2rem; color: var(--texto-suave);">
+        Practica la traducción ordenadamente: cada texto incorpora una nueva declinación y un nuevo tiempo verbal. Intenta traducirlo en tu cuaderno usando las pistas antes de desplegar la solución.
+      </p>
+
+      <!-- Texto 1 -->
+      <details class="texto-guiado">
+        <summary>Nivel 1 (Muy básico) · 1.ª declinación + Presente de indicativo</summary>
+        <div class="texto-clasico">
+          «Julia in villa habitat. Ancillae aquam portant et mensam ornant. Puella rosas amat et deae Dianae coronam dat. In silva bestiae errant, sed agricolae terras arant.»
+        </div>
+        <p><strong>Vocabulario y ayuda:</strong> <em>villa, -ae</em> (casa de campo); <em>ancilla, -ae</em> (esclava); <em>mensa, -ae</em> (mesa); <em>corona, -ae</em> (guirnalda); <em>silva, -ae</em> (bosque); <em>bestia, -ae</em> (fiera). <strong>Nota:</strong> <em>agricola, -ae</em> es un sustantivo masculino de la 1.ª declinación («agricultor»).</p>
+        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«Julia vive en una casa de campo. Las esclavas llevan agua y adornan la mesa. La niña ama las rosas y da una guirnalda a la diosa Diana. En el bosque vagan las fieras, pero los agricultores aran las tierras.»</em></p>
+      </details>
+
+      <!-- Texto 2 -->
+      <details class="texto-guiado">
+        <summary>Nivel 2 (Básico) · 1.ª y 2.ª declinación + Presente y Pretérito Imperfecto</summary>
+        <div class="texto-clasico">
+          «Dominus Romanus multos servos et magnos agros habebat. Servi in agris laborabant et frumentum portabant. Filius domini cum amicis in horto ludebat, sed magister pueros ad scholam vocabat.»
+        </div>
+        <p><strong>Vocabulario y ayuda:</strong> <em>dominus, -i</em> (señor); <em>ager, agri</em> (campo); <em>frumentum, -i</em> (trigo, neutro ac. sg.); <em>hortus, -i</em> (jardín); <em>puer, pueri</em> (niño); <em>schola, -ae</em> (escuela). Observa los verbos en <strong>-ba-</strong> (pretérito imperfecto: «tenía», «trabajaban»...).</p>
+        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«Un señor romano tenía muchos esclavos y grandes campos. Los esclavos trabajaban en los campos y llevaban trigo. El hijo del señor jugaba en el jardín con sus amigos, pero el maestro llamaba a los niños a la escuela.»</em></p>
+      </details>
+
+      <!-- Texto 3 -->
+      <details class="texto-guiado">
+        <summary>Nivel 3 (Básico +) · 1.ª y 2.ª declinación (con neutros) + Futuro Imperfecto</summary>
+        <div class="texto-clasico">
+          «Mox bellum erit. Legati oppidum intrabunt et populo Romano auxilium rogabunt. Romani magna castra aedificabunt, gladios parabunt et incolas oppidi defendent. Post victoria, poetae carmina clara canent.»
+        </div>
+        <p><strong>Vocabulario y ayuda:</strong> <em>mox</em> (pronto); <em>erit</em> (futuro de <em>sum</em>: «habrá»); <em>bellum, -i</em> (guerra, neutro); <em>oppidum, -i</em> (ciudad fortificada, neutro); <em>castra, -orum</em> (campamento, neutro plural); <em>incola, -ae</em> (habitante). <strong>Nota:</strong> <em>carmina</em> es acusativo plural neutro de <em>carmen, -inis</em> (3.ª decl., «poemas»).</p>
+        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«Pronto habrá una guerra. Los embajadores entrarán en la ciudad fortificada y pedirán ayuda al pueblo romano. Los romanos construirán un gran campamento, prepararán las espadas y defenderán a los habitantes de la ciudad. Después de la victoria, los poetas cantarán famosos poemas.»</em></p>
+      </details>
+
+      <!-- Texto 4 -->
+      <details class="texto-guiado">
+        <summary>Nivel 4 (Medio-Bajo) · Introducción a la 3.ª declinación (consonante) + Pretérito Perfecto</summary>
+        <div class="texto-clasico">
+          «Dux Romanus milites convocavit et ad flumen duxit. Hostes pontem deleverunt, sed virtus militum magna fuit. Consul pacem non petivit; statim signum dedit et legiones victoriam reportaverunt.»
+        </div>
+        <p><strong>Vocabulario y ayuda:</strong> <em>dux, ducis</em> (general); <em>miles, militis</em> (soldado); <em>flumen, fluminis</em> (río, neutro); <em>pons, pontis</em> (puente); <em>virtus, virtutis</em> (valor); <em>fuit</em> (pret. perfecto de <em>sum</em>: «fue»); <em>statim</em> (al instante). Todos los verbos van en <strong>pretérito perfecto</strong> (tema de perfecto + <em>-it / -erunt</em>).</p>
+        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«El general romano convocó a los soldados y los condujo hacia el río. Los enemigos destruyeron el puente, pero el valor de los soldados fue grande. El cónsul no pidió la paz; al instante dio la señal y las legiones consiguieron la victoria.»</em></p>
+      </details>
+
+      <!-- Texto 5 -->
+      <details class="texto-guiado">
+        <summary>Nivel 5 (Medio) · 3.ª declinación (temas en -i y consonante) + Mezcla de tiempos</summary>
+        <div class="texto-clasico">
+          «In urbe Roma multi cives vivebant. Rex leges severas scripsit, sed populus libertatem amabat. Nunc consules rem publicam regunt et cives iura sua defendunt. Semper memoria clarorum virorum in civitate manebit.»
+        </div>
+        <p><strong>Vocabulario y ayuda:</strong> <em>urbs, urbis</em> (ciudad); <em>civis, civis</em> (ciudadano); <em>rex, regis</em> (rey); <em>lex, legis</em> (ley); <em>ius, iuris</em> (derecho, neutro plural <em>iura</em>); <em>rem publicam</em> (la república, ac. sg.); <em>manebit</em> (futuro: «permanecerá»). Fíjate en los cuatro tiempos mezclados: <em>vivebant</em> (imperf.), <em>scripsit</em> (perf.), <em>regunt</em> (pres.), <em>manebit</em> (fut.).</p>
+        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«En la ciudad de Roma vivían muchos ciudadanos. El rey escribió leyes severas, pero el pueblo amaba la libertad. Ahora los cónsules gobiernan la república y los ciudadanos defienden sus derechos. Siempre permanecerá en la ciudad el recuerdo de los hombres ilustres.»</em></p>
+      </details>
+
+      <!-- Texto 6 -->
+      <details class="texto-guiado">
+        <summary>Nivel 6 (Medio · Reto final 4.º ESO) · Relato mitológico completo (1.ª, 2.ª y 3.ª declinación)</summary>
+        <div class="texto-clasico">
+          «Olim Minotaurus in labyrintho Cretae habitabat et quotannis Atheniensium pueros puellasque devorabat. Theseus, regis Athenarum filius, monstrum necare constituit. Ariadna, filia regis Minois, iuveni filum dedit. Theseus Minotaurum gladio necavit et per filum e labyrintho salvus exiit.»
+        </div>
+        <p><strong>Vocabulario y ayuda:</strong> <em>olim</em> (érase una vez); <em>quotannis</em> (cada año); <em>pueros puellasque</em> (a los niños y a las niñas, <em>-que</em> = «y»); <em>constituit</em> (decidió + infinitivo <em>necare</em>); <em>iuvenis, -is</em> (joven, dat. sg. <em>iuveni</em>); <em>filum, -i</em> (hilo); <em>exiit</em> (pret. perfecto de <em>exeo</em>: «salió»).</p>
+        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«Érase una vez que el Minotauro vivía en el laberinto de Creta y cada año devoraba a los niños y a las niñas de los atenienses. Teseo, hijo del rey de Atenas, decidió matar al monstruo. Ariadna, hija del rey Minos, dio un hilo al joven. Teseo mató al Minotauro con su espada y salió sano y salvo del laberinto gracias al hilo.»</em></p>
+      </details>
+    </section>
+
+    <!-- EJERCICIOS INTERACTIVOS SEPARADOS POR DECLINACIONES Y TIEMPOS -->
+    <section id="ejercicios-4eso">
+      <h2>Ejercicios interactivos de 4.º ESO por bloques</h2>
+      <div class="panel-practica">
+        <div class="bloques-nav">
+          <button class="bloque-btn activo" id="btn-blq-decl12" onclick="cambiarBloque('decl12')">1.ª y 2.ª Declinación</button>
+          <button class="bloque-btn" id="btn-blq-decl3" onclick="cambiarBloque('decl3')">3.ª Declinación</button>
+          <button class="bloque-btn" id="btn-blq-verbos1" onclick="cambiarBloque('verbos1')">Verbos: Presente e Imperf.</button>
+          <button class="bloque-btn" id="btn-blq-verbos2" onclick="cambiarBloque('verbos2')">Verbos: Futuro y Perfecto</button>
+          <button class="bloque-btn" id="btn-blq-sintaxis" onclick="cambiarBloque('sintaxis')">Sintaxis y Evolución</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem; font-weight:600; color:var(--texto-suave);">
+          <span id="indicador-progreso"></span>
+          <span id="indicador-puntuacion"></span>
+        </div>
+
+        <div class="pregunta-card">
+          <div class="enunciado" id="texto-pregunta"></div>
+          <div class="opciones-lista" id="lista-opciones"></div>
+          <div class="explicacion-box" id="caja-explicacion"></div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+          <button class="btn-acc" onclick="cambiarBloque(bloqueActual)">↻ Reiniciar este bloque</button>
+          <button class="btn-principal" id="btn-siguiente" onclick="siguientePregunta()" style="display:none;">Siguiente pregunta →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contacto">
+    <div class="footer-grid">
+      <div>
+        <h4>IES Turaniana</h4>
+        <p>Departamento de Lenguas Clásicas (Latín y Griego)<br>
+        Roquetas de Mar (Almería)<br>
+        Tel. Secretaría / Centro: <a href="tel:+34950156721">950 15 67 21</a></p>
+      </div>
+      <div>
+        <h4>Contacto del Departamento</h4>
+        <p><strong>Laura Boix López</strong><br>
+        Jefa del Departamento de Lenguas Clásicas<br>
+        Correo: <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <p><a href="index.html">Inicio</a> · <a href="materias.html">Materias</a> · <a href="alumnado.html">Alumnado</a><br>
+        <a href="eso4.html">4.º ESO</a> · <a href="bach1.html">1.º Bach</a> · <a href="bach2.html">2.º Bach</a> · <a href="pau.html">PAU</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

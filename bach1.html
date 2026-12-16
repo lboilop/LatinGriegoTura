@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.º Bachillerato · Latín I y Griego I · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body onload="iniciarModuloEjercicios('bach1')">
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo">
+        <a href="index.html">Departamento de Latín y Griego</a>
+        <span>IES Turaniana · Roquetas de Mar</span>
+      </div>
+   <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="materias.html">Materias</a></li>
+          <li><a href="alumnado.html">Para el alumnado</a></li>
+          <li><a href="eso4.html">4.º ESO</a></li>
+          <li><a href="bach1.html" class="activo">1.º Bach</a></li>
+          <li><a href="bach2.html">2.º Bach</a></li>
+          <li><a href="pau.html">PAU</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan"><a href="index.html">Inicio</a> › 1.º Bachillerato (Latín I y Griego I)</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)">A+</button>
+        <button class="btn-acc" onclick="leerTexto()">🔊 Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>1.º Bachillerato: Latín I y Griego I</h1>
+    <p>Currículo completo, paradigmas gramaticales, antologías iniciales de traducción y ejercicios de repaso para ambas asignaturas de modalidad.</p>
+  </section>
+
+  <main id="contenido-principal">
+    <section>
+      <h2>Programación y materiales por asignatura</h2>
+      <div class="grid-cards">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Latín I</span>
+            <h3>Contenidos y descargas</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Las 5 declinaciones, grados del adjetivo, pronombres, sistema de infectum y perfectum (activa y pasiva), oraciones coordinadas y primeras subordinadas.</p>
+            <ul class="lista-recursos">
+              <li><span>Gramática completa de Latín I</span><a href="descargas/1bach-latin1-gramatica.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Cuaderno de evolución fonética y latinismos</span><a href="descargas/1bach-latin1-lexico.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Antología de textos graduados (Mitología e Historia)</span><a href="descargas/1bach-latin1-textos.docx" class="btn-descarga" download>Word</a></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Griego I</span>
+            <h3>Contenidos y descargas</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Alfabeto, espíritus y acentos; 1.ª, 2.ª y 3.ª declinaciones; verbo εἰμί, presente, imperfecto y aoristo sigmático; orden de palabras y etimología culta.</p>
+            <ul class="lista-recursos">
+              <li><span>Cuadernillo de alfabeto y flexión nominal griega</span><a href="descargas/1bach-griego1-gramatica.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Vocabulario básico y familias etimológicas</span><a href="descargas/1bach-griego1-etimos.pdf" class="btn-descarga" download>PDF</a></li>
+              <li><span>Antología inicial: Esopo y mitología griega</span><a href="descargas/1bach-griego1-textos.docx" class="btn-descarga" download>Word</a></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ejercicios interactivos de 1.º Bachillerato (Latín I y Griego I)</h2>
+      <div class="panel-practica">
+        <div class="bloques-nav">
+          <button class="bloque-btn activo" id="btn-blq-morfologia" onclick="cambiarBloque('morfologia')">Morfología</button>
+          <button class="bloque-btn" id="btn-blq-sintaxis" onclick="cambiarBloque('sintaxis')">Sintaxis y Oraciones</button>
+          <button class="bloque-btn" id="btn-blq-etimologia" onclick="cambiarBloque('etimologia')">Etimología y Fonética</button>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem; font-weight:600; color:var(--texto-suave);">
+          <span id="indicador-progreso"></span>
+          <span id="indicador-puntuacion"></span>
+        </div>
+        <div class="pregunta-card">
+          <div class="enunciado" id="texto-pregunta"></div>
+          <div class="opciones-lista" id="lista-opciones"></div>
+          <div class="explicacion-box" id="caja-explicacion"></div>
+        </div>
+        <button class="btn-principal" id="btn-siguiente" onclick="siguientePregunta()" style="display:none;">Siguiente →</button>
+      </div>
+    </section>
+  </main>
+
+ <footer id="contacto">
+    <div class="footer-grid">
+      <div>
+        <h4>IES Turaniana</h4>
+        <p>Departamento de Lenguas Clásicas (Latín y Griego)<br>
+        Roquetas de Mar (Almería)<br>
+        Tel. Secretaría / Centro: <a href="tel:+34950156721">950 15 67 21</a></p>
+      </div>
+      <div>
+        <h4>Contacto del Departamento</h4>
+        <p><strong>Laura Boix López</strong><br>
+        Jefa del Departamento de Lenguas Clásicas<br>
+        Correo: <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <p><a href="index.html">Inicio</a> · <a href="materias.html">Materias</a> · <a href="alumnado.html">Alumnado</a><br>
+        <a href="eso4.html">4.º ESO</a> · <a href="bach1.html">1.º Bach</a> · <a href="bach2.html">2.º Bach</a> · <a href="pau.html">PAU</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Información de las materias · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/jpeg" href="img/escudo-turaniana.jpg">
+</head>
+<body>
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo-marca">
+        <img src="img/escudo-turaniana.jpg" alt="Escudo del IES Turaniana" class="escudo-cabecera">
+        <div class="logo">
+          <a href="index.html">Departamento de Latín y Griego</a>
+          <span>IES Turaniana · Roquetas de Mar</span>
+        </div>
+      </div>
+     <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="materias.html" class="activo">Materias</a></li>
+          <li><a href="alumnado.html">Para el alumnado</a></li>
+          <li><a href="eso4.html">4.º ESO</a></li>
+          <li><a href="bach1.html">1.º Bach</a></li>
+          <li><a href="bach2.html">2.º Bach</a></li>
+          <li><a href="pau.html">PAU</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan"><a href="index.html">Inicio</a> › Información de las materias del departamento</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)" aria-label="Reducir letra">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)" aria-label="Aumentar letra">A+</button>
+        <button class="btn-acc" onclick="leerTexto()">🔊 Escuchar</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <h1>Información de las materias del departamento</h1>
+    <p>Guía orientativa para alumnado y familias sobre las asignaturas de Cultura Clásica, Latín, Griego y Mitología Clásica en el IES Turaniana.</p>
+  </section>
+
+  <main id="contenido-principal">
+
+    <section id="info-materias">
+      <h2>Itinerario completo: ESO y Bachillerato</h2>
+      <div class="grid-cards">
+
+        <!-- 3º ESO -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">3.º de ESO · Materia optativa</span>
+            <h3>Cultura Clásica</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <p style="margin-bottom: 0.7rem;">
+                En 3.º de ESO en Andalucía, Cultura Clásica es una asignatura optativa centrada en las civilizaciones griega y romana, su huella en el presente y su relación directa con el patrimonio y la historia andaluza.
+              </p>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li><strong>Grecia y Roma hoy:</strong> Vida cotidiana, mitología, espectáculos, arte, ciencia y origen clásico del vocabulario actual.</li>
+                <li><strong>Patrimonio e historia andaluza:</strong> Estudio de la Hispania y la Bética romana (yacimiento local de Turaniana, Itálica, Baelo Claudia).</li>
+                <li><strong>Enfoque ameno y práctico:</strong> No requiere conocimientos previos ni traducción compleja; ideal para descubrir el mundo antiguo en 3.º de ESO.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4º ESO -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">4.º de ESO · Materia optativa</span>
+            <h3>Latín</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <p style="margin-bottom: 0.7rem;">
+                <strong>Se empieza desde cero.</strong> Mejora la ortografía, el vocabulario y la comprensión lectora, y es compatible con cualquier Bachillerato posterior, también con el de Ciencias. Es, además, la mejor preparación para el Bachillerato de Humanidades.
+              </p>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li><strong>Base lingüística sólida:</strong> Ayuda a dominar la sintaxis y el léxico tanto del castellano como de otras lenguas modernas.</li>
+                <li><strong>Útil en Ciencias y Humanidades:</strong> Facilita el aprendizaje de tecnicismos científicos y médicos, y prepara directamente para el Bachillerato de Humanidades.</li>
+              </ul>
+            </div>
+            <a href="eso4.html" class="btn-principal" style="margin-top: 1.2rem;">Ir a Latín 4.º ESO</a>
+          </div>
+        </article>
+
+        <!-- 1º Bachillerato -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">1.º de Bachillerato · Itinerario de Humanidades</span>
+            <h3>Latín I y Griego I</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <p style="margin-bottom: 0.7rem;">
+                Dentro de la modalidad de <strong>Humanidades y Ciencias Sociales</strong>. Las dos materias empiezan desde cero: <strong>no hace falta haber cursado Latín en 4.º de ESO</strong>.
+              </p>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li><strong>Inicio gradual:</strong> Se aprende desde el alfabeto griego y las primeras declinaciones hasta la traducción de textos adaptados.</li>
+                <li><strong>Etimología y cultura:</strong> Estudio de la evolución fonética del latín al castellano, los étimos griegos y la historia clásica.</li>
+              </ul>
+            </div>
+            <a href="bach1.html" class="btn-principal" style="margin-top: 1.2rem;">Ir a 1.º Bachillerato</a>
+          </div>
+        </article>
+
+        <!-- 2º Bachillerato Troncales -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">2.º de Bachillerato · Itinerario de Humanidades</span>
+            <h3>Latín II y Griego II</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <p style="margin-bottom: 0.7rem;">
+                Continuación de las materias de modalidad. Se traducen autores clásicos y se prepara la <strong>PAU</strong> (la antigua Selectividad), con una sección propia de preparación en nuestra web.
+              </p>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li><strong>Autores y literatura:</strong> Traducción de Eutropio, Jenofonte y antologías literarias oficiales junto al estudio de los géneros clásicos.</li>
+                <li><strong>Entrenamiento PAU:</strong> Simulacros, modelos resueltos y antologías comentadas disponibles en nuestra plataforma.</li>
+              </ul>
+            </div>
+            <a href="pau.html" class="btn-principal" style="margin-top: 1.2rem;">Ir a Preparar la PAU</a>
+          </div>
+        </article>
+
+        <!-- 2º Bachillerato Optativa Mitología -->
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">2.º de Bachillerato · Materia optativa</span>
+            <h3>Mitología Clásica</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <div>
+              <p style="margin-bottom: 0.7rem;">
+                Asignatura optativa de 2.º de Bachillerato centrada en los mitos grecolatinos, sus fuentes literarias y su huella en el arte y la cultura (sin necesidad de haber cursado latín ni griego).
+              </p>
+              <ul style="padding-left: 1.2rem; color: var(--texto); font-size: 0.95rem;">
+                <li><strong>Fuentes clásicas:</strong> Lectura comentada en español de pasajes de Homero, Hesíodo, Ovidio y la tragedia griega.</li>
+                <li><strong>Pervivencia artística:</strong> Presencia de los mitos en la pintura, la escultura, la literatura, la música y el cine.</li>
+              </ul>
+            </div>
+            <a href="bach2.html" class="btn-principal" style="margin-top: 1.2rem;">Ir a 2.º Bachillerato</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+<footer id="contacto">
+    <div class="footer-grid">
+      <div>
+        <h4>IES Turaniana</h4>
+        <p>Departamento de Lenguas Clásicas (Latín y Griego)<br>
+        Roquetas de Mar (Almería)<br>
+        Tel. Secretaría / Centro: <a href="tel:+34950156721">950 15 67 21</a></p>
+      </div>
+      <div>
+        <h4>Contacto del Departamento</h4>
+        <p><strong>Laura Boix López</strong><br>
+        Jefa del Departamento de Lenguas Clásicas<br>
+        Correo: <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <p><a href="index.html">Inicio</a> · <a href="materias.html">Materias</a> · <a href="alumnado.html">Alumnado</a><br>
+        <a href="eso4.html">4.º ESO</a> · <a href="bach1.html">1.º Bach</a> · <a href="bach2.html">2.º Bach</a> · <a href="pau.html">PAU</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
