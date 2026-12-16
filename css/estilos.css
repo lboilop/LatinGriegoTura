@@ -586,3 +586,32 @@ footer a:hover {
     font-size: 1.75rem;
   }
 }
+/* Botones interactivos de palabras (Un día en clase) */
+.frase-interactiva {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.palabra-btn {
+  background-color: var(--blanco);
+  border: 2px solid var(--azul-claro);
+  color: var(--azul-oscuro);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 5px rgba(15, 52, 96, 0.08);
+}
+
+.palabra-btn:hover,
+.palabra-btn:focus {
+  background-color: var(--dorado);
+  border-color: var(--dorado);
+  color: var(--azul-oscuro);
+  transform: translateY(-2px);
+}
