@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Departamento de Lenguas Clásicas · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/jpeg" href="img/escudo-turaniana.jpg">
+</head>
+<body>
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo-marca">
+        <img src="img/escudo-turaniana.jpg" alt="Escudo del IES Turaniana" class="escudo-cabecera">
+        <div class="logo">
+          <a href="index.html">Departamento de Lenguas Clásicas</a>
+          <span>IES Turaniana · Roquetas de Mar</span>
+        </div>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="materias.html">Materias</a></li>
+          <li><a href="alumnado.html">Para el alumnado</a></li>
+          <li><a href="eso4.html">4.º ESO</a></li>
+          <li><a href="bach1.html">1.º Bach</a></li>
+          <li><a href="bach2.html">2.º Bach</a></li>
+          <li><a href="pau.html">PAU</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan">Estás en: Inicio · Portal de Latín, Griego y Cultura Clásica</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)" aria-label="Reducir letra">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)" aria-label="Aumentar letra">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO JUVENIL CON ILUSTRACIÓN MEDITERRÁNEA -->
+  <section class="hero">
+    <div class="hero-contenedor">
+      <div>
+        <span class="hero-badge">🏛️ ESO · Bachillerato · Sede Oficial PAU</span>
+        <h1>Descubre el mundo clásico en el IES Turaniana</h1>
+        <p>Aprende Latín, Griego, Cultura Clásica y Mitología de forma práctica y visual. Materiales descargables, textos graduales y ejercicios interactivos para preparar tus cursos y la Selectividad.</p>
+        <div class="hero-acciones">
+          <a href="alumnado.html" class="btn-secundario">🎓 ¿Por qué elegir Humanidades?</a>
+        </div>
+      </div>
+      <div class="hero-imagen-box">
+        <img src="img/banner-clasicas.jpg" alt="Ilustración del mundo clásico mediterráneo y pergaminos">
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido-principal">
+
+    <!-- BLOQUE VISUAL PARA EL ALUMNADO -->
+    <section>
+      <div class="banner-destacado">
+        <img src="img/estudiantes-clasicas.jpg" alt="Estudiantes del IES Turaniana explorando textos y cultura clásica">
+        <div>
+          <span class="etiqueta" style="background: var(--dorado-suave); color: var(--azul-oscuro); padding: 0.25rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem;">ORIENTACIÓN ACADÉMICA</span>
+          <h2 style="display: block; margin-top: 0.5rem;">Tu camino hacia la Universidad empieza aquí</h2>
+          <p style="margin-bottom: 0.9rem; color: var(--texto);">
+            En el <strong>IES Turaniana</strong> puedes empezar Latín o Griego <strong>completamente desde cero</strong> tanto en 4.º de ESO como en 1.º de Bachillerato. Además, nuestras materias ponderan <strong>0,2 en más de 120 grados universitarios</strong> en Andalucía y realizarás los exámenes de la <strong>PAU aquí mismo, en nuestro instituto</strong>.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.7rem;">
+            <a href="alumnado.html" class="btn-principal">Guía para el alumnado</a>
+            <a href="materias.html" class="btn-descarga">Ver todas las materias</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESOS DIRECTOS POR CURSO -->
+    <section>
+      <h2>Explora tus recursos por nivel educativo</h2>
+      <div class="grid-cards">
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">3.º y 4.º de ESO</span>
+            <h3>🏛️ Cultura Clásica y Latín</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p style="margin-bottom: 1rem;">Descubre la herencia grecolatina en Andalucía y aprende las bases del latín desde cero con textos graduales y juegos interactivos por declinaciones.</p>
+            <a href="eso4.html" class="btn-principal">Entrar a 4.º ESO</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">1.º de Bachillerato</span>
+            <h3>📜 Latín I y Griego I</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p style="margin-bottom: 1rem;">Itinerario de Humanidades desde nivel inicial (sin necesidad de haber cursado Latín en 4.º ESO). Alfabeto griego, declinaciones, etimología y primeras traducciones.</p>
+            <a href="bach1.html" class="btn-principal">Entrar a 1.º Bachillerato</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">2.º de Bachillerato</span>
+            <h3>🏺 Latín II, Griego II y Mitología</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p style="margin-bottom: 1rem;">Traducción de autores clásicos, literatura grecolatina y la optativa de Mitología Clásica en el arte y la cultura.</p>
+            <a href="bach2.html" class="btn-principal">Entrar a 2.º Bachillerato</a>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Selectividad · Sede IES Turaniana</span>
+            <h3>🎯 Preparación PAU</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p style="margin-bottom: 1rem;">Antologías oficiales, modelos resueltos de examen, evolución fonética, étimos y simulacros para triunfar en la PAU en tu propio centro.</p>
+            <a href="pau.html" class="btn-secundario">Preparar la PAU</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+<!-- SECCIÓN DE PREGUNTAS FRECUENTES (FAQ) -->
+    <section id="preguntas-frecuentes">
+      <h2>Preguntas frecuentes de familias y alumnado</h2>
+      <p style="margin-bottom: 1.2rem; color: var(--texto-suave);">
+        Resolvemos las dudas más habituales a la hora de elegir optativas en la ESO o el itinerario de Humanidades en Bachillerato:
+      </p>
+
+      <details class="texto-guiado">
+        <summary>1. ¿Necesito haber cursado Latín en 4.º de ESO para coger Latín I o Griego I en 1.º de Bachillerato?</summary>
+        <p style="margin-top: 0.75rem;">
+          <strong>No, en absoluto.</strong> Tanto <strong>Latín I</strong> como <strong>Griego I</strong> en 1.º de Bachillerato parten completamente desde cero (alfabeto, primeras declinaciones y estructuras básicas). Quienes hayan cursado Latín en 4.º de ESO llevarán una base previa muy útil, pero cualquier estudiante que entre nuevo al itinerario puede seguir el ritmo y obtener excelentes calificaciones desde el primer día.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>2. Si elijo Latín en 4.º de ESO, ¿me cierra las puertas del Bachillerato de Ciencias o Tecnológico?</summary>
+        <p style="margin-top: 0.75rem;">
+          <strong>Para nada.</strong> Las optativas de 4.º de ESO no condicionan ni bloquean ninguna modalidad de Bachillerato. De hecho, cursar Latín en 4.º es muy recomendable incluso para futuros estudiantes de Ciencias de la Salud o Ciencias, ya que ayuda a comprender el origen del vocabulario científico y médico, además de reforzar la sintaxis y la comprensión lectora en todas las asignaturas.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>3. ¿El Bachillerato de Humanidades sirve solo para estudiar Filología o Historia?</summary>
+        <p style="margin-top: 0.75rem;">
+          <strong>No.</strong> Con el título de Bachillerato y la PAU puedes acceder a cualquier grado universitario, y además <strong>Latín II y Griego II ponderan con el coeficiente máximo (0,2) en más de 120 grados y dobles grados en Andalucía</strong>, incluyendo carreras con gran demanda profesional como <em>Derecho, Educación Infantil y Primaria, Periodismo, Traducción e Interpretación, Comunicación Audiovisual, Publicidad y Relaciones Públicas, Turismo, ADE, Criminología, Historia, Arte o Humanidades</em>.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>4. ¿Es cierto que Latín y Griego son asignaturas «muy difíciles» o «de memorizar mucho»?</summary>
+        <p style="margin-top: 0.75rem;">
+          Son materias muy lógicas y estructuradas, parecidas a resolver un puzle lingüístico: una vez que comprendes cómo funcionan las declinaciones y los tiempos verbales, las reglas apenas tienen excepciones. Al tener un temario muy bien delimitado, el trabajo constante durante el curso se traduce en <strong>notas muy altas tanto en Bachillerato como en la PAU</strong>.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>5. ¿En qué consiste exactamente Cultura Clásica en 3.º de ESO? ¿Hay que traducir textos difíciles?</summary>
+        <p style="margin-top: 0.75rem;">
+          En 3.º de ESO <strong>no se hacen traducciones gramaticales complejas</strong>. Es una materia amena y visual centrada en conocer la mitología, la vida cotidiana en Grecia y Roma, los espectáculos, el arte, la democracia y la huella del mundo romano en Andalucía (incluyendo nuestro propio entorno de <strong>Turaniana</strong> y la Bética).
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>6. ¿Qué se estudia en la optativa de Mitología Clásica de 2.º de Bachillerato?</summary>
+        <p style="margin-top: 0.75rem;">
+          Es una asignatura abierta a todo el alumnado de 2.º de Bachillerato (sin necesidad de saber latín ni griego). Se leen en castellano los grandes relatos de dioses y héroes (Homero, Ovidio, tragedias griegas) y se analiza su enorme influencia en la pintura, la escultura, la literatura, el cine y la cultura actual.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>7. ¿Dónde se realizan los exámenes de la PAU (Selectividad) si estudio en el IES Turaniana?</summary>
+        <p style="margin-top: 0.75rem;">
+          <strong>Aquí mismo, en el propio IES Turaniana.</strong> Nuestro centro es sede oficial de examen para nuestro alumnado, lo que supone una gran ventaja: evitarás desplazamientos a otros municipios o facultades y realizarás las pruebas en tus aulas habituales, con total tranquilidad y acompañado por tu profesorado.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>8. Vengo de otro instituto de Roquetas o de fuera: ¿cuándo tengo que pedir plaza?</summary>
+        <p style="margin-top: 0.75rem;">
+          El plazo ordinario de <strong>solicitud de admisión</strong> en Andalucía para alumnado procedente de otros centros es del <strong>1 al 31 de marzo</strong>, y la formalización de la <strong>matrícula</strong> tiene lugar del <strong>1 al 10 de julio</strong>. Si tienes cualquier duda sobre el proceso, puedes contactar con la Jefatura del Departamento (<strong>Laura Boix López</strong>, <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a>) o llamar a la secretaría del centro al <a href="tel:+34950156721">950 15 67 21</a>.
+        </p>
+      </details>
+    </section>
+
+  </main>
+
+  <footer id="contacto">
+    <div class="footer-grid">
+      <div>
+        <h4>IES Turaniana</h4>
+        <p>Departamento de Lenguas Clásicas (Latín y Griego)<br>
+        Roquetas de Mar (Almería)<br>
+        Tel. Secretaría / Centro: <a href="tel:+34950156721">950 15 67 21</a></p>
+      </div>
+      <div>
+        <h4>Contacto del Departamento</h4>
+        <p><strong>Laura Boix López</strong><br>
+        Jefa del Departamento de Lenguas Clásicas<br>
+        Correo: <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <p><a href="index.html">Inicio</a> · <a href="materias.html">Materias</a> · <a href="alumnado.html">Alumnado</a><br>
+        <a href="eso4.html">4.º ESO</a> · <a href="bach1.html">1.º Bach</a> · <a href="bach2.html">2.º Bach</a> · <a href="pau.html">PAU</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>
