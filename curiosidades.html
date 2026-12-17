@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curiosidades de Grecia y Roma · IES Turaniana</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="icon" type="image/jpeg" href="img/escudo-turaniana.jpg">
+</head>
+<body>
+  <header>
+    <div class="nav-contenedor">
+      <div class="logo-marca">
+        <img src="img/escudo-turaniana.jpg" alt="Escudo del IES Turaniana" class="escudo-cabecera">
+        <div class="logo">
+          <a href="index.html">Departamento de Lenguas Clásicas</a>
+          <span>IES Turaniana · Roquetas de Mar</span>
+        </div>
+      </div>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="materias.html">Materias</a></li>
+          <li><a href="alumnado.html">Para el alumnado</a></li>
+          <li><a href="curiosidades.html" class="activo">Curiosidades</a></li>
+          <li><a href="eso4.html">4.º ESO</a></li>
+          <li><a href="bach1.html">1.º Bach</a></li>
+          <li><a href="bach2.html">2.º Bach</a></li>
+          <li><a href="pau.html">PAU</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="accesibilidad-bar">
+    <div class="accesibilidad-inner">
+      <span class="migas-pan"><a href="index.html">Inicio</a> › Curiosidades de Grecia y Roma</span>
+      <div>
+        <button class="btn-acc" onclick="cambiarTamano(-2)" aria-label="Reducir letra">A-</button>
+        <button class="btn-acc" onclick="cambiarTamano(2)" aria-label="Aumentar letra">A+</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-contenedor" style="grid-template-columns: 1fr;">
+      <div>
+        <span class="hero-badge">⚡ Grecia y Roma en tu día a día</span>
+        <h1>Curiosidades del mundo clásico que usas sin darte cuenta</h1>
+        <p>Desde tu calendario del móvil hasta el nombre de los días de la semana, las marcas deportivas o los planetas del sistema solar: el mundo grecolatino sigue vivo en todo lo que nos rodea.</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido-principal">
+
+<!-- IDENTIDAD LOCAL: YACIMIENTO DE TURANIANA -->
+    <section id="turaniana-romana">
+      <h2>🏛️ ¿Por qué nuestro instituto se llama IES Turaniana?</h2>
+      <div class="banner-destacado" style="grid-template-columns: 1fr;">
+        <div>
+          <span class="etiqueta" style="background: var(--dorado-suave); color: var(--azul-oscuro); padding: 0.25rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem;">NUESTRA HISTORIA LOCAL</span>
+          <h3 style="color: var(--azul-oscuro); margin: 0.6rem 0; font-size: 1.35rem;">Turaniana: la huella de Roma en Roquetas de Mar</h3>
+          <p style="margin-bottom: 0.8rem;">
+            Nuestro centro toma su nombre de <strong>Turaniana</strong>, un importante enclave romano situado junto a la costa de Roquetas de Mar (en el entorno de Aguadulce y La Ribera de la Algaida), documentado ya en los itinerarios oficiales del Imperio romano como el <em>Itinerario de Antonino</em>.
+          </p>
+          <ul style="padding-left: 1.3rem; color: var(--texto);">
+            <li style="margin-bottom: 0.45rem;"><strong>Encrucijada en el Mediterráneo:</strong> Funcionó como <em>mansio</em> (estación de descanso y relevo en la calzada romana que unía <em>Castulo</em> con <em>Malaca</em>) y como activo puerto comercial en la provincia de la Bética.</li>
+            <li style="margin-bottom: 0.45rem;"><strong>Economía y vida cotidiana:</strong> En sus talleres y factorías costeras se producían salazones de pescado, cerámica y aceite que viajaban en ánforas por todo el Imperio.</li>
+            <li><strong>Patrimonio vivo:</strong> Estudiar Latín, Griego y Cultura Clásica en el IES Turaniana significa comprender directamente las raíces históricas del lugar en el que vivimos.</li>
+          </ul>
+        </div>
+      </div>
+      
+      <!-- CONVERSOR DE NOMBRE AL ALFABETO GRIEGO -->
+    <section id="nombre-en-griego">
+      <h2>✍️ Escribe tu nombre con las letras de Homero</h2>
+      <div class="panel-practica">
+        <p style="margin-bottom: 0.9rem; color: var(--texto-suave);">
+          Escribe tu nombre en el recuadro para ver cómo se transcribiría al alfabeto griego clásico:
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; margin-bottom: 1rem;">
+          <input type="text" id="input-nombre-griego" oninput="convertirNombreGriego()" placeholder="Escribe aquí tu nombre (ej. Laura, Carlos...)" style="flex: 1; min-width: 240px; padding: 0.75rem 1rem; border: 2px solid var(--azul-claro); border-radius: 10px; font-size: 1rem;">
+        </div>
+        <div style="background: var(--dorado-suave); border-left: 4px solid var(--dorado); padding: 1.1rem; border-radius: 0 10px 10px 0; text-align: center;">
+          <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio); text-transform: uppercase;">Tu nombre en griego antiguo</span>
+          <strong id="resultado-nombre-griego" style="display: block; font-family: Georgia, serif; font-size: 2rem; color: var(--azul-oscuro); margin-top: 0.3rem; letter-spacing: 1px;">Λαύρα</strong>
+        </div>
+        <p style="font-size: 0.84rem; color: var(--texto-suave); margin-top: 0.7rem;">
+          <em>Nota:</em> Es una adaptación fonética aproximada al alfabeto griego clásico (sonidos como la «ñ», «ch» o «j» se representan mediante sus equivalentes más cercanos).
+        </p>
+      </div>
+    </section>
+    
+    </section>
+    <!-- SECCIÓN 1: LOS DÍAS DE LA SEMANA -->
+    <section id="dias-semana">
+      <h2>📅 1. ¿De dónde vienen los días de la semana?</h2>
+      <p style="margin-bottom: 1.2rem; color: var(--texto-suave);">
+        Los romanos dedicaron cada día de la semana a los <strong>siete astros visibles a simple vista</strong> en el cielo, asociados cada uno a una divinidad. Por eso en español (y en casi todas las lenguas romances) conservamos sus nombres latinos:
+      </p>
+
+      <div class="grid-cards">
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Lunae dies</span>
+            <h3>🌙 Lunes · Día de la Luna</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Dedicado a <strong>Selene / Luna</strong>, diosa de la noche y hermana del Sol. En inglés conserva exactamente el mismo origen: <em>Monday</em> (<em>Moon's day</em>).</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Martis dies</span>
+            <h3>⚔️ Martes · Día de Marte</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Consagrado a <strong>Marte</strong> (Ares en Grecia), dios de la guerra y padre mítico de Rómulo y Remo, fundadores de Roma.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Mercurii dies</span>
+            <h3>🪽 Miércoles · Día de Mercurio</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Dedicado a <strong>Mercurio</strong> (Hermes en Grecia), el veloz mensajero de los dioses con sandalias aladas, protector de los viajeros y el comercio.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Iovis dies</span>
+            <h3>⚡ Jueves · Día de Júpiter</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>De <em>Iovis</em> (genitivo de <em>Iuppiter</em>), el rey de los dioses y señor del rayo (Zeus en Grecia). Curiosidad: en inglés es <em>Thursday</em>, dedicado a Thor, el dios germánico del trueno equivalente a Júpiter.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Veneris dies</span>
+            <h3>🕊️ Viernes · Día de Venus</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>Consagrado a <strong>Venus</strong> (Afrodita en Grecia), diosa del amor, la belleza y la armonía.</p>
+          </div>
+        </article>
+
+        <article class="tarjeta">
+          <div class="tarjeta-cabecera">
+            <span class="etiqueta">Saturni dies / Dies Dominicus</span>
+            <h3>⏳ Sábado y Domingo</h3>
+          </div>
+          <div class="tarjeta-cuerpo">
+            <p>En inglés <em>Saturday</em> mantiene el día de <strong>Saturno</strong> (Crono) y <em>Sunday</em> el del <strong>Sol</strong>. En español evolucionaron a <strong>Sábado</strong> (del <em>sabbat</em>) y <strong>Domingo</strong> (<em>Dies Dominicus</em>, «día del Señor»).</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: LOS MESES DEL AÑO -->
+    <section id="meses-ano">
+      <h2>🗓️ 2. El misterio de los meses del año (¿por qué diciembre es el 12?)</h2>
+      <div class="bloque-saberes">
+        <h3>¿Te has fijado en que <em>septiembre, octubre, noviembre y diciembre</em> suenan a 7, 8, 9 y 10?</h3>
+        <p style="margin-bottom: 0.8rem;">
+          ¡No es casualidad! En el calendario romano más antiguo, <strong>el año empezaba en marzo</strong> (mes dedicado a Marte, dios de la guerra, cuando empezaban las campañas militares en primavera) y solo tenía <strong>10 meses</strong>. Cuando más tarde se añadieron enero y febrero al principio del año, los últimos cuatro meses conservaron su nombre original:
+        </p>
+        <ul>
+          <li><strong>Enero (<em>Ianuarius</em>):</strong> Dedicado a <strong>Jano</strong>, el dios romano de las puertas y los comienzos, representado con <strong>dos caras</strong> (una mira al año que termina y otra al que empieza).</li>
+          <li><strong>Febrero (<em>Februarius</em>):</strong> Mes de las <em>Februa</em>, las fiestas romanas de purificación al final del invierno.</li>
+          <li><strong>Marzo (<em>Martius</em>):</strong> Mes de <strong>Marte</strong>, antiguo inicio del año romano.</li>
+          <li><strong>Abril (<em>Aprilis</em>):</strong> Del verbo <em>aperire</em> («abrir»), porque en primavera se abren las flores y la tierra.</li>
+          <li><strong>Mayo (<em>Maius</em>) y Junio (<em>Iunius</em>):</strong> Dedicados a la diosa <strong>Maia</strong> (diosa de la primavera) y a <strong>Juno</strong> (reina de los dioses y protectora del matrimonio).</li>
+          <li><strong>Julio (<em>Iulius</em>) y Agosto (<em>Augustus</em>):</strong> Antes se llamaban <em>Quintilis</em> (5.º mes) y <em>Sextilis</em> (6.º mes), hasta que fueron rebautizados en honor a <strong>Julio César</strong> y al primer emperador, <strong>César Augusto</strong>.</li>
+          <li><strong>Septiembre, Octubre, Noviembre y Diciembre:</strong> Proceden directamente de los números latinos <em>septem</em> (7), <em>octo</em> (8), <em>novem</em> (9) y <em>decem</em> (10).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: DIOSES OLÍMPICOS -->
+    <section id="dioses-olimpicos">
+      <h2>⚡ 3. Los 12 Dioses del Olimpo (Grecia y Roma)</h2>
+      <p style="margin-bottom: 1.2rem; color: var(--texto-suave);">
+        Cuando Roma conquistó Grecia, admiró tanto su cultura que identificó a sus propios dioses con los dioses griegos. Esta tabla te servirá tanto para <strong>Cultura Clásica</strong> como para <strong>Mitología Clásica</strong>:
+      </p>
+
+      <div class="panel-practica" style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem;">
+          <thead>
+            <tr style="background-color: var(--azul-oscuro); color: var(--blanco);">
+              <th style="padding: 0.85rem;">Nombre Griego</th>
+              <th style="padding: 0.85rem;">Nombre Romano</th>
+              <th style="padding: 0.85rem;">Ámbito / Poder</th>
+              <th style="padding: 0.85rem;">Símbolo característico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--borde);">
+              <td style="padding: 0.75rem;"><strong>Zeus</strong></td>
+              <td style="padding: 0.75rem;"><strong>Júpiter</strong></td>
+              <td style="padding: 0.75rem;">Rey de los dioses, cielo y tormentas</td>
+              <td style="padding: 0.75rem;">⚡ El rayo y el águila</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde); background-color: var(--azul-suave);">
+              <td style="padding: 0.75rem;"><strong>Hera</strong></td>
+              <td style="padding: 0.75rem;"><strong>Juno</strong></td>
+              <td style="padding: 0.75rem;">Reina del Olimpo, matrimonio y familia</td>
+              <td style="padding: 0.75rem;">🦚 El pavo real y la diadema</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde);">
+              <td style="padding: 0.75rem;"><strong>Poseidón</strong></td>
+              <td style="padding: 0.75rem;"><strong>Neptuno</strong></td>
+              <td style="padding: 0.75rem;">Mares, océanos y terremotos</td>
+              <td style="padding: 0.75rem;">🔱 El tridente y el caballo</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde); background-color: var(--azul-suave);">
+              <td style="padding: 0.75rem;"><strong>Atenea</strong></td>
+              <td style="padding: 0.75rem;"><strong>Minerva</strong></td>
+              <td style="padding: 0.75rem;">Sabiduría, estrategia militar y artesanía</td>
+              <td style="padding: 0.75rem;">🦉 La lechuza y el olivo</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde);">
+              <td style="padding: 0.75rem;"><strong>Apolo</strong></td>
+              <td style="padding: 0.75rem;"><strong>Apolo (Febo)</strong></td>
+              <td style="padding: 0.75rem;">Música, poesía, profecía, luz y medicina</td>
+              <td style="padding: 0.75rem;">🎵 La lira y la corona de laurel</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde); background-color: var(--azul-suave);">
+              <td style="padding: 0.75rem;"><strong>Ártemis</strong></td>
+              <td style="padding: 0.75rem;"><strong>Diana</strong></td>
+              <td style="padding: 0.75rem;">Caza, bosques, naturaleza y la Luna</td>
+              <td style="padding: 0.75rem;">🏹 El arco de plata y el ciervo</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde);">
+              <td style="padding: 0.75rem;"><strong>Ares</strong></td>
+              <td style="padding: 0.75rem;"><strong>Marte</strong></td>
+              <td style="padding: 0.75rem;">Guerra, valor y combate</td>
+              <td style="padding: 0.75rem;">🛡️ El casco, la lanza y el escudo</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde); background-color: var(--azul-suave);">
+              <td style="padding: 0.75rem;"><strong>Afrodita</strong></td>
+              <td style="padding: 0.75rem;"><strong>Venus</strong></td>
+              <td style="padding: 0.75rem;">Amor, deseo y belleza</td>
+              <td style="padding: 0.75rem;">🐚 La concha marina y la paloma</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde);">
+              <td style="padding: 0.75rem;"><strong>Hermes</strong></td>
+              <td style="padding: 0.75rem;"><strong>Mercurio</strong></td>
+              <td style="padding: 0.75rem;">Mensajero divino, viajeros y comercio</td>
+              <td style="padding: 0.75rem;">🪽 El caduceo y las sandalias aladas</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde); background-color: var(--azul-suave);">
+              <td style="padding: 0.75rem;"><strong>Hefesto</strong></td>
+              <td style="padding: 0.75rem;"><strong>Vulcano</strong></td>
+              <td style="padding: 0.75rem;">Fuego, volcanes y herrería</td>
+              <td style="padding: 0.75rem;">🔨 El yunque y el martillo</td>
+            </tr>
+            <tr style="border-bottom: 1px solid var(--borde);">
+              <td style="padding: 0.75rem;"><strong>Deméter</strong></td>
+              <td style="padding: 0.75rem;"><strong>Ceres</strong></td>
+              <td style="padding: 0.75rem;">Agricultura, cosechas y estaciones (de ahí <em>cereal</em>)</td>
+              <td style="padding: 0.75rem;">🌾 La espiga de trigo</td>
+            </tr>
+            <tr style="background-color: var(--azul-suave);">
+              <td style="padding: 0.75rem;"><strong>Dioniso</strong></td>
+              <td style="padding: 0.75rem;"><strong>Baco</strong></td>
+              <td style="padding: 0.75rem;">Vino, fiesta y teatro</td>
+              <td style="padding: 0.75rem;">🍇 El racimo de uvas y la máscara teatral</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: PALABRAS CON HISTORIA OCULTA -->
+    <section id="palabras-historia">
+      <h2>🗣️ 4. Palabras que usas cada día y esconden una historia</h2>
+      <p style="margin-bottom: 1.2rem; color: var(--texto-suave);">
+        Pulsa sobre cada palabra para descubrir su origen secreto en Grecia o Roma:
+      </p>
+
+      <details class="texto-guiado">
+        <summary>🪙 Salario · ¿Por qué cobramos «un salario»?</summary>
+        <p style="margin-top: 0.7rem;">
+          Viene del latín <em>salarium</em> («ración de sal»). En la Antigüedad no existían los frigoríficos y <strong>la sal era tan valiosa como el oro</strong> porque permitía conservar los alimentos. A los soldados y funcionarios romanos se les pagaba una asignación específica para comprar sal.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>😱 Pánico · ¿Qué tiene que ver un dios cabra con tener miedo?</summary>
+        <p style="margin-top: 0.7rem;">
+          Procede del dios griego <strong>Pan</strong>, una divinidad de los bosques mitad hombre y mitad macho cabrío. Cuando alguien perturbaba su siesta en el bosque, Pan lanzaba un grito tan ensordecedor que provocaba un terror colectivo repentino: el <em>terror pánico</em>.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>👟 Nike · ¿Sabías que una de las marcas más famosas del mundo es una diosa griega?</summary>
+        <p style="margin-top: 0.7rem;">
+          <strong>Niké (Νίκη)</strong> era la diosa griega alada de la <strong>victoria</strong>, que acompañaba a Atenea y Zeus. Incluso el famoso logotipo curvo de la marca (el <em>swoosh</em>) está inspirado en el ala de la estatua de la Victoria de Samotracia.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>🏛️ Museo y Música · El regalo de las 9 Musas</summary>
+        <p style="margin-top: 0.7rem;">
+          En la mitología griega, las <strong>Musas</strong> (<em>Moûsai</em>) eran las nueve diosas inspiradoras de las artes y las ciencias. De ellas proceden directamente <strong>música</strong> («el arte de las Musas») y <strong>museo</strong> (<em>mouseîon</em>, «templo o casa dedicada a las Musas»).
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>👔 Candidato · ¿Por qué los políticos se llaman «candidatos»?</summary>
+        <p style="margin-top: 0.7rem;">
+          En Roma, cuando un ciudadano se presentaba a unas elecciones, debía pasear por el Foro vistiendo una toga blanqueada con tiza para destacar entre la multitud. En latín, «blanco brillante» se decía <em>candidus</em>, así que al aspirante vestido de blanco lo llamaban <strong>candidatus</strong>.
+        </p>
+      </details>
+
+      <details class="texto-guiado">
+        <summary>🗺️ Roquetas de Mar y Turaniana · Nuestro propio pasado romano</summary>
+        <p style="margin-top: 0.7rem;">
+          Nuestro instituto lleva con orgullo el nombre de <strong>Turaniana</strong>, el asentamiento costero romano situado en Roquetas de Mar (junto a Aguadulce y La Ribera de la Algaida), clave en la red de comunicaciones de la Bética y en el comercio marítimo de salazones y cerámica en el Mediterráneo.
+        </p>
+      </details>
+    </section>
+
+    <!-- MINI RETO INTERACTIVO -->
+    <section id="reto-curiosidades">
+      <h2>🎮 Pon a prueba tu ojo clásico</h2>
+      <div class="panel-practica">
+        <p style="font-weight: 700; color: var(--azul-oscuro); margin-bottom: 0.8rem;">
+          Si un romano te dijera hoy: <em>«Nos vemos el día de Mercurio del mes de Jano»</em>, ¿qué día sería?
+        </p>
+        <div class="frase-interactiva">
+          <button type="button" class="palabra-btn" onclick="mostrarPista('respuesta-reto', '❌ ¡Casi! El día de Marte sería martes, y el mes de Marte sería marzo.')">Un martes de marzo</button>
+          <button type="button" class="palabra-btn" onclick="mostrarPista('respuesta-reto', '✅ ¡Exacto! <em>Mercurii dies</em> es <strong>miércoles</strong> y <em>Ianuarius</em> (mes del dios Jano) es <strong>enero</strong>.')">Un miércoles de enero</button>
+          <button type="button" class="palabra-btn" onclick="mostrarPista('respuesta-reto', '❌ No exactamente: Júpiter da nombre al jueves y Julio César al mes de julio.')">Un jueves de julio</button>
+        </div>
+        <div id="respuesta-reto" class="explicacion-box" style="display: none; margin-top: 1rem;"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contacto">
+    <div class="footer-grid">
+      <div>
+        <h4>IES Turaniana</h4>
+        <p>Departamento de Lenguas Clásicas (Latín y Griego)<br>
+        Roquetas de Mar (Almería)<br>
+        Tel. Secretaría / Centro: <a href="tel:+34950156721">950 15 67 21</a></p>
+      </div>
+      <div>
+        <h4>Contacto del Departamento</h4>
+        <p><strong>Laura Boix López</strong><br>
+        Jefa del Departamento de Lenguas Clásicas<br>
+        Correo: <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></p>
+      </div>
+      <div>
+        <h4>Navegación</h4>
+        <p><a href="index.html">Inicio</a> · <a href="materias.html">Materias</a> · <a href="alumnado.html">Alumnado</a> · <a href="curiosidades.html">Curiosidades</a><br>
+        <a href="eso4.html">4.º ESO</a> · <a href="bach1.html">1.º Bach</a> · <a href="bach2.html">2.º Bach</a> · <a href="pau.html">PAU</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/app.js"></script>
+</body>
+</html>

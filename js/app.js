@@ -409,3 +409,78 @@ function mostrarPista(idCaja, textoHtml) {
     caja.style.display = 'block';
   }
 }
+
+// ==========================================
+// 5. CONVERSOR DE NOMBRE AL ALFABETO GRIEGO
+// ==========================================
+function convertirNombreGriego() {
+  const input = document.getElementById('input-nombre-griego');
+  const salida = document.getElementById('resultado-nombre-griego');
+  if (!input || !salida) return;
+
+  let texto = input.value.trim();
+  if (!texto) {
+    salida.textContent = 'Λαύρα';
+    return;
+  }
+
+  // Normalizar tildes y aplicar reglas fonéticas básicas al griego clásico
+  let res = texto
+    .replace(/ch/gi, 'χ')
+    .replace(/ph/gi, 'φ')
+    .replace(/th/gi, 'θ')
+    .replace(/ps/gi, 'ψ')
+    .replace(/qu/gi, 'κ')
+    .replace(/ll/gi, 'λ')
+    .replace(/rr/gi, 'ρρ')
+    .replace(/ñ/gi, 'νι');
+
+  const mapa = {
+    'A': 'Α', 'Á': 'Ά', 'B': 'Β', 'C': 'Κ', 'D': 'Δ', 'E': 'Ε', 'É': 'Έ',
+    'F': 'Φ', 'G': 'Γ', 'H': 'Η', 'I': 'Ι', 'Í': 'Ί', 'J': 'Χ', 'K': 'Κ',
+    'L': 'Λ', 'M': 'Μ', 'N': 'Ν', 'O': 'Ο', 'Ó': 'Ό', 'P': 'Π', 'Q': 'Κ',
+    'R': 'Ρ', 'S': 'Σ', 'T': 'Τ', 'U': 'Υ', 'Ú': 'Ύ', 'Ü': 'Υ', 'V': 'Β',
+    'W': 'Ω', 'X': 'Ξ', 'Y': 'Υ', 'Z': 'Ζ',
+    'a': 'α', 'á': 'ά', 'b': 'β', 'c': 'κ', 'd': 'δ', 'e': 'ε', 'é': 'έ',
+    'f': 'φ', 'g': 'γ', 'h': 'η', 'i': 'ι', 'í': 'ί', 'j': 'χ', 'k': 'κ',
+    'l': 'λ', 'm': 'μ', 'n': 'ν', 'o': 'ο', 'ó': 'ό', 'p': 'π', 'q': 'κ',
+    'r': 'ρ', 's': 'σ', 't': 'τ', 'u': 'υ', 'ú': 'ύ', 'ü': 'υ', 'v': 'β',
+    'w': 'ω', 'x': 'ξ', 'y': 'υ', 'z': 'ζ'
+  };
+
+  let griego = '';
+  for (let i = 0; i < res.length; i++) {
+    const ch = res[i];
+    let letra = mapa[ch] || ch;
+    // Sigma final de palabra (ς)
+    if (letra === 'σ' && (i === res.length - 1 || res[i + 1] === ' ')) {
+      letra = 'ς';
+    }
+    griego += letra;
+  }
+  salida.textContent = griego;
+}
+
+// ==========================================
+// 6. CALCULADORA DE NOTA DE ADMISIÓN PAU
+// ==========================================
+function calcularNotaPAU() {
+  const bach = parseFloat(document.getElementById('nota-bach')?.value) || 0;
+  const fase = parseFloat(document.getElementById('nota-fase-acceso')?.value) || 0;
+  const latin = parseFloat(document.getElementById('nota-latin')?.value) || 0;
+  const griego = parseFloat(document.getElementById('nota-griego')?.value) || 0;
+
+  const acceso = (bach * 0.6) + (fase * 0.4);
+  const extraLatin = latin >= 5 ? latin * 0.2 : 0;
+  const extraGriego = griego >= 5 ? griego * 0.2 : 0;
+  const totalExtra = extraLatin + extraGriego;
+  const admision = Math.min(14, acceso + totalExtra);
+
+  const elAcceso = document.getElementById('res-nota-acceso');
+  const elExtra = document.getElementById('res-puntos-extra');
+  const elAdmision = document.getElementById('res-nota-admision');
+
+  if (elAcceso) elAcceso.textContent = acceso.toFixed(2).replace('.', ',');
+  if (elExtra) elExtra.textContent = '+ ' + totalExtra.toFixed(2).replace('.', ',');
+  if (elAdmision) elAdmision.textContent = admision.toFixed(2).replace('.', ',');
+}

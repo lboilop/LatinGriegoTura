@@ -18,6 +18,7 @@
           <li><a href="index.html">Inicio</a></li>
           <li><a href="materias.html">Materias</a></li>
           <li><a href="alumnado.html">Para el alumnado</a></li>
+          <li><a href="curiosidades.html">Curiosidades</a></li>
           <li><a href="eso4.html">4.º ESO</a></li>
           <li><a href="bach1.html">1.º Bach</a></li>
           <li><a href="bach2.html">2.º Bach</a></li>
@@ -42,6 +43,50 @@
     <h1>Preparar la PAU: Latín II y Griego II</h1>
     <p>Guía completa según las orientaciones de las Universidades de Andalucía: estructura de la prueba, textos de Eutropio, Jenofonte y antologías literarias, léxico y simulacros.</p>
   </section>
+  
+  <!-- CALCULADORA DE NOTA DE ADMISIÓN PAU -->
+    <section id="calculadora-pau">
+      <h2>🧮 Calcula cuánto suben tu nota Latín II y Griego II</h2>
+      <div class="panel-practica">
+        <p style="margin-bottom: 1rem; color: var(--texto-suave);">
+          Simula tu nota de admisión universitaria en Andalucía comprobando el impulso de ponderar <strong>0,2</strong> en Latín II y Griego II:
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.2rem;">
+          <div>
+            <label for="nota-bach" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Media Bachillerato (60%):</label>
+            <input type="number" id="nota-bach" min="5" max="10" step="0.01" value="8.00" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
+          </div>
+          <div>
+            <label for="nota-fase-acceso" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Media Fase de Acceso (40%):</label>
+            <input type="number" id="nota-fase-acceso" min="4" max="10" step="0.01" value="7.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
+          </div>
+          <div>
+            <label for="nota-latin" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Latín II (× 0,2):</label>
+            <input type="number" id="nota-latin" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
+          </div>
+          <div>
+            <label for="nota-griego" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Griego II (× 0,2):</label>
+            <input type="number" id="nota-griego" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
+          </div>
+        </div>
+
+        <div style="background: var(--azul-suave); border-left: 5px solid var(--azul-oscuro); padding: 1.1rem; border-radius: 0 10px 10px 0; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1rem; text-align: center;">
+          <div>
+            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ACCESO (SOBRE 10)</span>
+            <strong id="res-nota-acceso" style="font-size: 1.7rem; color: var(--azul-oscuro);">7,80</strong>
+          </div>
+          <div>
+            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">PUNTOS EXTRA CLÁSICAS</span>
+            <strong id="res-puntos-extra" style="font-size: 1.7rem; color: var(--verde-ok);">+ 3,40</strong>
+          </div>
+          <div>
+            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ADMISIÓN (SOBRE 14)</span>
+            <strong id="res-nota-admision" style="font-size: 1.9rem; color: var(--azul-oscuro);">11,20</strong>
+          </div>
+        </div>
+      </div>
+    </section>
 
   <main id="contenido-principal">
     <!-- Estructura del examen -->
