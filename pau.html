@@ -52,7 +52,7 @@
           Selecciona el <strong>grado universitario</strong> que te interesa para aplicar automáticamente las ponderaciones vigentes de <strong>Latín II</strong> y <strong>Griego II</strong> en el Distrito Único Andaluz (DUA):
         </p>
 
- <!-- SELECTOR DE CARRERA -->
+        <!-- SELECTOR DE CARRERA -->
         <div style="margin-bottom: 1.2rem;">
           <label for="grado-universitario" style="display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--azul-oscuro);">
             🎓 Elige el Grado Universitario:
@@ -105,7 +105,7 @@
         </div>
 
         <!-- ENTRADA DE CALIFICACIONES -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.2rem;">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.2rem;">
           <div>
             <label for="nota-bach" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Media Bachillerato (60%):</label>
             <input type="number" id="nota-bach" min="5" max="10" step="0.01" value="8.00" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
@@ -120,7 +120,31 @@
           </div>
           <div>
             <label for="nota-griego" id="label-nota-griego" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Griego II (× 0,2):</label>
-            <input type="number" id
+            <input type="number" id="nota-griego" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
+          </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div style="background: var(--azul-suave); border-left: 5px solid var(--azul-oscuro); padding: 1.1rem; border-radius: 0 10px 10px 0; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1rem; text-align: center;">
+          <div>
+            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ACCESO (SOBRE 10)</span>
+            <strong id="res-nota-acceso" style="font-size: 1.7rem; color: var(--azul-oscuro);">7,80</strong>
+          </div>
+          <div>
+            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">PUNTOS EXTRA CLÁSICAS</span>
+            <strong id="res-puntos-extra" style="font-size: 1.7rem; color: var(--verde-ok);">+ 3,40</strong>
+          </div>
+          <div>
+            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ADMISIÓN (SOBRE 14)</span>
+            <strong id="res-nota-admision" style="font-size: 1.9rem; color: var(--azul-oscuro);">11,20</strong>
+          </div>
+        </div>
+
+        <p style="font-size: 0.83rem; color: var(--texto-suave); margin-top: 0.8rem;">
+          <em>Nota orientativa:</em> Solo suman puntos en la fase de admisión las asignaturas en las que se obtenga al menos un <strong>5,00</strong>. Algunas universidades andaluzas concretas pueden aplicar variaciones puntuales en dobles grados; consulta siempre las tablas oficiales del Distrito Único Andaluz (DUA).
+        </p>
+      </div>
+    </section>
 
   <main id="contenido-principal">
     <!-- Estructura del examen -->
