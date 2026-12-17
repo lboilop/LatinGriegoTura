@@ -52,15 +52,52 @@
           Selecciona el <strong>grado universitario</strong> que te interesa para aplicar automáticamente las ponderaciones vigentes de <strong>Latín II</strong> y <strong>Griego II</strong> en el Distrito Único Andaluz (DUA):
         </p>
 
-        <!-- SELECTOR DE CARRERA -->
+ <!-- SELECTOR DE CARRERA -->
         <div style="margin-bottom: 1.2rem;">
           <label for="grado-universitario" style="display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--azul-oscuro);">
             🎓 Elige el Grado Universitario:
           </label>
-        x-special/nautilus-clipboard
-cut
-file:///home/usuario/Escritorio/web-latin-griego-turaniana/pau.html
+          <select id="grado-universitario" onchange="calcularNotaPAU()" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--azul-claro); border-radius: 10px; font-size: 1rem; font-weight: 600; background-color: var(--blanco); color: var(--azul-oscuro);">
+            <optgroup label="1. Máxima ponderación en ambas (Latín 0,2 · Griego 0,2)">
+              <option value="0.2|0.2" selected>Filología Clásica / Filología Hispánica / Estudios Ingleses / Estudios Franceses</option>
+              <option value="0.2|0.2">Lenguas Modernas / Estudios Árabes e Islámicos / Estudios de Asia Oriental</option>
+              <option value="0.2|0.2">Traducción e Interpretación (Inglés, Francés, Alemán, Árabe y sus dobles grados)</option>
+              <option value="0.2|0.2">Lingüística y Lenguas Aplicadas / Literaturas Comparadas / Industrias del Español</option>
+              <option value="0.2|0.2">Historia / Historia del Arte / Geografía e Historia / Arqueología</option>
+              <option value="0.2|0.2">Humanidades / Filosofía / Gestión Cultural / Información y Documentación</option>
+              <option value="0.2|0.2">Educación Infantil / Educación Primaria / Educación Social (y menciones bilingües)</option>
+              <option value="0.2|0.2">Periodismo / Doble Grado Periodismo + Comunicación Audiovisual</option>
+              <option value="0.2|0.2">Cine y Cultura / Historia y Ciencias de la Música</option>
+              <option value="0.2|0.2">Dobles Grados: Derecho + Filosofía / Trabajo Social + Educación Social</option>
+              <option value="0.2|0.2">Dobles Grados: CAFD + Educación Primaria / Matemáticas + Filosofía / CC. Ambientales + Geografía e Historia</option>
+            </optgroup>
 
+            <optgroup label="2. Máxima ponderación en Latín (Latín 0,2 · Griego 0,1)">
+              <option value="0.2|0.1">Derecho (y Dobles Grados con Derecho: ADE, Criminología, Economía, RRLL, RRII, Gestión Pública...)</option>
+              <option value="0.2|0.1">Publicidad y Relaciones Públicas (y Dobles Grados con Marketing o Turismo)</option>
+              <option value="0.2|0.1">Relaciones Internacionales (y Doble Grado con Ciencias Políticas)</option>
+              <option value="0.2|0.1">Bellas Artes / Conservación y Restauración de Bienes Culturales</option>
+            </optgroup>
+
+            <optgroup label="3. Máxima ponderación en Griego (Latín 0,1 · Griego 0,2)">
+              <option value="0.1|0.2">Antropología Social y Cultural</option>
+            </optgroup>
+
+            <optgroup label="4. Ponderación 0,1 en ambas (Latín 0,1 · Griego 0,1)">
+              <option value="0.1|0.1">Administración y Dirección de Empresas (ADE) / Economía / Análisis Económico / Finanzas y Contabilidad</option>
+              <option value="0.1|0.1">Marketing e Investigación de Mercados / Relaciones Laborales y Recursos Humanos</option>
+              <option value="0.1|0.1">Turismo / Turismo Bilingüe / Doble Grado Turismo + ADE</option>
+              <option value="0.1|0.1">Comunicación / Comunicación Audiovisual / Comunicación Digital / Diseño Gráfico</option>
+              <option value="0.1|0.1">Criminología / Ciencias Políticas y de la Administración / Gestión y Administración Pública</option>
+              <option value="0.1|0.1">Sociología / Trabajo Social / Geografía y Gestión del Territorio</option>
+              <option value="0.1|0.1">Pedagogía / Ciencias Gastronómicas y Gestión Hostelera</option>
+              <option value="0.1|0.1">Ciencias de la Actividad Física y del Deporte (CAFD) / Fisioterapia</option>
+            </optgroup>
+
+            <optgroup label="5. Otros grados">
+              <option value="0|0">Grados técnicos, ingenierías o biosanitarios sin ponderación en Clásicas (0,0 · 0,0)</option>
+            </optgroup>
+          </select>
 
           <div id="info-ponderacion-grado" style="margin-top: 0.6rem; font-size: 0.88rem; font-weight: 700; color: var(--azul-medio); background-color: var(--dorado-suave); padding: 0.55rem 0.9rem; border-radius: 8px; border-left: 4px solid var(--dorado);">
             En este grado: <strong>Latín II pondera × 0,2</strong> y <strong>Griego II pondera × 0,2</strong>.
@@ -83,31 +120,7 @@ file:///home/usuario/Escritorio/web-latin-griego-turaniana/pau.html
           </div>
           <div>
             <label for="nota-griego" id="label-nota-griego" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Griego II (× 0,2):</label>
-            <input type="number" id="nota-griego" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
-          </div>
-        </div>
-
-        <!-- RESULTADOS -->
-        <div style="background: var(--azul-suave); border-left: 5px solid var(--azul-oscuro); padding: 1.1rem; border-radius: 0 10px 10px 0; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1rem; text-align: center;">
-          <div>
-            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ACCESO (SOBRE 10)</span>
-            <strong id="res-nota-acceso" style="font-size: 1.7rem; color: var(--azul-oscuro);">7,80</strong>
-          </div>
-          <div>
-            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">PUNTOS EXTRA CLÁSICAS</span>
-            <strong id="res-puntos-extra" style="font-size: 1.7rem; color: var(--verde-ok);">+ 3,40</strong>
-          </div>
-          <div>
-            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ADMISIÓN (SOBRE 14)</span>
-            <strong id="res-nota-admision" style="font-size: 1.9rem; color: var(--azul-oscuro);">11,20</strong>
-          </div>
-        </div>
-
-        <p style="font-size: 0.83rem; color: var(--texto-suave); margin-top: 0.8rem;">
-          <em>Nota orientativa:</em> Solo suman puntos en la fase de admisión las asignaturas en las que se obtenga al menos un <strong>5,00</strong>. Algunas universidades andaluzas concretas pueden aplicar variaciones puntuales en dobles grados; consulta siempre las tablas oficiales del Distrito Único Andaluz (DUA).
-        </p>
-      </div>
-    </section>
+            <input type="number" id
 
   <main id="contenido-principal">
     <!-- Estructura del examen -->
