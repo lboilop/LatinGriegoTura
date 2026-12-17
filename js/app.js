@@ -483,4 +483,55 @@ function calcularNotaPAU() {
   if (elAcceso) elAcceso.textContent = acceso.toFixed(2).replace('.', ',');
   if (elExtra) elExtra.textContent = '+ ' + totalExtra.toFixed(2).replace('.', ',');
   if (elAdmision) elAdmision.textContent = admision.toFixed(2).replace('.', ',');
+ 
+}
+
+
+// ==========================================
+// 6. CALCULADORA DE NOTA DE ADMISIÓN PAU POR GRADO
+// ==========================================
+function calcularNotaPAU() {
+  const selectorGrado = document.getElementById('grado-universitario');
+  let pondLatin = 0.2;
+  let pondGriego = 0.2;
+
+  if (selectorGrado && selectorGrado.value.includes('|')) {
+    const partes = selectorGrado.value.split('|');
+    pondLatin = parseFloat(partes[0]) || 0;
+    pondGriego = parseFloat(partes[1]) || 0;
+  }
+
+  // Actualizar etiquetas y aviso informativo según la carrera elegida
+  const labelLatin = document.getElementById('label-nota-latin');
+  const labelGriego = document.getElementById('label-nota-griego');
+  const infoGrado = document.getElementById('info-ponderacion-grado');
+
+  const textoPondL = pondLatin.toFixed(1).replace('.', ',');
+  const textoPondG = pondGriego.toFixed(1).replace('.', ',');
+
+  if (labelLatin) labelLatin.textContent = `Nota Latín II (× ${textoPondL}):`;
+  if (labelGriego) labelGriego.textContent = `Nota Griego II (× ${textoPondG}):`;
+  if (infoGrado) {
+    infoGrado.innerHTML = `En este grado: <strong>Latín II pondera × ${textoPondL}</strong> y <strong>Griego II pondera × ${textoPondG}</strong>.`;
+  }
+
+  // Calcular notas
+  const bach = parseFloat(document.getElementById('nota-bach')?.value) || 0;
+  const fase = parseFloat(document.getElementById('nota-fase-acceso')?.value) || 0;
+  const latin = parseFloat(document.getElementById('nota-latin')?.value) || 0;
+  const griego = parseFloat(document.getElementById('nota-griego')?.value) || 0;
+
+  const acceso = (bach * 0.6) + (fase * 0.4);
+  const extraLatin = latin >= 5 ? latin * pondLatin : 0;
+  const extraGriego = griego >= 5 ? griego * pondGriego : 0;
+  const totalExtra = extraLatin + extraGriego;
+  const admision = Math.min(14, acceso + totalExtra);
+
+  const elAcceso = document.getElementById('res-nota-acceso');
+  const elExtra = document.getElementById('res-puntos-extra');
+  const elAdmision = document.getElementById('res-nota-admision');
+
+  if (elAcceso) elAcceso.textContent = acceso.toFixed(2).replace('.', ',');
+  if (elExtra) elExtra.textContent = '+ ' + totalExtra.toFixed(2).replace('.', ',');
+  if (elAdmision) elAdmision.textContent = admision.toFixed(2).replace('.', ',');
 }

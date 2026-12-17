@@ -44,14 +44,51 @@
     <p>Guía completa según las orientaciones de las Universidades de Andalucía: estructura de la prueba, textos de Eutropio, Jenofonte y antologías literarias, léxico y simulacros.</p>
   </section>
   
-  <!-- CALCULADORA DE NOTA DE ADMISIÓN PAU -->
+  <!-- CALCULADORA DE NOTA DE ADMISIÓN PAU POR GRADO UNIVERSITARIO -->
     <section id="calculadora-pau">
-      <h2>🧮 Calcula cuánto suben tu nota Latín II y Griego II</h2>
+      <h2>🧮 Calculadora de nota de admisión PAU (Andalucía)</h2>
       <div class="panel-practica">
         <p style="margin-bottom: 1rem; color: var(--texto-suave);">
-          Simula tu nota de admisión universitaria en Andalucía comprobando el impulso de ponderar <strong>0,2</strong> en Latín II y Griego II:
+          Selecciona el <strong>grado universitario</strong> que te interesa para aplicar automáticamente las ponderaciones vigentes de <strong>Latín II</strong> y <strong>Griego II</strong> en el Distrito Único Andaluz (DUA):
         </p>
 
+        <!-- SELECTOR DE CARRERA -->
+        <div style="margin-bottom: 1.2rem;">
+          <label for="grado-universitario" style="display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--azul-oscuro);">
+            🎓 Elige el Grado Universitario:
+          </label>
+          <select id="grado-universitario" onchange="calcularNotaPAU()" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--azul-claro); border-radius: 10px; font-size: 1rem; font-weight: 600; background-color: var(--blanco); color: var(--azul-oscuro);">
+            <optgroup label="Artes y Humanidades (Latín 0,2 · Griego 0,2)">
+              <option value="0.2|0.2" selected>Filología Clásica / Filología Hispánica / Estudios Ingleses / Lenguas Modernas</option>
+              <option value="0.2|0.2">Traducción e Interpretación</option>
+              <option value="0.2|0.2">Historia / Historia del Arte / Geografía y Gestión del Territorio</option>
+              <option value="0.2|0.2">Humanidades / Filosofía / Arqueología / Patrimonio Cultural</option>
+              <option value="0.2|0.2">Bellas Artes / Conservación y Restauración / Diseño</option>
+            </optgroup>
+            <optgroup label="Ciencias Sociales, Jurídicas y Educación">
+              <option value="0.2|0.2">Derecho / Doble Grado Derecho y ADE / Derecho y Criminología</option>
+              <option value="0.2|0.2">Educación Infantil / Educación Primaria / Pedagogía / Educación Social</option>
+              <option value="0.2|0.1">Periodismo / Comunicación Audiovisual / Publicidad y RR. PP. (Latín 0,2 · Griego 0,1)</option>
+              <option value="0.2|0.1">Turismo / Relaciones Laborales y Recursos Humanos (Latín 0,2 · Griego 0,1)</option>
+              <option value="0.2|0.1">Administración y Dirección de Empresas (ADE) / Economía / Marketing (Latín 0,2 · Griego 0,1)</option>
+              <option value="0.2|0.1">Criminología / Ciencias Políticas / Trabajo Social / Sociología (Latín 0,2 · Griego 0,1)</option>
+            </optgroup>
+            <optgroup label="Ciencias de la Salud">
+              <option value="0.2|0.1">Psicología / Logopedia (Latín 0,2 · Griego 0,1)</option>
+              <option value="0.1|0.1">Enfermería / Fisioterapia / Terapia Ocupacional (Latín 0,1 · Griego 0,1)</option>
+            </optgroup>
+            <optgroup label="Otros grados">
+              <option value="0.1|0.1">Otros grados con ponderación general (Latín 0,1 · Griego 0,1)</option>
+              <option value="0|0">Grados técnicos o biosanitarios sin ponderación en Clásicas (0,0 · 0,0)</option>
+            </optgroup>
+          </select>
+
+          <div id="info-ponderacion-grado" style="margin-top: 0.6rem; font-size: 0.88rem; font-weight: 700; color: var(--azul-medio); background-color: var(--dorado-suave); padding: 0.55rem 0.9rem; border-radius: 8px; border-left: 4px solid var(--dorado);">
+            En este grado: <strong>Latín II pondera × 0,2</strong> y <strong>Griego II pondera × 0,2</strong>.
+          </div>
+        </div>
+
+        <!-- ENTRADA DE CALIFICACIONES -->
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.2rem;">
           <div>
             <label for="nota-bach" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Media Bachillerato (60%):</label>
@@ -62,15 +99,16 @@
             <input type="number" id="nota-fase-acceso" min="4" max="10" step="0.01" value="7.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
           </div>
           <div>
-            <label for="nota-latin" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Latín II (× 0,2):</label>
+            <label for="nota-latin" id="label-nota-latin" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Latín II (× 0,2):</label>
             <input type="number" id="nota-latin" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
           </div>
           <div>
-            <label for="nota-griego" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Griego II (× 0,2):</label>
+            <label for="nota-griego" id="label-nota-griego" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Griego II (× 0,2):</label>
             <input type="number" id="nota-griego" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
           </div>
         </div>
 
+        <!-- RESULTADOS -->
         <div style="background: var(--azul-suave); border-left: 5px solid var(--azul-oscuro); padding: 1.1rem; border-radius: 0 10px 10px 0; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1rem; text-align: center;">
           <div>
             <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ACCESO (SOBRE 10)</span>
@@ -85,6 +123,10 @@
             <strong id="res-nota-admision" style="font-size: 1.9rem; color: var(--azul-oscuro);">11,20</strong>
           </div>
         </div>
+
+        <p style="font-size: 0.83rem; color: var(--texto-suave); margin-top: 0.8rem;">
+          <em>Nota orientativa:</em> Solo suman puntos en la fase de admisión las asignaturas en las que se obtenga al menos un <strong>5,00</strong>. Algunas universidades andaluzas concretas pueden aplicar variaciones puntuales en dobles grados; consulta siempre las tablas oficiales del Distrito Único Andaluz (DUA).
+        </p>
       </div>
     </section>
 
