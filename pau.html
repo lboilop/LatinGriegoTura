@@ -355,7 +355,7 @@
       <!-- Subnavegación interna de Latín II -->
       <div class="subnav-pau">
         <button id="subbtn-lat-lit" class="btn-subtab activo" onclick="cambiarSubtabLatin('lit')">
-         📚 Literatura Latina (24 textos oficiales PAU 2027)
+         📚 Literatura Latina (25 textos oficiales PAU 2027)
         </button>
         <button id="subbtn-lat-trad" class="btn-subtab" onclick="cambiarSubtabLatin('trad')">
           ✍️ Traducción: Eutropio (Libros I–V) y Antología Poética
@@ -557,7 +557,7 @@
 
         <!-- CONTENEDOR DINÁMICO DE FICHA DE TEXTO SELECCIONADO -->
         <div id="vista-detalle-literatura" style="display: none;">
-          <button onclick="volverAlIndice()" class="btn-practicar" style="margin-bottom: 1rem;">← Volver al índice de los 17 textos</button>
+<button onclick="volverAlIndice()" class="btn-practicar" style="margin-bottom: 1rem;">← Volver al índice de los 25 textos</button>
           <div id="contenido-ficha-dinamica" class="ficha-texto"></div>
         </div>
       </div>
@@ -842,10 +842,10 @@
     }
 
     // 5. Base de datos completa con las 17 fichas oficiales de Literatura Latina (PAU 2027)
-   // 3. FICHAS DE LITERATURA LATINA (17 TEXTOS · PREGUNTA 3 ESTANDARIZADA PAU)
+   //// 3. FICHAS DE LITERATURA LATINA (25 TEXTOS · PREGUNTA 3 ESTANDARIZADA PAU)
     const fichasLiteratura = {
       'cesar-galia': {
-        titulo: '1. Toda la Galia está dividida en tres partes',
+        titulo: '1. Descripción de la Galia',
         autorObra: 'Julio César, Guerra de las Galias I.1 (Historiografía · Siglo I a. C.)',
         resumen: [
           'César abre su obra describiendo la Galia como un geógrafo y etnógrafo: delimita sus regiones, pueblos y fronteras naturales.',
@@ -879,7 +879,7 @@
 
       'salustio-catilina': {
         titulo: '2. Retrato de Catilina',
-        autorObra: 'Salustio, La Conjuración de Catilina I.5 (Historiografía · Siglo I a. C.)',
+        autorObra: 'Salustio, Conjuración de Catilina I.5 (Historiografía · Siglo I a. C.)',
         resumen: [
           'Salustio traza un retrato físico, psicológico y moral de Lucio Sergio Catilina, jefe de la conspiración del año 63 a. C.',
           'Destaca sus extraordinarias dotes físicas (aguante ante el hambre, el frío y el insomnio) puestas al servicio de una mente perversa y ambiciosa.',
@@ -944,7 +944,7 @@
       },
 
       'livio-sabinas': {
-        titulo: '4. El rapto de las sabinas',
+        titulo: '4. Rapto de las Sabinas',
         autorObra: 'Tito Livio, Historia de Roma desde su fundación I.9 (Historiografía · Época de Augusto)',
         resumen: [
           'La recién fundada Roma tiene fuerza militar, pero carece de mujeres para asegurar su continuidad.',
@@ -977,8 +977,8 @@
       },
 
       'livio-anibal': {
-        titulo: '5. La guerra más memorable: el juramento de Aníbal',
-        autorObra: 'Tito Livio, Historia de Roma desde su fundación XXI.1-2 (Historiografía · Época de Augusto)',
+        titulo: '5. Preámbulo a la Segunda Guerra Púnica',
+        autorObra: 'Tito Livio, Historia de Roma desde su fundación XXI.1-2.3 (Historiografía · Época de Augusto)',
         resumen: [
           'Al iniciar la tercera década de su obra (Libro XXI), Tito Livio anuncia el relato de la Segunda Guerra Púnica como la guerra más memorable jamás librada.',
           'Explica el odio mutuo entre romanos y cartagineses tras la pérdida de Sicilia y Cerdeña.',
@@ -990,7 +990,7 @@
           {
             pregunta: '1. Identifica la obra, el autor y el acontecimiento histórico',
             pista: 'Comienzo de la narración de la Segunda Guerra Púnica en la obra de Tito Livio.',
-            respuesta: 'Pertenece al Libro XXI (caps. 1-2) de <em>Historia de Roma desde su fundación</em> (<em>Ab Urbe condita</em>), de <strong>Tito Livio</strong>. Introduce la <strong>Segunda Guerra Púnica</strong>.'
+            respuesta: 'Pertenece al Libro XXI (caps. 1-2.3) de <em>Historia de Roma desde su fundación</em> (<em>Ab Urbe condita</em>), de <strong>Tito Livio</strong>. Introduce la <strong>Segunda Guerra Púnica</strong>.'
           },
           {
             pregunta: '2. Resume las causas del conflicto y el episodio del juramento',
@@ -1010,7 +1010,7 @@
       },
 
       'tacito-anales': {
-        titulo: '6. Sin ira ni parcialidad: de los reyes a Augusto',
+        titulo: '6. Historia resumida de Roma; Augusto, primer emperador',
         autorObra: 'Tácito, Anales I.1-2 (Historiografía · Siglos I-II d. C.)',
         resumen: [
           'Tácito resume toda la evolución política de Roma: de los reyes a la República establecida por Lucio Bruto, las guerras civiles y el Principado de Augusto.',
@@ -1043,7 +1043,7 @@
       },
 
       'virgilio-caballo': {
-        titulo: '7. El caballo de Troya y el aviso de Laocoonte',
+        titulo: '7. Caída de Troya: el caballo y el aviso de Laocoonte',
         autorObra: 'Virgilio, Eneida II.1-57 (Poesía Épica · Época de Augusto)',
         resumen: [
           'En el banquete de la reina Dido en Cartago, Eneas inicia el relato doloroso de la caída de Troya.',
@@ -1076,7 +1076,7 @@
       },
 
       'virgilio-laocoonte': {
-        titulo: '8. Laocoonte y las serpientes; el caballo entra en Troya',
+        titulo: '8. Laocoonte y la serpiente; entrada del caballo',
         autorObra: 'Virgilio, Eneida II.199-267 (Poesía Épica · Época de Augusto)',
         resumen: [
           'Mientras Laocoonte sacrifica un toro junto al mar, dos monstruosas serpientes marinas emergen desde Ténedos y estrangulan primero a sus dos hijos y luego al propio sacerdote.',
@@ -1109,7 +1109,7 @@
       },
 
       'virgilio-dido': {
-        titulo: '9. Eneas abandona Cartago y reacción de Dido',
+        titulo: '9. Eneas es conminado por los dioses a salir de Cartago. Reacción de Dido',
         autorObra: 'Virgilio, Eneida IV.268-332 (Poesía Épica · Época de Augusto)',
         resumen: [
           'Mercurio transmite a Eneas la orden imperativa de Júpiter: debe abandonar Cartago y navegar hacia Italia para fundar el futuro Imperio romano.',
@@ -1140,8 +1140,9 @@
           { q: '¿Qué valor romano encarna Eneas al obedecer el mandato divino pese a amar a Dido?', opciones: ['La pietas (sumisión al deber religioso y patriótico)', 'La avaritia', 'La superbia'], correcta: 0, explicacion: 'El "pío Eneas" antepone su deber hacia los dioses, su patria y su hijo Ascanio a sus sentimientos.' }
         ]
       },
-     'virgilio-turno': {
-        titulo: '10. Desenlace del combate final entre Eneas y Turno',
+   
+   'virgilio-turno': {
+        titulo: '10. Desenlace del combate entre Eneas y Turno',
         autorObra: 'Virgilio, Eneida XII.888-952 (Poesía Épica · Época de Augusto)',
         resumen: [
           'En el duelo decisivo por el Lacio, Eneas hiere a Turno en el muslo con su lanza.',
@@ -1206,72 +1207,318 @@
         ]
       },
 
-      'catulo-lesbia': {
-        titulo: '12. Ciclo de Lesbia (Poesías 2, 5, 8, 51, 83, 85 y 87)',
-        autorObra: 'Catulo, Poesías (Poesía Lírica · Siglo I a. C.)',
+      'catulo-2': {
+        titulo: '12. El gorrión de Lesbia (Passer, deliciae meae puellae)',
+        autorObra: 'Catulo, Poesías 2 (Poesía Lírica · Siglo I a. C.)',
         resumen: [
-          'Catulo (líder de los poetae novi o neotéricos) coloca su experiencia amorosa íntima en el centro de la poesía latina.',
-          'Los poemas recorren toda la pasión por Lesbia (Clodia): la ternura (poema 2), el carpe diem (poema 5, «Vivamos, Lesbia mía»), los celos inspirados en Safo (poema 51), el desengaño (poema 8) y la paradoja amor-odio (poema 85, «Odi et amo»).'
+          'El poeta se dirige tiernamente al gorrión mascota de su amada Lesbia, con el que ella juega para aliviar su pena amorosa.',
+          'Catulo expresa el deseo íntimo de poder jugar él mismo con el pajarillo como hace Lesbia para calmar el tormento de su corazón.'
         ],
-        palabrasClave: '<strong>Poetae novi (neotéricos):</strong> Poetas que buscan la brevedad, la perfección formal y la expresión subjetiva. · <strong>Odi et amo:</strong> «Odio y amo».',
-        textoEspanol: '«Vivamos, Lesbia mía, y amemos, y todas las habladurías de los viejos demasiado severos valorémoslas en un solo as. Los soles pueden ponerse y volver a salir: nosotros, una vez que se apaga nuestra breve luz, tenemos que dormir una única noche eterna...» (Poema 5) · «Odio y amo. ¿Por qué lo hago, acaso preguntas? No lo sé, pero siento que ocurre y me atormento.» (Poema 85)',
+        palabrasClave: '<strong>Poetae novi:</strong> Poesía breve, refinada y cotidiana. · <strong>Lusus amoris:</strong> El juego amoroso.',
+        textoEspanol: '«Gorrión, delicia de mi niña, con el que suele jugar, al que suele tener en su regazo, al que suele dar la punta del dedo cuando se acerca y provocar sus mordiscos agudos... ¡Ojalá pudiera jugar contigo como ella misma y aliviar las tristes penas de mi espíritu!»',
         guia: [
           {
-            pregunta: '1. Identifica al autor, su movimiento literario y la destinataria de estos poemas',
-            pista: 'Poeta de Verona del siglo I a. C., figura central de los poetae novi.',
-            respuesta: 'Pertenecen a las <strong><em>Poesías</em></strong> (<em>Carmina</em>) de <strong>Cayo Valerio Catulo</strong> (siglo I a. C., movimiento de los <em>poetae novi</em>), dedicadas a <strong>Lesbia</strong> (pseudónimo literario de Clodia, en homenaje a Safo de Lesbos).'
+            pregunta: '1. Identifica la obra, el autor y su movimiento literario',
+            pista: 'Poeta de Verona del siglo I a. C., líder de los poetae novi.',
+            respuesta: 'Pertenece al poema 2 de las <strong><em>Poesías</em></strong> (<em>Carmina</em>) de <strong>Cayo Valerio Catulo</strong> (siglo I a. C., movimiento de los <em>poetae novi</em> o neotéricos).'
           },
           {
-            pregunta: '2. Explica la evolución sentimental del ciclo de Lesbia y los tópicos que aparecen',
-            pista: 'Desde la invitación a gozar el presente (carpe diem) hasta el desgarro contradictorio de Odi et amo.',
-            respuesta: 'El ciclo refleja el paso de la alegría amorosa y la invitación a vivir el presente frente a la brevedad de la vida (poema 5) al tormento de los celos y la infidelidad, sintetizado en la contradicción entre deseo y rechazo del poema 85.'
+            pregunta: '2. Resume el tema del poema y el sentimiento que expresa el poeta',
+            pista: 'Observa el contraste entre la ternura del juego de Lesbia y la melancolía interna de Catulo.',
+            respuesta: 'El poeta contempla cómo Lesbia se entretiene con su gorrión para calmar su ardor amoroso y desea encontrar él mismo ese consuelo para aliviar su propia inquietud sentimental.'
           },
           {
             pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
-            pista: 'Género: Poesía lírica (neotérica). Fíjate en el subjetivismo íntimo (yo poético), los tópicos amorosos/vitales y la brevedad expresiva.',
-            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (corriente de los <em>poetae novi</em>), caracterizada por la expresión subjetiva e íntima de los sentimientos del "yo" poético, el tratamiento de temas amorosos y existenciales, el cuidado formal y la brevedad intensa (influencia alejandrina y de Safo).<br>• <strong>Ejemplo 1 (Subjetivismo íntimo y expresión directa del "yo"):</strong> El poeta desnuda su conflicto interior en primera persona («Odio y amo... siento que ocurre y me atormento»).<br>• <strong>Ejemplo 2 (Tópico del <em>carpe diem</em> y brevedad epigramática):</strong> Exhortación a disfrutar el amor frente a la muerte definitiva («Vivamos, Lesbia mía, y amemos... una vez que se apaga nuestra breve luz, tenemos que dormir una única noche eterna») y condensación extrema en un dístico (poema 85).'
+            pista: 'Género: Poesía lírica (neotérica). Fíjate en la subjetividad íntima (yo/tú poético) y en el tono cotidiano y delicado.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (corriente neotérica), caracterizada por el subjetivismo íntimo, la expresión directa de emociones personales, el tratamiento de escenas cotidianas delicadas y la brevedad formal.<br>• <strong>Ejemplo 1 (Subjetivismo y expresión directa del sentimiento):</strong> El poeta desnuda su estado anímico en primera persona («¡Ojalá pudiera jugar contigo... y aliviar las tristes penas de mi espíritu!»).<br>• <strong>Ejemplo 2 (Cotidianidad refinada y apelación lírica):</strong> Uso del vocativo afectuoso hacia una mascota cotidiana («Gorrión, delicia de mi niña») frente a los grandes temas bélicos de la épica.'
           }
         ],
         quiz: [
-          { q: '¿A quién rinde homenaje el pseudónimo "Lesbia" elegido por Catulo?', opciones: ['A la poetisa griega Safo de Lesbos', 'A la diosa Venus', 'A la reina Dido'], correcta: 0, explicacion: 'Catulo llamó Lesbia a su amada Clodia en honor a Safo, nacida en la isla de Lesbos.' },
-          { q: '¿Qué famoso dístico resume la contradicción sentimental de Catulo en el poema 85?', opciones: ['Odi et amo (Odio y amo)', 'Carpe diem', 'Veni, vidi, vici'], correcta: 0, explicacion: 'El poema 85 comienza con el célebre «Odi et amo».' }
+          { q: '¿Qué desea Catulo al dirigirse al gorrión de Lesbia en el poema 2?', opciones: ['Poder jugar con él para aliviar las penas de su espíritu', 'Liberarlo en el bosque'], correcta: 0, explicacion: 'Catulo desea aliviar sus tristezas jugando con el gorrión como lo hace Lesbia.' }
         ]
       },
 
-      'horacio-topicos': {
-        titulo: '13. Carpe diem, Tempus fugit y Beatus ille',
-        autorObra: 'Horacio, Odas I.11, II.14 y Epodos 2 (Poesía Lírica · Época de Augusto)',
+      'catulo-5': {
+        titulo: '13. Vivamos y amemos (Vivamus, mea Lesbia, atque amemus)',
+        autorObra: 'Catulo, Poesías 5 (Poesía Lírica · Siglo I a. C.)',
         resumen: [
-          'Quinto Horacio Flaco representa la madurez clásica de la lírica latina en época de Augusto, caracterizada por el equilibrio formal y la creación de tópicos universales.',
-          'Oda I.11 (a Leucónoe): formula el «Carpe diem» («aprovecha el día»). Oda II.14 (a Póstumo): desarrolla el «Tempus fugit». Epodo 2: inaugura el tópico del «Beatus ille».'
+          'Célebre invitación vitalista al amor y al disfrute del presente (carpe diem) despreciando las críticas moralistas de los viejos severos.',
+          'Contrasta el ciclo eterno de la naturaleza (los soles se ponen y vuelven a salir) con la brevedad irrepetible de la vida humana (una única noche eterna de muerte).'
         ],
-        palabrasClave: '<strong>Carpe diem:</strong> Aprovecha el presente sin fiarte del futuro. · <strong>Tempus fugit:</strong> Fugacidad irrecuperable del tiempo. · <strong>Beatus ille:</strong> Alabanza de la vida retirada en el campo.',
-        textoEspanol: '«No indagues —no es lícito saberlo— qué fin a mí y a ti nos tienen asignado los dioses, Leucónoe, ni tientes los cálculos babilonios... Sé sabia, filtra el vino y adapta a un breve espacio una larga esperanza. Mientras hablamos, habrá huido envidioso el tiempo: aprovecha el día, fiándote lo menos posible del mañana.» (Oda I.11) · «¡Ay, Póstumo, Póstumo, los años fugaces se deslizan y la piedad no pondrá freno a las arrugas ni a la vejez inminente ni a la muerte indomable!» (Oda II.14)',
+        palabrasClave: '<strong>Carpe diem:</strong> Disfruta el presente antes de que llegue la muerte. · <strong>Subjuntivo exhortativo:</strong> Vivamus, amemus, aestimemus.',
+        textoEspanol: '«Vivamos, Lesbia mía, y amemos, y todas las habladurías de los viejos demasiado severos valorémoslas en un solo as. Los soles pueden ponerse y volver a salir: nosotros, una vez que se apaga nuestra breve luz, tenemos que dormir una única noche eterna. Dame mil besos, luego cien, luego otros mil...»',
         guia: [
           {
-            pregunta: '1. Identifica al autor, sus obras y los tres grandes tópicos horacianos',
-            pista: 'Poeta lírico protegido por Mecenas y Augusto; relaciona cada poema con su tópico latino.',
-            respuesta: 'Pertenece a <strong>Quinto Horacio Flaco</strong> (época de Augusto): <em>Odas</em> I.11 contiene el <strong><em>Carpe diem</em></strong>; <em>Odas</em> II.14 expresa el <strong><em>Tempus fugit</em></strong> y la igualdad ante la muerte; y <em>Epodos</em> 2 desarrolla el <strong><em>Beatus ille</em></strong> (alabanza de la vida campestre).'
+            pregunta: '1. Identifica la obra, el autor y el ciclo al que pertenece',
+            pista: 'Poema emblemático del ciclo de Lesbia de Catulo (siglo I a. C.).',
+            respuesta: 'Pertenece al poema 5 de las <strong><em>Poesías</em></strong> de <strong>Catulo</strong> (siglo I a. C.), dentro del ciclo dedicado a <strong>Lesbia</strong>.'
           },
           {
-            pregunta: '2. Explica el mensaje filosófico de estos poemas y la ironía final del Epodo 2',
-            pista: 'Influencia epicúrea de disfrutar el presente con moderación; en el Epodo 2 habla el usurero Alfio.',
-            respuesta: 'Horacio aconseja aceptar con serenidad la fugacidad del tiempo y gozar el presente sin angustia por el futuro; en el <em>Epodo</em> 2 añade un giro irónico al revelar que el elogio del campo lo pronuncia el prestamista Alfio.'
+            pregunta: '2. Resume el contenido del poema y la oposición entre el sol y la vida humana',
+            pista: 'Los soles renacen cada día; la vida humana solo tiene una breve luz seguida de una noche perpetua.',
+            respuesta: 'Catulo exhorta a Lesbia a vivir y amarse sin hacer caso de los moralistas, recordando que, mientras los astros vuelven a salir cada día, para los humanos la muerte es una noche eterna tras una breve luz.'
           },
           {
             pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
-            pista: 'Género: Poesía lírica. Fíjate en la reflexión moral/existencial, el destinatario lírico (tú poético) y los tópicos universales.',
-            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (lírica culta de época de Augusto), caracterizada por la reflexión íntima y filosófica sobre el tiempo, la muerte y la felicidad, el diálogo con un destinatario (tú lírico), la perfección métrica y la creación de tópicos literarios.<br>• <strong>Ejemplo 1 (Apelación directa a un destinatario / tú lírico):</strong> El poeta se dirige personalmente a interlocutores concretos mediante vocativos («qué fin a mí y a ti nos tienen asignado los dioses, Leucónoe», «¡Ay, Póstumo, Póstumo!»).<br>• <strong>Ejemplo 2 (Reflexión filosófica y tópicos universales):</strong> Desarrollo del <em>carpe diem</em> y del <em>tempus fugit</em> como respuesta serena ante la fugacidad de la vida («Mientras hablamos, habrá huido envidioso el tiempo: aprovecha el día»).'
+            pista: 'Género: Poesía lírica. Fíjate en la exhortación amorosa en primera persona y en el tópico de la fugacidad de la vida (carpe diem).',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong>, caracterizada por la expresión subjetiva del amor, la apelación directa a la amada y el desarrollo de tópicos existenciales sobre el paso del tiempo y la muerte.<br>• <strong>Ejemplo 1 (Exhortación lírica en primera persona y apelación a la amada):</strong> Uso de subjuntivos exhortativos y vocativo íntimo («Vivamos, Lesbia mía, y amemos»).<br>• <strong>Ejemplo 2 (Tópico del <em>carpe diem</em> y fugacidad de la vida):</strong> Contraste metafórico entre la luz vital y la muerte («una vez que se apaga nuestra breve luz, tenemos que dormir una única noche eterna»).'
           }
         ],
         quiz: [
-          { q: '¿En qué poema de Horacio aparece literalmente la expresión "Carpe diem"?', opciones: ['En la Oda I.11 (dirigida a Leucónoe)', 'En el Epodo 2', 'En la Eneida'], correcta: 0, explicacion: '«Carpe diem, quam minimum credula postero» cierra la Oda I.11 a Leucónoe.' },
-          { q: '¿Quién pronuncia el famoso elogio de la vida del campo ("Beatus ille...") en el Epodo 2?', opciones: ['El usurero Alfio', 'El emperador Augusto', 'Julio César'], correcta: 0, explicacion: 'Horacio pone el discurso en boca del prestamista Alfio, añadiendo un giro irónico al final.' }
+          { q: '¿Qué metáfora emplea Catulo en el poema 5 para referirse a la muerte?', opciones: ['Una única noche eterna que hay que dormir', 'Un viaje por el mar'], correcta: 0, explicacion: '«Nox est perpetua una dormienda» (hay que dormir una única noche eterna).' }
+        ]
+      },
+
+      'catulo-8': {
+        titulo: '14. Desengaño y ruptura con Lesbia (Miser Catulle, desinas ineptire)',
+        autorObra: 'Catulo, Poesías 8 (Poesía Lírica · Siglo I a. C.)',
+        resumen: [
+          'En un monólogo interior lleno de dolor, Catulo se habla a sí mismo en segunda persona («Desdichado Catulo, deja de hacer locuras») para aceptar que su amor con Lesbia ha muerto.',
+          'Evoca con nostalgia los días luminosos en que ella lo amaba y trata de imponerse firmeza (obdura), aunque termina preguntándose quién amará ahora a Lesbia.'
+        ],
+        palabrasClave: '<strong>Desdoblamiento del yo:</strong> El poeta dialoga consigo mismo. · <strong>Obdura:</strong> «Mantente firme», estribillo de autoafirmación.',
+        textoEspanol: '«Desdichado Catulo, deja de hacer locuras, y lo que ves que se ha perdido dalo por perdido. Brillaron en otro tiempo para ti soles luminosos, cuando acudías adonde la joven te llevaba, amada por mí como ninguna será amada... Ahora ella ya no quiere: tú tampoco quieras, impotente, ni persigas a la que huye, ni vivas desdichado, sino resiste con ánimo obstinado, mantente firme...»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el momento sentimental dentro del ciclo de Lesbia',
+            pista: 'Poema de ruptura y desengaño de Catulo.',
+            respuesta: 'Pertenece al poema 8 de las <strong><em>Poesías</em></strong> de <strong>Catulo</strong> (siglo I a. C.) y refleja la crisis y ruptura de su relación con Lesbia.'
+          },
+          {
+            pregunta: '2. Explica la estructura emocional del poema: pasado luminoso frente a presente doloroso',
+            pista: 'Contrasta los «soles luminosos» del pasado con la negativa actual de Lesbia y sus dudas finales.',
+            respuesta: 'Catulo contrapone la felicidad pasada («brillaron en otro tiempo para ti soles luminosos») con el rechazo actual de Lesbia; aunque se ordena mantenerse firme, al final revela que sigue enamorado preguntándole quién la amará ahora.'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica. Observa el desdoblamiento introspectivo del "yo" y la intensidad emotiva.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong>, caracterizada por la introspección psicológica, la expresión directa del sufrimiento amoroso y el uso de recursos expresivos como el apóstrofe y la repetición.<br>• <strong>Ejemplo 1 (Introspección y desdoblamiento del yo lírico):</strong> El poeta se interpela a sí mismo como interlocutor («Desdichado Catulo, deja de hacer locuras»).<br>• <strong>Ejemplo 2 (Expresión patética del desamor mediante repeticiones e imperativos):</strong> Acumulación de órdenes para vencerse a sí mismo («resiste con ánimo obstinado, mantente firme»).'
+          }
+        ],
+        quiz: [
+          { q: '¿A quién se dirige Catulo al comienzo del poema 8 ("Miser Catulle...")?', opciones: ['A sí mismo, en un monólogo interior', 'A Julio César'], correcta: 0, explicacion: 'Catulo se habla a sí mismo en segunda persona para intentar convencerse de olvidar a Lesbia.' }
+        ]
+      },
+
+      'catulo-51': {
+        titulo: '15. Los efectos físicos del amor y los celos (Ille mi par esse deo videtur)',
+        autorObra: 'Catulo, Poesías 51 (Poesía Lírica · Siglo I a. C.)',
+        resumen: [
+          'Adaptación magistral en estrofas sáficas de una célebre oda de la poetisa griega Safo de Lesbos.',
+          'Catulo considera igual a un dios al hombre que se sienta frente a Lesbia y la escucha reír, mientras a él la visión de la amada le paraliza la lengua, le enciende un fuego bajo la piel, le hace zumbar los oídos y le nubla la vista.'
+        ],
+        palabrasClave: '<strong>Estrofa sáfica:</strong> Metro griego adaptado al latín. · <strong>Sintomatología amorosa:</strong> Efectos físicos de la pasión y los celos.',
+        textoEspanol: '«Me parece igual a un dios aquel, me parece —si es lícito decirlo— que supera a los dioses, el que sentado frente a ti te contempla y te oye una y otra vez reír dulcemente, lo que a mí, desdichado, me arrebata todos los sentidos; pues en cuanto te miro, Lesbia, nada me queda de voz en la boca, sino que se me traba la lengua, una llama sutil corre bajo mis miembros, me zumban los oídos con su propio sonido y mis ojos se cubren de doble noche.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el modelo griego en el que se inspira',
+            pista: 'Poema 51 de Catulo; adapta a la poetisa griega de la isla de Lesbos.',
+            respuesta: 'Pertenece al poema 51 de las <strong><em>Poesías</em></strong> de <strong>Catulo</strong> (siglo I a. C.), que adapta libremente una famosa oda de <strong>Safo de Lesbos</strong>.'
+          },
+          {
+            pregunta: '2. Describe los síntomas físicos que experimenta el poeta al ver a Lesbia junto a otro hombre',
+            pista: 'Enumera qué les ocurre a su voz, lengua, miembros, oídos y ojos.',
+            respuesta: 'Ante la risa de Lesbia con otro interlocutor, Catulo pierde todos los sentidos: se queda sin voz, se le paraliza la lengua, siente un fuego bajo la piel, le zumban los oídos y se le nubla la vista en oscuridad.'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica. Fíjate en la expresión subjetiva de la pasión amorosa y en la imitación métrica y temática de la lírica griega (Safo).',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong>, caracterizada por la exploración íntima de las emociones y pasiones del "yo" poético, el diálogo con un tú amoroso y la asimilación de modelos y metros de la lírica griega arcaica.<br>• <strong>Ejemplo 1 (Expresión subjetiva y sintomatología física del amor):</strong> Descripción detallada en primera persona del trastorno que provoca la pasión («se me traba la lengua, una llama sutil corre bajo mis miembros... mis ojos se cubren de doble noche»).<br>• <strong>Ejemplo 2 (Influencia de la lírica griega y apelación a la amada):</strong> Adaptación de Safo en estrofas sáficas dirigidas directamente a la mujer («en cuanto te miro, Lesbia»).'
+          }
+        ],
+        quiz: [
+          { q: '¿A qué poetisa griega adapta Catulo en el poema 51?', opciones: ['A Safo de Lesbos', 'A Homero'], correcta: 0, explicacion: 'El poema 51 es una recreación latina en estrofas sáficas de la oda 31 de Safo.' }
+        ]
+      },
+
+      'catulo-83': {
+        titulo: '16. Los insultos de Lesbia ante su marido (Lesbia mi praesente viro...)',
+        autorObra: 'Catulo, Poesías 83 (Poesía Lírica / Epigramática · Siglo I a. C.)',
+        resumen: [
+          'En un breve epigrama en dísticos elegíacos, Catulo observa que Lesbia lo insulta continuamente delante de su marido, lo que llena de alegría al ingenuo esposo.',
+          'El poeta deduce con agudeza psicológica que, si Lesbia no lo hubiera olvidado, callaría; pero si lo critica y se irrita, es porque sigue acordándose de él y ardiendo de pasión.'
+        ],
+        palabrasClave: '<strong>Epigrama amoroso:</strong> Poema breve con cierre ingenioso. · <strong>Psicología del amor:</strong> El despecho como prueba de sentimiento vivo.',
+        textoEspanol: '«Lesbia dice de mí muchísimas cosas malas en presencia de su marido: para ese necio eso es motivo de enorme alegría. Mulo, ¿no comprendes nada? Si ella se olvidara de mí y callara, estaría curada; ahora, en cambio, porque gruñe y me insulta, no sólo se acuerda, sino —lo que es mucho más grave— está irritada: es decir, arde y habla.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el tipo de composición',
+            pista: 'Poema 83 de Catulo; breve epigrama en dísticos elegíacos dentro del ciclo de Lesbia.',
+            respuesta: 'Pertenece al poema 83 de las <strong><em>Poesías</em></strong> de <strong>Catulo</strong> (siglo I a. C.), epigrama en dísticos elegíacos dedicado a Lesbia.'
+          },
+          {
+            pregunta: '2. Explica la deducción psicológica que hace Catulo sobre la actitud de Lesbia y la ingenuidad de su marido',
+            pista: '¿Por qué se equivoca el marido al alegrarse de que Lesbia critique a Catulo?',
+            respuesta: 'El marido cree ingenuamente que los insultos demuestran desprecio, pero Catulo comprende que la verdadera indiferencia sería el silencio: si Lesbia se enfada y habla de él, es porque sigue enamorada y despechada.'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica (epigrama). Fíjate en la brevedad epigramática con cierre ingenioso y en el análisis subjetivo e irónico del amor.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (en su vertiente epigramática en dísticos elegíacos), caracterizada por la brevedad concisa, la agudeza psicológica, el tono irónico o coloquial y el análisis de las contradicciones amorosas.<br>• <strong>Ejemplo 1 (Brevedad epigramática y cierre sentencioso):</strong> Condensación en apenas seis versos que culminan con una conclusión fulminante («está irritada: es decir, arde y habla»).<br>• <strong>Ejemplo 2 (Tono coloquial, irónico y subjetivo):</strong> Uso de insultos expresivos contra el marido («para ese necio... Mulo, ¿no comprendes nada?») para revelar la verdad oculta de su relación con Lesbia.'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué demuestra según Catulo el hecho de que Lesbia lo insulte delante de su marido?', opciones: ['Que sigue acordándose de él y ardiendo de pasión', 'Que nunca lo conoció'], correcta: 0, explicacion: 'Para Catulo, el silencio sería olvido; el enfado demuestra que sigue sintiendo pasión por él.' }
+        ]
+      },
+
+      'catulo-85': {
+        titulo: '17. Odio y amo (Odi et amo)',
+        autorObra: 'Catulo, Poesías 85 (Poesía Lírica / Epigramática · Siglo I a. C.)',
+        resumen: [
+          'En un único dístico elegíaco de intensidad insuperable, Catulo condensa toda la contradicción de su pasión por Lesbia: la odia por sus traiciones, pero no puede dejar de amarla.',
+          'Frente a cualquier explicación racional, el poeta constata su impotencia ante un sentimiento que siente como una tortura física y moral.'
+        ],
+        palabrasClave: '<strong>Odi et amo:</strong> Antítesis universal entre odio y amor. · <strong>Dístico elegíaco:</strong> Un hexámetro y un pentámetro.',
+        textoEspanol: '«Odio y amo. ¿Por qué lo hago, acaso preguntas? No lo sé, pero siento que ocurre y me atormento.» (Odi et amo. Quare id faciam, fortasse requiris? / Nescio, sed fieri sentio et excrucior.)',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y la forma métrica de este célebre poema',
+            pista: 'Poema 85 de Catulo; consta de un solo dístico elegíaco.',
+            respuesta: 'Es el poema 85 de las <strong><em>Poesías</em></strong> de <strong>Catulo</strong> (siglo I a. C.), escrito en un único <strong>dístico elegíaco</strong>.'
+          },
+          {
+            pregunta: '2. Explica el significado del dístico y la tensión psicológica que expresa',
+            pista: 'Antítesis inicial (Odi et amo) y pérdida de control racional del poeta.',
+            respuesta: 'El poeta expresa la coexistencia simultánea de odio (por la infidelidad de Lesbia) y deseo amoroso; incapaz de explicar racionalmente esa contradicción, sufre pasivamente el tormento.'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica. Fíjate en la condensación extrema y en la desnudez subjetiva del conflicto interior.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (epigrama lírico), caracterizada por la máxima concentración expresiva, el subjetivismo radical en primera persona y el uso de antítesis para plasmar conflictos emocionales.<br>• <strong>Ejemplo 1 (Subjetivismo íntimo y expresión directa del conflicto emocional):</strong> El poeta expone sin adornos su desgarro interior en primera persona («No lo sé, pero siento que ocurre y me atormento»).<br>• <strong>Ejemplo 2 (Condensación formal y antítesis):</strong> Síntesis extrema de toda una historia amorosa en dos verbos contrapuestos al inicio del verso («Odio y amo»).'
+          }
+        ],
+        quiz: [
+          { q: '¿Cuántos versos tiene el poema 85 ("Odi et amo") de Catulo?', opciones: ['Dos versos (un dístico elegíaco)', 'Catorce versos'], correcta: 0, explicacion: 'Todo el poema está concentrado en un único dístico elegíaco de dos versos.' }
+        ]
+      },
+
+      'catulo-87': {
+        titulo: '18. Ninguna mujer fue tan amada (Nulla potest mulier...)',
+        autorObra: 'Catulo, Poesías 87 (Poesía Lírica · Siglo I a. C.)',
+        resumen: [
+          'En cuatro versos de extraordinaria sobriedad, Catulo reivindica la magnitud única de su amor y la lealtad absoluta (fides) que guardó a Lesbia.',
+          'Frente a las infidelidades de ella, el poeta afirma que jamás hubo tanta fidelidad en ningún pacto amoroso como la que él puso en amarla.'
+        ],
+        palabrasClave: '<strong>Fides:</strong> Lealtad sagrada en el pacto amoroso (foedus amoris). · <strong>Sobriedad expresiva:</strong> Ausencia de mitología y fuerza moral.',
+        textoEspanol: '«Ninguna mujer puede decir que haya sido amada tan de verdad cuanto tú, Lesbia mía, has sido amada por mí. Ninguna fidelidad hubo jamás tan grande en pacto alguno como la que por mi parte se encontró en tu amor.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el tema central del epigrama',
+            pista: 'Poema 87 de Catulo; reivindicación de la fidelidad amorosa (fides).',
+            respuesta: 'Pertenece al poema 87 de las <strong><em>Poesías</em></strong> de <strong>Catulo</strong> (siglo I a. C.), centrado en la lealtad amorosa hacia Lesbia.'
+          },
+          {
+            pregunta: '2. ¿Qué concepto moral romano traslada Catulo a su relación amorosa en este poema?',
+            pista: 'Fíjate en las palabras «fidelidad» (fides) y «pacto» (foedus).',
+            respuesta: 'Catulo traslada al amor personal los valores sagrados de la amistad y la política romanas: la <strong><em>fides</em></strong> (lealtad inquebrantable) y el <strong><em>foedus</em></strong> (pacto de compromiso mutuo).'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica. Observa la sinceridad emocional directa en primera/segunda persona y la concisión epigramática.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (epigrama en dísticos elegíacos), caracterizada por la sinceridad sentimental, la apelación directa a la amada y la concisión formal.<br>• <strong>Ejemplo 1 (Sinceridad íntima y apelación directa a la amada):</strong> Reivindicación personal del propio sentimiento mediante el vocativo afectuoso («cuanto tú, Lesbia mía, has sido amada por mí»).<br>• <strong>Ejemplo 2 (Concisión epigramática y paralelismo):</strong> Dos dísticos simétricos que contraponen la unicidad del amor («Ninguna mujer...») y de la lealtad («Ninguna fidelidad...»).'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué valor destaca Catulo haber cumplido por encima de nadie en el poema 87?', opciones: ['La fidelidad (fides) en su pacto amoroso con Lesbia', 'La riqueza material'], correcta: 0, explicacion: 'Catulo afirma que jamás existió tanta fidelidad en pacto alguno como la suya hacia Lesbia.' }
+        ]
+      },
+      
+      'horacio-oda-1-11': {
+        titulo: '19. Tópico Carpe diem (A Leucónoe)',
+        autorObra: 'Horacio, Odas I.11 (Poesía Lírica · Época de Augusto)',
+        resumen: [
+          'Horacio aconseja a la joven Leucónoe que no consulte horóscopos ni cálculos astrológicos babilonios para averiguar cuándo morirán.',
+          'Frente a la incertidumbre del futuro y la envidiosa huida del tiempo, formula la célebre máxima epicúrea: «Carpe diem, quam minimum credula postero» (aprovecha el día, fiándote lo menos posible del mañana).'
+        ],
+        palabrasClave: '<strong>Carpe diem:</strong> Cosecha/aprovecha el día presente. · <strong>Epicureísmo horaciano:</strong> Serenidad ante el destino y moderación.',
+        textoEspanol: '«No indagues —no es lícito saberlo— qué fin a mí y a ti nos tienen asignado los dioses, Leucónoe, ni tientes los cálculos babilonios. ¡Cuánto mejor es aceptar lo que venga!... Sé sabia, filtra el vino y adapta a un breve espacio una larga esperanza. Mientras hablamos, habrá huido envidioso el tiempo: aprovecha el día, fiándote lo menos posible del mañana.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y su época literaria',
+            pista: 'Oda I.11 de Quinto Horacio Flaco (época de Augusto).',
+            respuesta: 'Pertenece a las <strong><em>Odas</em></strong> (Libro I, oda 11) de <strong>Quinto Horacio Flaco</strong> (época de Augusto).'
+          },
+          {
+            pregunta: '2. Resume los consejos que da el poeta a Leucónoe y explica el significado de "Carpe diem"',
+            pista: 'Abandonar la astrología, aceptar el destino con sabiduría y disfrutar el presente.',
+            respuesta: 'Horacio pide a Leucónoe que no intente adivinar el futuro mediante la astrología, sino que acepte con serenidad lo que dispongan los dioses y disfrute del instante presente sin confiar en el mañana.'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica. Fíjate en el diálogo con un tú lírico (Leucónoe) y en la reflexión filosófica/existencial sobre el tiempo.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (lírica culta de época de Augusto), caracterizada por la reflexión moral y filosófica sobre la existencia humana, el diálogo con un destinatario (tú lírico), el cuidado formal y la creación de tópicos universales.<br>• <strong>Ejemplo 1 (Interlocutor / tú lírico mediante vocativo e imperativos):</strong> El poeta conversa directamente con una destinataria concreta («qué fin a mí y a ti nos tienen asignado los dioses, Leucónoe... Sé sabia, filtra el vino»).<br>• <strong>Ejemplo 2 (Reflexión existencial y tópico literario):</strong> Formulación sentenciosa de la fugacidad del tiempo y del <em>carpe diem</em> («Mientras hablamos, habrá huido envidioso el tiempo: aprovecha el día»).'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué aconseja Horacio a Leucónoe respecto a los "cálculos babilonios" (astrología)?', opciones: ['Que no los consulte porque no es lícito saber el futuro', 'Que los estudie cada noche'], correcta: 0, explicacion: 'Horacio le pide que no indague el futuro asignado por los dioses ni recurra a horóscopos.' }
+        ]
+      },
+
+      'horacio-oda-2-14': {
+        titulo: '20. Tópico Tempus fugit (A Póstumo)',
+        autorObra: 'Horacio, Odas II.14 (Poesía Lírica · Época de Augusto)',
+        resumen: [
+          'Dirigiéndose a su amigo Póstumo, Horacio lamenta el paso imparable de los años (Tempus fugit): ni la piedad religiosa ni los sacrificios detienen la vejez ni la muerte.',
+          'Recuerda que todos, ricos y pobres, debemos cruzar el río infernal Cocito y abandonar la tierra, la casa, la esposa y los árboles cultivados (excepto los fúnebres cipreses).'
+        ],
+        palabrasClave: '<strong>Tempus fugit:</strong> El tiempo huye irrecuperablemente. · <strong>Omnia mors aequat:</strong> La muerte iguala a todos los hombres.',
+        textoEspanol: '«¡Ay, Póstumo, Póstumo, los años fugaces se deslizan y la piedad no pondrá freno a las arrugas ni a la vejez inminente ni a la muerte indomable!... En vano evitaremos el sangriento Marte y las rompientes olas del ronco Adriático... Habrá que abandonar la tierra y la casa y la dulce esposa, y de estos árboles que cultivas ninguno, excepto los odiosos cipreses, te seguirá a ti, su dueño efímero.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el tópico principal del poema',
+            pista: 'Oda II.14 de Horacio; lamentación por la fugacidad de la vida.',
+            respuesta: 'Pertenece a las <strong><em>Odas</em></strong> (Libro II, oda 14) de <strong>Horacio</strong> (época de Augusto). Desarrolla el tópico del <strong><em>Tempus fugit</em></strong> y la inevitabilidad de la muerte.'
+          },
+          {
+            pregunta: '2. Resume las ideas principales del poema sobre la vejez, la muerte y las posesiones terrenales',
+            pista: 'Ni la piedad ni evitar los peligros libran de la muerte, y habrá que dejarlo todo atrás.',
+            respuesta: 'Horacio recuerda a Póstumo que ni la religiosidad ni el huir de las guerras o tempestades evitan la muerte; al morir, el hombre debe abandonar familia, bienes y tierras, acompañado solo por el ciprés funerario.'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica. Fíjate en el tono elegíaco/meditativo con exclamaciones al tú lírico y en el uso de símbolos e imágenes poéticas.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong>, caracterizada por la meditación íntima y universal sobre el tiempo y la mortalidad, la apelación emotiva a un destinatario y el uso expresivo de símbolos e imágenes poéticas.<br>• <strong>Ejemplo 1 (Apelación emotiva al tú lírico mediante geminación e interjección):</strong> Inicio patético dirigido al amigo («¡Ay, Póstumo, Póstumo, los años fugaces se deslizan!»).<br>• <strong>Ejemplo 2 (Simbolismo poético y reflexión moral):</strong> Contraste entre el propietario pasajero («su dueño efímero») y los cipreses como símbolo tradicional de la muerte.'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué único árbol seguirá a Póstumo tras la muerte según la Oda II.14?', opciones: ['Los odiosos cipreses (símbolo funerario)', 'El laurel triunfal'], correcta: 0, explicacion: 'Ningún árbol cultivado seguirá a su dueño efímero salvo los cipreses asociados a los sepulcros.' }
+        ]
+      },
+
+      'horacio-epodo-2': {
+        titulo: '21. Tópico Beatus ille (Alabanza de la vida del campo)',
+        autorObra: 'Horacio, Epodos 2 (Poesía Lírica / Yámbica · Época de Augusto)',
+        resumen: [
+          'Inaugura el celebérrimo tópico del Beatus ille («Dichoso aquel que lejos de los negocios... labra los campos paternos con sus propios bueyes»), idealizando la paz, la austeridad y las labores agrícolas frente al estrés y la ambición de la ciudad.',
+          'Al final del poema, Horacio introduce un giro satírico magistral: todo ese elogio bucólico lo pronunciaba el usurero Alfio, quien tras recoger su dinero para hacerse campesino vuelve a prestarlo a interés.'
+        ],
+        palabrasClave: '<strong>Beatus ille:</strong> Alabanza de la vida retirada en el campo. · <strong>Ironía yámbica:</strong> Giro final que desenmascara la hipocresía del usurero Alfio.',
+        textoEspanol: '«Dichoso aquel que, lejos de los negocios, como la primitiva raza de los mortales, labra los campos paternos con sus propios bueyes, libre de toda usura... Ni le despierta como a soldado el fiero clarín, ni teme el mar airado, y evita el foro y los soberbios umbrales de los ciudadanos poderosos... Cuando así hubo hablado el usurero Alfio, ya casi decidido a hacerse campesino, recogió en los idus todo su dinero y en las calendas busca volver a colocarlo.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el tópico literario que inaugura este poema',
+            pista: 'Epodo 2 de Horacio (época de Augusto); alabanza de la vida campestre.',
+            respuesta: 'Pertenece a los <strong><em>Epodos</em></strong> (Epodo 2) de <strong>Horacio</strong> (época de Augusto). Inaugura el tópico del <strong><em>Beatus ille</em></strong> (alabanza de la vida retirada en el campo frente a los negocios urbanos).'
+          },
+          {
+            pregunta: '2. Explica el contraste entre el campo y la ciudad en el poema y la ironía final',
+            pista: 'Compara la paz del labrador con la guerra, el comercio marítimo y la política; revela quién hablaba al final.',
+            respuesta: 'El poema exalta la tranquilidad del campesino libre de deudas, guerras, naufragios y ambiciones políticas; sin embargo, al final se descubre que el discurso lo pronunciaba el prestamista Alfio, incapaz de abandonar su avaricia.'
+          },
+          {
+            pregunta: '3. Describe las características del género al que pertenece y ejemplifica dos de ellas en el texto',
+            pista: 'Género: Poesía lírica (yámbica). Fíjate en la idealización bucólica de la naturaleza y en el giro irónico/satírico propio del epodo.',
+            respuesta: 'Pertenece a la <strong>Poesía lírica</strong> (en su vertiente yámbica de los <em>Epodos</em>), que combina la idealización moral de la vida sencilla en armonía con la naturaleza con una aguda vena irónica y satírica hacia las debilidades humanas.<br>• <strong>Ejemplo 1 (Idealización moral de la naturaleza y tópico del <em>Beatus ille</em>):</strong> Elogio del trabajo agrícola sencillo frente a la vida urbana («Dichoso aquel que, lejos de los negocios... labra los campos paternos con sus propios bueyes»).<br>• <strong>Ejemplo 2 (Ironía satírica propia de la poesía yámbica):</strong> El desenlace sorpresivo que ridiculiza al falso converso («Cuando así hubo hablado el usurero Alfio... en las calendas busca volver a colocarlo»).'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué giro irónico introduce Horacio en los últimos versos del Epodo 2?', opciones: ['Revela que quien elogiaba el campo era el usurero Alfio, que vuelve a prestar dinero a interés', 'Dice que un terremoto destruyó la granja'], correcta: 0, explicacion: 'Todo el elogio de la vida campestre estaba en boca del usurero Alfio, que no logra abandonar sus negocios.' }
         ]
       },
 
       'ovidio-amores': {
-        titulo: '14. Promesa de fidelidad eterna (Servitium amoris)',
+        titulo: '22. Promesa de fidelidad eterna',
         autorObra: 'Ovidio, Amores I.3 (Poesía Elegíaca · Época de Augusto)',
         resumen: [
           'En su juventud, Publio Ovidio Nasón cultiva la elegía amorosa en dísticos elegíacos con tono ingenioso y galante.',
@@ -1302,7 +1549,7 @@
       },
 
       'ovidio-dafne': {
-        titulo: '15. Apolo y Dafne',
+        titulo: '23. Apolo y Dafne',
         autorObra: 'Ovidio, Metamorfosis I.452-567 (Poesía Épico-Mitológica · Época de Augusto)',
         resumen: [
           'Primer amor de Apolo, provocado por Cupido: dispara una flecha de oro (amor) a Apolo y una de plomo (rechazo) a la ninfa Dafne.',
@@ -1334,8 +1581,8 @@
       },
 
       'ciceron-catilinaria': {
-        titulo: '16. Invectiva contra Catilina en el Senado',
-        autorObra: 'Cicerón, Primera Catilinaria 1.1-2 (Oratoria · Siglo I a. C.)',
+        titulo: '24. Invectiva contra Catilina',
+        autorObra: 'Cicerón, Catilinarias I.1-2 (Oratoria · Siglo I a. C.)',
         resumen: [
           'En noviembre del año 63 a. C., el cónsul Cicerón convoca al Senado tras descubrir la conjuración de Catilina.',
           'Al ver que Catilina acude a la sesión, Cicerón inicia un célebre exordio ex abrupto cargado de preguntas retóricas: «¿Hasta cuándo, Catilina, abusarás de nuestra paciencia?»'
@@ -1366,7 +1613,7 @@
       },
 
       'plauto-gorgojo': {
-        titulo: '17. Gorgojo (Curculio)',
+        titulo: '25. Gorgojo (Curculio)',
         autorObra: 'Plauto, Gorgojo (Comedia Latina · Siglos III-II a. C.)',
         resumen: [
           'Tito Maccio Plauto adapta modelos de la Comedia Nueva griega (fabula palliata) con humor popular, ágil y lleno de juegos de palabras.',
