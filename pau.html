@@ -1278,6 +1278,268 @@
 
   </main>
 
+<!-- ===================================================================
+         BLOQUE 2: GRIEGO II · MANUAL OFICIAL PAU ANDALUCÍA 2026/2027
+    ==================================================================== -->
+    <div id="seccion-griego" style="display: none;">
+      <!-- Subnavegación interna ordenada según la estructura oficial PAU -->
+      <div class="subnav-pau">
+        <button id="subbtn-gri-trad" class="btn-subtab activo" onclick="cambiarSubtabGriego('trad')">
+          1️⃣ Bloque A.1 · Traducción (4 ptos)
+        </button>
+        <button id="subbtn-gri-sint" class="btn-subtab" onclick="cambiarSubtabGriego('sint')">
+          2️⃣ Bloque A.2–A.3 · Sintaxis y Morfología (2 ptos)
+        </button>
+        <button id="subbtn-gri-etim" class="btn-subtab" onclick="cambiarSubtabGriego('etim')">
+          3️⃣ Bloque B · Léxico y Etimologías (65 étimos · 1 pto)
+        </button>
+        <button id="subbtn-gri-lit" class="btn-subtab" onclick="cambiarSubtabGriego('lit')">
+          4️⃣ Bloque C · Literatura (19 textos) y Referentes C.2 (21 fichas · 3 ptos)
+        </button>
+      </div>
+
+      <!-- =================================================================
+           SUBPESTAÑA 1: BLOQUE A.1 · TRADUCCIÓN (4 PUNTOS)
+      ================================================================== -->
+      <div id="subpanel-gri-trad">
+        <div class="banner-destacado" style="grid-template-columns: 1fr; margin-bottom: 1.5rem;">
+          <div>
+            <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">Bloque A.1 · Traducción de un texto griego (4 puntos · Con diccionario)</h3>
+            <p style="font-size: 0.95rem;">
+              Corpus oficial de la Ponencia de Griego II (Andalucía): <strong>Opción A:</strong> Jenofonte, <em>Anábasis</em> I (caps. 1–10) · <strong>Opción B:</strong> Antología en prosa de Apolodoro (<em>Biblioteca mitológica</em>) y Esopo (<em>Fábulas</em>).
+            </p>
+          </div>
+        </div>
+
+        <!-- MODELO OFICIAL PAU 2027 · OPCIÓN A (Jenofonte) -->
+        <details class="texto-guiado" open style="border-left: 5px solid var(--azul-oscuro); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">🏛️ Modelo Oficial PAU 2027 (Opción A) · Jenofonte, <em>Anábasis</em> I.2.22</summary>
+          <div style="margin-top: 0.9rem;">
+            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.5rem;"><em>Ciro, tras ver a los enemigos, baja hasta un valle.</em></p>
+            <div class="caja-texto-fuente" style="font-size: 1.08rem;">
+              Κῦρος δ᾽ οὖν ἀνέβη¹ ἐπὶ τὰ <u>ὄρη</u> οὐδενὸς² κωλύοντος καὶ εἶδε³ τὰς σκηνὰς οὗ⁴ οἱ Κίλικες⁵ <u>ἐφύλαττον</u>. ἐντεῦθεν δὲ κατέβαινεν εἰς πεδίον μέγα καὶ καλόν, ἐπίρρυτον, καὶ δένδρων παντοδαπῶν σύμπλεων⁶ καὶ ἀμπέλων.
+            </div>
+            <p style="font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 0.6rem;">
+              <strong>Notas:</strong> 1. ἀνέβη: aoristo de ἀνα-βαίνω. · 2. οὐδενός: de οὐδείς, οὐδεμία, οὐδέν. · 3. εἶδε: aoristo de ὁράω. · 4. οὗ: donde, en donde (adv. relativo). · 5. Κίλικες, -ων (οἱ): cilicios. · 6. σύμπλεων: ac. sg. n. de σύμπλεως, -ων (referido a πεδίον).
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-gri-jen1')">Ver traducción oficial</button>
+            <div id="trad-gri-jen1" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Ciro, pues, subió a los montes sin que nadie se lo impidiera y vio las tiendas donde los cilicios hacían guardia. Desde allí bajaba hacia una llanura grande y hermosa, bien regada y llena de árboles de toda clase y de vides.»
+            </div>
+          </div>
+        </details>
+
+        <!-- MODELO OFICIAL PAU 2027 · OPCIÓN B (Esopo 293) -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">🐝 Modelo Oficial PAU 2027 (Opción B) · Esopo, <em>Fábulas</em> 293 (Las moscas)</summary>
+          <div style="margin-top: 0.9rem;">
+            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.5rem;"><em>Las moscas y la miel.</em></p>
+            <div class="caja-texto-fuente" style="font-size: 1.08rem;">
+              Ἔν τινι ταμιείῳ μέλιτος ἐκχυθέντος¹ <u>μυῖαι</u> κατήσθιον², διὰ δὲ τὴν γλυκύτητα τοῦ καρποῦ οὐκ ἀφίσταντο³. Ἐμπαγέντων⁴ δὲ αὐτῶν τῶν ποδῶν ὡς οὐκ <u>ἠδύναντο</u>⁵ ἀναπτῆναι⁶, ἀποπνιγόμεναι ἔφασαν⁷· “ἄθλιαι ἡμεῖς, αἳ διὰ βραχεῖαν⁸ ἡδονὴν ἀπολλύμεθα”.
+            </div>
+            <p style="font-size: 0.85rem; color: var(--texto-suave); margin-bottom: 0.6rem;">
+              <strong>Notas:</strong> 1. ἐκχυθέντος: part. aor. pas. de ἐκχέω ("habiéndose derramado"). · 2. κατήσθιον: impf. de κατεσθίω. · 3. ἀφίσταντο: impf. de ἀφίστημι. · 4. ἐμπαγέντων: part. aor. pas. de ἐμπήγνυμι. · 5. ἠδύναντο: impf. de δύναμαι. · 6. ἀναπτῆναι: inf. aor. de ἀναπέτομαι. · 7. ἔφασαν: aor. de φημί. · 8. βραχεῖαν: de βραχύς, εῖα, ύ.
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-gri-eso293')">Ver traducción oficial</button>
+            <div id="trad-gri-eso293" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Habiéndose derramado miel en una despensa, unas moscas la comían y, por la dulzura del producto, no se apartaban. Al habérseles quedado pegadas las patas, como no podían echar a volar, ahogándose decían: “¡Desgraciadas de nosotras, que perecemos por un breve placer!”.»
+            </div>
+          </div>
+        </details>
+
+        <!-- PRÁCTICA ANTOLOGÍA · JENOFONTE I.1.1-2 -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--azul-oscuro); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">⚔️ Práctica Antología (Opción A) · Jenofonte, <em>Anábasis</em> I.1.1–2 (Darío y sus hijos)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-size: 1.08rem;">
+              Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο, πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος· ἐπεὶ δὲ ἠσθένει Δαρεῖος καὶ ὑπώπτευε τελευτὴν τοῦ βίου, ἐβούλετο τὼ παῖδε ἀμφοτέρω παρεῖναι.
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-gri-jen2')">Ver traducción</button>
+            <div id="trad-gri-jen2" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «De Darío y Parisátide nacen dos hijos, el mayor Artajerjes y el menor Ciro; cuando enfermó Darío y sospechaba el final de su vida, quería que ambos hijos estuvieran presentes.»
+            </div>
+          </div>
+        </details>
+
+        <!-- PRÁCTICA ANTOLOGÍA · APOLODORO A 7,1 (Prometeo) -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">🔥 Práctica Antología (Opción B) · Apolodoro, <em>Biblioteca mitológica</em> A 7,1 (Prometeo)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-size: 1.08rem;">
+              Προμηθεὺς δὲ ἐξ ὕδατος καὶ γῆς ἀνθρώπους πλάσας ἔδωκεν αὐτοῖς καὶ πῦρ, λάθρᾳ Διὸς ἐν νάρθηκι κρύψας. ὡς δὲ ᾔσθετο Ζεύς, ἐπέταξεν Ἡφαίστῳ τῷ Καυκάσῳ ὄρει τὸ σῶμα αὐτοῦ προσηλῶσαι.
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-gri-apo1')">Ver traducción</button>
+            <div id="trad-gri-apo1" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Prometeo, tras modelar a los hombres de agua y tierra, les dio también el fuego, habiéndolo ocultado en una cañaheja a escondidas de Zeus. Cuando se enteró Zeus, ordenó a Hefesto clavar su cuerpo en el monte Cáucaso.»
+            </div>
+          </div>
+        </details>
+
+        <!-- PRÁCTICA ANTOLOGÍA · ESOPO 33 (La zorra y las uvas) -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">🍇 Práctica Antología (Opción B) · Esopo, <em>Fábulas</em> 33 (La zorra y las uvas)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-size: 1.08rem;">
+              Ἀλώπηξ λιμώττουσα ὡς ἐθεάσατο ἐπί τινος ἀναδενδράδος βότρυας κρεμαμένους, ἠβουλήθη αὐτῶν περιγενέσθαι, καὶ οὐκ ἠδύνατο· ἀπαλλαττομένη δὲ πρὸς ἑαυτὴν εἶπεν· «ὄμφακές εἰσιν.»
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-gri-eso33')">Ver traducción</button>
+            <div id="trad-gri-eso33" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Una zorra hambrienta, cuando vio unos racimos de uvas colgando de una parra alta, quiso alcanzarlos y no podía; alejándose, dijo para sí misma: “Están verdes”.»
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- =================================================================
+           SUBPESTAÑA 2: BLOQUE A.2 Y A.3 · SINTAXIS Y MORFOLOGÍA (2 PUNTOS)
+      ================================================================== -->
+      <div id="subpanel-gri-sint" style="display: none;">
+        <div class="ficha-texto">
+          <h3 style="color: var(--azul-oscuro); margin-bottom: 0.5rem;">🧩 Bloque A.2 (Análisis Sintáctico · 1 pto) y A.3 (Análisis Morfológico · 1 pto)</h3>
+          <p style="color: var(--texto-suave); margin-bottom: 1.2rem;">
+            En Griego II se evalúa primero el <strong>análisis sintáctico</strong> del fragmento señalado (1 punto) y a continuación el <strong>análisis morfológico con su enunciado</strong> de dos palabras subrayadas (1 punto).
+          </p>
+
+          <div class="bloque-pregunta-guia">
+            <h5>A.2 · Análisis Sintáctico (Modelo Oficial PAU 2027 · 1 punto)</h5>
+            <p style="font-size: 0.93rem; margin-bottom: 0.6rem;">
+              • <strong>Opción A (Jenofonte):</strong> <em>Κῦρος δ᾽ οὖν ἀνέβη ἐπὶ τὰ ὄρη οὐδενὸς κωλύοντος καὶ εἶδε τὰς σκηνὰς οὗ οἱ Κίλικες ἐφύλαττον.</em><br>
+              • <strong>Opción B (Esopo):</strong> <em>Ἔν τινι ταμιείῳ μέλιτος ἐκχυθέντος μυῖαι κατήσθιον, διὰ δὲ τὴν γλυκύτητα τοῦ καρποῦ οὐκ ἀφίσταντο.</em>
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-gri-sint')">Ver solución oficial de Sintaxis</button>
+            <div id="sol-gri-sint" class="contenido-ayuda contenido-respuesta">
+              <strong>Opción A (Jenofonte):</strong><br>
+              • <strong>1.ª Oración coordinada copulativa:</strong> Sujeto: <em>Κῦρος</em>; Partículas: <em>δ᾽ οὖν</em>; Núcleo verbal: <em>ἀνέβη</em>; CCL (S.Prep): <em>ἐπὶ τὰ ὄρη</em>.<br>
+              • <strong>Genitivo absoluto (subordinada adverbial):</strong> Sujeto: <em>οὐδενὸς</em>; Núcleo verbal (participio): <em>κωλύοντος</em>.<br>
+              • <strong>2.ª Oración coordinada copulativa:</strong> Nexo: <em>καὶ</em>; Sujeto omitido (<em>Κῦρος</em>); Núcleo verbal: <em>εἶδε</em>; CD (SN): <em>τὰς σκηνὰς</em>.<br>
+              • <strong>Oración subordinada adverbial de lugar / relativa:</strong> Nexo/CCL: <em>οὗ</em>; Sujeto (SN): <em>οἱ Κίλικες</em>; Núcleo verbal: <em>ἐφύλαττον</em>.<br><br>
+              <strong>Opción B (Esopo):</strong><br>
+              • <strong>Genitivo absoluto (subordinada adverbial temporal-causal):</strong> CCL (S.Prep): <em>Ἔν τινι ταμιείῳ</em>; Sujeto: <em>μέλιτος</em>; Núcleo verbal (participio): <em>ἐκχυθέντος</em>.<br>
+              • <strong>1.ª Oración principal:</strong> Sujeto: <em>μυῖαι</em>; Núcleo verbal: <em>κατήσθιον</em>.<br>
+              • <strong>2.ª Oración principal (coordinada con δέ):</strong> Nexo: <em>δὲ</em>; CCCausa (S.Prep): <em>διὰ τὴν γλυκύτητα</em> + CN (SN): <em>τοῦ καρποῦ</em>; Modificador negativo: <em>οὐκ</em>; Núcleo verbal: <em>ἀφίσταντο</em>.
+            </div>
+          </div>
+
+          <div class="bloque-pregunta-guia">
+            <h5>A.3 · Análisis Morfológico y Enunciado (Modelo Oficial PAU 2027 · 1 punto)</h5>
+            <p style="font-size: 0.93rem; margin-bottom: 0.6rem;">
+              • <strong>Opción A (Jenofonte):</strong> <u>ὄρη</u> y <u>ἐφύλαττον</u>.<br>
+              • <strong>Opción B (Esopo):</strong> <u>μυῖαι</u> y <u>ἠδύναντο</u>.
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-gri-morf')">Ver solución oficial de Morfología</button>
+            <div id="sol-gri-morf" class="contenido-ayuda contenido-respuesta">
+              <strong>Opción A (Jenofonte):</strong><br>
+              • <strong>ὄρη:</strong> Sustantivo neutro, 3.ª declinación (tema en silbante -εσ-). Enunciado: <em>τὸ ὄρος, ὄρους</em>. Análisis: Acusativo plural neutro.<br>
+              • <strong>ἐφύλαττον:</strong> Verbo en oclusiva gutural. Enunciado: <em>φυλάττω</em> (o <em>φυλάσσω</em>). Análisis: 3.ª persona del plural del pretérito imperfecto de indicativo activo.<br><br>
+              <strong>Opción B (Esopo):</strong><br>
+              • <strong>μυῖαι:</strong> Sustantivo femenino, 1.ª declinación (alfa impura mixta). Enunciado: <em>ἡ μυῖα, μυίας</em>. Análisis: Nominativo plural femenino.<br>
+              • <strong>ἠδύναντο:</strong> Verbo deponente atemático. Enunciado: <em>δύναμαι</em>. Análisis: 3.ª persona del plural del pretérito imperfecto de indicativo medio-pasivo.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           SUBPESTAÑA 3: BLOQUE B · LÉXICO Y ETIMOLOGÍAS (65 ÉTIMOS OFICIALES)
+      ================================================================== -->
+      <div id="subpanel-gri-etim" style="display: none;">
+        <div class="ficha-texto">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem;">
+            <div>
+              <h3 style="color: var(--azul-oscuro); margin-bottom: 0.3rem;">🔤 Bloque B · Léxico y Etimologías (Repertorio Oficial Completo · 65 étimos)</h3>
+              <p style="font-size: 0.93rem; color: var(--texto-suave);">
+                <strong>B.1 (0,5 ptos):</strong> Citar 1 derivado castellano de cada término griego. · <strong>B.2 (0,5 ptos):</strong> Explicar el significado de 2 palabras castellanas en relación con su etimología griega.
+              </p>
+            </div>
+            <input type="text" id="buscador-etimos-griego" placeholder="🔍 Buscar étimo, significado o derivado..." onkeyup="filtrarEtimosGriego()" style="padding: 0.55rem 0.9rem; border-radius: 8px; border: 1px solid var(--borde); min-width: 260px;">
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="tabla-literatura">
+              <thead>
+                <tr>
+                  <th>Griego</th>
+                  <th>Español</th>
+                  <th>Derivados oficiales del Manual PAU</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla-etimos-griego"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           SUBPESTAÑA 4: BLOQUE C · LITERATURA (19 TEXTOS) Y REFERENTES C.2 (21 FICHAS)
+      ================================================================== -->
+      <div id="subpanel-gri-lit" style="display: none;">
+        <!-- BLOQUE C.1: EDUCACIÓN LITERARIA (2 PUNTOS) -->
+        <div class="ficha-texto" style="margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 1rem;">
+            <div>
+              <h3 style="color: var(--azul-oscuro); margin-bottom: 0.3rem;">📚 Bloque C.1 · Literatura Griega (7 Géneros · 15 Autores · 19 Textos Oficiales)</h3>
+              <p style="font-size: 0.93rem; color: var(--texto-suave);">
+                En el examen se ofrecen 2 fragmentos traducidos de distintos géneros para elegir 1 y responder a las 4 preguntas: <strong>1) Género (0,25)</strong>, <strong>2) Autoría (0,25)</strong>, <strong>3) Características y ejemplo textual (1,00)</strong> y <strong>4) Comentario de un aspecto del texto (0,50)</strong>.
+              </p>
+            </div>
+            <select id="filtro-genero-griego" onchange="renderizarTextosLiteraturaGriega()" style="padding: 0.55rem 0.8rem; border-radius: 8px; border: 1px solid var(--borde); font-weight: 600;">
+              <option value="TODOS">Todos los géneros (19 textos)</option>
+              <option value="Épica">1. Poesía Épica (Homero, Hesíodo)</option>
+              <option value="Lírica">2. Poesía Lírica (Teognis, Arquíloco, Safo, Píndaro)</option>
+              <option value="Tragedia">3. Tragedia (Esquilo, Sófocles, Eurípides)</option>
+              <option value="Comedia">4. Comedia (Aristófanes)</option>
+              <option value="Historiografía">5. Historiografía (Heródoto, Tucídides)</option>
+              <option value="Oratoria">6. Oratoria (Lisias, Demóstenes, Isócrates)</option>
+              <option value="Fábula">7. Fábula (Esopo)</option>
+            </select>
+          </div>
+
+          <div id="contenedor-literatura-griega"></div>
+        </div>
+
+        <!-- BLOQUE C.2: REFERENTES GRIEGOS (21 FICHAS Y TABLAS 4x3 INTERACTIVAS) -->
+        <div class="ficha-texto" style="border-top: 4px solid var(--azul-oscuro);">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.8rem;">
+            <div>
+              <h3 style="color: var(--azul-oscuro); margin-bottom: 0.3rem;">🏛️ Bloque C.2 · Referentes Griegos: Personajes y Conceptos (1 punto · Tabla 4×3)</h3>
+              <p style="font-size: 0.93rem; color: var(--texto-suave);">
+                Relaciona cada <strong>nombre</strong> con su <strong>categoría</strong> y su <strong>característica</strong> (0,25 puntos por fila correcta) a partir de los <strong>21 referentes oficiales</strong> del Manual PAU Andalucía:
+              </p>
+            </div>
+            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+              <select id="selector-tabla-gri-c2" onchange="cargarTablaGriegoC2(parseInt(this.value))" style="padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--borde); font-weight: 600;"></select>
+              <button class="btn-practicar" onclick="cargarTablaGriegoC2Aleatoria()">🎲 Generar tabla aleatoria</button>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="tabla-literatura">
+              <thead>
+                <tr>
+                  <th style="width: 190px;">Nombre</th>
+                  <th style="width: 220px;">Categoría</th>
+                  <th>Característica</th>
+                </tr>
+              </thead>
+              <tbody id="cuerpo-tabla-gri-c2"></tbody>
+            </table>
+          </div>
+
+          <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-top: 0.8rem;">
+            <button class="btn-practicar" onclick="corregirTablaGriegoC2()">✅ Corregir tabla (1,00 pto)</button>
+            <button class="btn-ayuda btn-pista" onclick="mostrarSolucionTablaGriegoC2()">👁️ Ver solución ordenada</button>
+            <span id="resultado-tabla-gri-c2" style="font-weight: 700; font-size: 0.95rem;"></span>
+          </div>
+          <div id="solucion-tabla-gri-c2" class="contenido-ayuda contenido-respuesta" style="margin-top: 0.9rem;"></div>
+
+          <!-- Desplegable con las 21 fichas oficiales de Referentes Griegos -->
+          <details class="texto-guiado" style="margin-top: 1.3rem; border-left: 5px solid var(--dorado);">
+            <summary style="font-weight: 700; font-size: 1rem;">📖 Consultar las 21 fichas oficiales de Referentes Griegos (Manual PAU pp. 81–88)</summary>
+            <div id="lista-referentes-griego" style="margin-top: 0.9rem; display: grid; gap: 0.7rem;"></div>
+          </details>
+        </div>
+      </div>
+    </div>
  
   <script>
     // =========================================================
@@ -3607,7 +3869,6 @@
 
     document.addEventListener('DOMContentLoaded', inicializarGriegoCompleto);
 
-  </main>
 
 
   </script>
