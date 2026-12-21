@@ -6,6 +6,69 @@
   <title>Preparar la PAU · Latín II y Griego II · IES Turaniana</title>
   <link rel="stylesheet" href="css/estilos.css">
   <style>
+  :root {
+      --azul-oscuro: #143a5c;
+      --azul-suave: #e0f2fe;
+      --dorado: #f59e0b;
+      --dorado-suave: #fef3c7;
+      --blanco: #ffffff;
+      --texto: #1e293b;
+      --texto-suave: #475569;
+      --borde: #cbd5e1;
+    }
+    body {
+      background-color: #f8fafc !important;
+      color: var(--texto) !important;
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    header {
+      position: static !important;
+      height: auto !important;
+      background-color: var(--azul-oscuro) !important;
+      color: var(--blanco) !important;
+      padding: 1rem 1.5rem !important;
+    }
+    .contenedor-header {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo-titulo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .logo-centro {
+      width: 60px !important;
+      height: 60px !important;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    header nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      margin: 0;
+      padding: 0;
+      flex-wrap: wrap;
+    }
+    header nav a {
+      color: var(--blanco) !important;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    main.contenedor {
+      display: block !important;
+      max-width: 1100px;
+      margin: 1.5rem auto;
+      padding: 0 1rem 3rem;
+      background: transparent !important;
+    }
     /* Estilos específicos para el portal interactivo PAU */
     .selector-materia {
       display: flex;
