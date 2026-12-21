@@ -5,286 +5,986 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Preparar la PAU · Latín II y Griego II · IES Turaniana</title>
   <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    /* Estilos específicos para el portal interactivo PAU */
+    .selector-materia {
+      display: flex;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      flex-wrap: wrap;
+    }
+    .btn-materia {
+      flex: 1;
+      min-width: 240px;
+      padding: 1rem 1.5rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      border: 2px solid var(--azul-oscuro);
+      border-radius: 12px;
+      background-color: var(--blanco);
+      color: var(--azul-oscuro);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+    .btn-materia:hover {
+      background-color: var(--azul-suave);
+    }
+    .btn-materia.activo {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+      box-shadow: 0 4px 12px rgba(20, 58, 92, 0.2);
+    }
+    .subnav-pau {
+      display: flex;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--borde);
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .btn-subtab {
+      padding: 0.6rem 1.1rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      background: var(--blanco);
+      color: var(--texto);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-subtab.activo {
+      background-color: var(--dorado);
+      color: var(--azul-oscuro);
+      border-color: var(--dorado);
+    }
+    .tabla-literatura {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--blanco);
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--borde);
+      margin-bottom: 1.5rem;
+    }
+    .tabla-literatura th {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+      padding: 0.85rem;
+      text-align: left;
+    }
+    .tabla-literatura td {
+      padding: 0.8rem;
+      border-bottom: 1px solid var(--borde);
+      vertical-align: middle;
+    }
+    .fila-genero td {
+      background-color: #1e293b;
+      color: var(--dorado-suave);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+    .btn-practicar {
+      background-color: var(--azul-oscuro);
+      color: var(--blanco);
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .btn-practicar:hover {
+      background-color: #1f618d;
+    }
+    .btn-practicar.en-preparacion {
+      background-color: #e2e8f0;
+      color: #475569;
+    }
+    /* Ficha de estudio estilo Sabinar */
+    .ficha-texto {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+    }
+    .caja-resumen-oscuro {
+      background-color: #1a202c;
+      color: #f8fafc;
+      padding: 1.3rem;
+      border-radius: 10px;
+      margin-bottom: 1.4rem;
+    }
+    .caja-resumen-oscuro h4 {
+      color: var(--dorado);
+      margin-bottom: 0.5rem;
+      font-size: 1.15rem;
+    }
+    .caja-resumen-oscuro ul {
+      margin-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+    .caja-resumen-oscuro li {
+      margin-bottom: 0.35rem;
+      font-size: 0.95rem;
+    }
+    .caja-texto-fuente {
+      background-color: #fdfbf7;
+      border: 1px solid #d4c5a9;
+      border-left: 5px solid var(--dorado);
+      padding: 1.2rem;
+      border-radius: 8px;
+      margin: 1rem 0;
+      line-height: 1.65;
+      font-size: 0.98rem;
+    }
+    .bloque-pregunta-guia {
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      background-color: #f8fafc;
+    }
+    .bloque-pregunta-guia h5 {
+      color: var(--azul-oscuro);
+      font-size: 1rem;
+      margin-bottom: 0.6rem;
+    }
+    .btn-ayuda {
+      padding: 0.4rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+    .btn-pista {
+      background: var(--blanco);
+      border: 1px dashed var(--azul-oscuro);
+      color: var(--azul-oscuro);
+    }
+    .btn-respuesta {
+      background: var(--blanco);
+      border: 1px solid #991b1b;
+      color: #991b1b;
+    }
+    .contenido-ayuda {
+      display: none;
+      margin-top: 0.7rem;
+      padding: 0.8rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .contenido-pista {
+      background-color: #eff6ff;
+      border-left: 3px solid #2563eb;
+    }
+    .contenido-respuesta {
+      background-color: #fef2f2;
+      border-left: 3px solid #991b1b;
+    }
+    .quiz-item {
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      background: var(--blanco);
+    }
+    .quiz-opcion {
+      display: block;
+      margin: 0.4rem 0;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .feedback-quiz {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
-<body onload="iniciarModuloEjercicios('pau')">
+<body>
+
+<nav class="tabs-principales">
+    <button id="btn-tab-latin" class="tab-principal-btn activo" onclick="cambiarMateria('latin')">🦅 Latín II</button>
+    <button id="btn-tab-griego" class="tab-principal-btn" onclick="cambiarMateria('griego')">🦉 Griego II</button>
+    <button id="btn-tab-calc" class="tab-principal-btn" onclick="cambiarMateria('calc')">🧮 Calculadora PAU</button>
+  </nav>
+  
+  <!-- CABECERA PRINCIPAL -->
   <header>
-    <div class="nav-contenedor">
-      <div class="logo">
-        <a href="index.html">Departamento de Latín y Griego</a>
-        <span>IES Turaniana · Roquetas de Mar</span>
+    <div class="contenedor-header">
+      <div class="logo-titulo">
+        <img src="img/escudo-turaniana.jpg" alt="Escudo IES Turaniana" class="logo-centro">
+        <div>
+          <h1>Departamento de Latín y Griego</h1>
+          <p>IES Turaniana · Roquetas de Mar · Portal PAU Andalucía</p>
+        </div>
       </div>
-  <nav aria-label="Navegación principal">
+      <nav>
         <ul>
           <li><a href="index.html">Inicio</a></li>
-          <li><a href="materias.html">Materias</a></li>
-          <li><a href="alumnado.html">Para el alumnado</a></li>
+          <li><a href="latin.html">Latín</a></li>
+          <li><a href="griego.html">Griego</a></li>
+          <li><a href="cultura-clasica.html">Cultura Clásica</a></li>
           <li><a href="curiosidades.html">Curiosidades</a></li>
-          <li><a href="eso4.html">4.º ESO</a></li>
-          <li><a href="bach1.html">1.º Bach</a></li>
-          <li><a href="bach2.html">2.º Bach</a></li>
           <li><a href="pau.html" class="activo">PAU</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <div class="accesibilidad-bar">
-    <div class="accesibilidad-inner">
-      <span class="migas-pan"><a href="index.html">Inicio</a> › Especial Selectividad (PAU)</span>
-      <div>
-        <button class="btn-acc" onclick="cambiarTamano(-2)">A-</button>
-        <button class="btn-acc" onclick="cambiarTamano(2)">A+</button>
-        <button class="btn-acc" onclick="leerTexto()">🔊 Escuchar</button>
+  <main class="contenedor">
+
+    <!-- CALCULADORA PAU SIEMPRE VISIBLE ARRIBA -->
+    <section id="calculadora-pau" class="panel-practica" style="margin-bottom: 1.5rem;">
+      <details>
+        <summary style="font-size: 1.15rem; font-weight: 700; color: var(--azul-oscuro); cursor: pointer;">
+          🧮 Calculadora de Nota de Admisión PAU (Andalucía · Ponderaciones Latín II y Griego II)
+        </summary>
+        <div style="margin-top: 1rem;">
+          <p style="font-size: 0.92rem; color: var(--texto-suave); margin-bottom: 1rem;">
+            Calcula tu nota sobre 14 puntos aplicando las ponderaciones oficiales del Distrito Único Andaluz (0,2 en grados de Artes y Humanidades, Filologías, Historia, Derecho, Traducción, etc.).
+          </p>
+          <div class="grid-cards" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.8rem;">
+            <div>
+              <label for="nota-bach" style="font-weight: 600; font-size: 0.9rem;">Nota Media Bachillerato (60%):</label>
+              <input type="number" id="nota-bach" step="0.01" min="5" max="10" value="8.00" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border-radius: 6px; border: 1px solid var(--borde);">
+            </div>
+            <div>
+              <label for="nota-fase-acceso" style="font-weight: 600; font-size: 0.9rem;">Media Fase de Acceso (40%):</label>
+              <input type="number" id="nota-fase-acceso" step="0.01" min="4" max="10" value="7.50" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border-radius: 6px; border: 1px solid var(--borde);">
+            </div>
+            <div>
+              <label for="nota-latin" style="font-weight: 600; font-size: 0.9rem;">Nota Latín II (pond. 0,2):</label>
+              <input type="number" id="nota-latin" step="0.01" min="0" max="10" value="8.50" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border-radius: 6px; border: 1px solid var(--borde);">
+            </div>
+            <div>
+              <label for="nota-griego" style="font-weight: 600; font-size: 0.9rem;">Nota Griego II (pond. 0,2):</label>
+              <input type="number" id="nota-griego" step="0.01" min="0" max="10" value="8.00" style="width: 100%; padding: 0.5rem; margin-top: 0.3rem; border-radius: 6px; border: 1px solid var(--borde);">
+            </div>
+          </div>
+          <div style="margin-top: 1rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <button onclick="calcularNotaPAU()" class="btn-practicar" style="padding: 0.65rem 1.3rem; font-size: 0.95rem;">Calcular Nota de Admisión</button>
+            <span id="resultado-pau" style="font-weight: 700; font-size: 1.1rem; color: var(--azul-oscuro);"></span>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SELECTOR PRINCIPAL DE MATERIA: LATÍN II vs GRIEGO II -->
+    <h2>🎓 Preparación de la PAU (Andalucía · Convocatoria 2027)</h2>
+    <p style="color: var(--texto-suave);">Selecciona tu materia para acceder a los textos oficiales, guías de comentario, traducciones y cuestionarios autocorregibles:</p>
+
+    <div class="selector-materia">
+      <button id="tab-btn-latin" class="btn-materia activo" onclick="cambiarMateria('latin')">
+        🏛️ Latín II · Textos, Literatura y Traducción
+      </button>
+      <button id="tab-btn-griego" class="btn-materia" onclick="cambiarMateria('griego')">
+        🏺 Griego II · Textos, Etimologías y Literatura
+      </button>
+    </div>
+
+    <!-- ===================================================================
+         BLOQUE 1: LATÍN II
+    ==================================================================== -->
+    <div id="seccion-latin">
+      <!-- Subnavegación interna de Latín II -->
+      <div class="subnav-pau">
+        <button id="subbtn-lat-lit" class="btn-subtab activo" onclick="cambiarSubtabLatin('lit')">
+          📚 Literatura Latina (17 textos oficiales PAU 2027)
+        </button>
+        <button id="subbtn-lat-trad" class="btn-subtab" onclick="cambiarSubtabLatin('trad')">
+          ✍️ Traducción: Eutropio (Libros I–V) y Antología Poética
+        </button>
+        <button id="subbtn-lat-fon" class="btn-subtab" onclick="cambiarSubtabLatin('fon')">
+          🔤 Evolución Fonética y Léxico
+        </button>
+      </div>
+
+      <!-- SUBPESTAÑA 1.1: LITERATURA LATINA (TABLA ÍNDICE + FICHA INTERACTIVA) -->
+      <div id="subpanel-lat-lit">
+        <div id="vista-indice-literatura">
+          <div class="banner-destacado" style="grid-template-columns: 1fr; margin-bottom: 1.2rem;">
+            <div>
+              <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">Selección oficial de lecturas de Literatura Latina (Ponencia PAU 2027)</h3>
+              <p style="font-size: 0.95rem;">
+                Haz clic en <strong>«Practicar este texto»</strong> en cualquiera de los 17 pasajes oficiales para abrir su guía de comentario paso a paso (identificación, características del género en el texto, tópicos, cuestiones de contenido), un cuestionario tipo test autocorregible y un espacio para redactar y descargar tu comentario.
+              </p>
+            </div>
+          </div>
+
+          <div style="overflow-x: auto;">
+            <table class="tabla-literatura">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">N.º</th>
+                  <th>Texto / Pasaje</th>
+                  <th>Autor y obra</th>
+                  <th style="width: 175px;">Acción</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- GÉNERO 1: HISTORIOGRAFÍA -->
+                <tr class="fila-genero"><td colspan="4">1. Historiografía</td></tr>
+                <tr>
+                  <td>1</td>
+                  <td><strong>Toda la Galia está dividida en tres partes</strong></td>
+                  <td>Julio César, <em>Guerra de las Galias</em> I.1</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('cesar-galia')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><strong>Retrato de Catilina</strong></td>
+                  <td>Salustio, <em>Conjuración de Catilina</em> I.5</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('salustio-catilina')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td><strong>Rómulo y Remo</strong></td>
+                  <td>Tito Livio, <em>Historia de Roma desde su fundación</em> I.4</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('livio-romulo')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>4</td>
+                  <td><strong>El rapto de las sabinas</strong></td>
+                  <td>Tito Livio, <em>Historia de Roma desde su fundación</em> I.9</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('livio-sabinas')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>5</td>
+                  <td><strong>La guerra más memorable: el juramento de Aníbal</strong></td>
+                  <td>Tito Livio, <em>Historia de Roma desde su fundación</em> XXI.1-2</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('livio-anibal')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>6</td>
+                  <td><strong>Sin ira ni parcialidad: de los reyes a Augusto</strong></td>
+                  <td>Tácito, <em>Anales</em> I.1-2</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('tacito-anales')">Practicar este texto</button></td>
+                </tr>
+
+                <!-- GÉNERO 2: ÉPICA -->
+                <tr class="fila-genero"><td colspan="4">2. Poesía Épica</td></tr>
+                <tr>
+                  <td>7</td>
+                  <td><strong>El caballo de Troya y el aviso de Laocoonte</strong></td>
+                  <td>Virgilio, <em>Eneida</em> II.1-57</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('virgilio-caballo')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>8</td>
+                  <td><strong>Laocoonte y las serpientes; el caballo entra en Troya</strong></td>
+                  <td>Virgilio, <em>Eneida</em> II.199-267</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('virgilio-laocoonte')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>9</td>
+                  <td><strong>Eneas abandona Cartago y reacción de Dido</strong></td>
+                  <td>Virgilio, <em>Eneida</em> IV.268-332</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('virgilio-dido')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>10</td>
+                  <td><strong>Desenlace del combate final entre Eneas y Turno</strong></td>
+                  <td>Virgilio, <em>Eneida</em> XII.888-952</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('virgilio-turno')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>11</td>
+                  <td><strong>Inicio del enfrentamiento entre César y Pompeyo</strong></td>
+                  <td>Lucano, <em>Farsalia</em> I.109-128</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('lucano-farsalia')">Practicar este texto</button></td>
+                </tr>
+
+                <!-- GÉNERO 3: LÍRICA -->
+                <tr class="fila-genero"><td colspan="4">3. Poesía Lírica</td></tr>
+                <tr>
+                  <td>12</td>
+                  <td><strong>Ciclo de Lesbia (Poesías 2, 5, 8, 51, 83, 85 y 87)</strong></td>
+                  <td>Catulo, <em>Poesías</em></td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('catulo-lesbia')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>13</td>
+                  <td><strong>Carpe diem, Tempus fugit y Beatus ille</strong></td>
+                  <td>Horacio, <em>Odas</em> I.11, II.14 y <em>Epodos</em> 2</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('horacio-topicos')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>14</td>
+                  <td><strong>Promesa de fidelidad eterna (Servitium amoris)</strong></td>
+                  <td>Ovidio, <em>Amores</em> I.3</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('ovidio-amores')">Practicar este texto</button></td>
+                </tr>
+                <tr>
+                  <td>15</td>
+                  <td><strong>Apolo y Dafne</strong></td>
+                  <td>Ovidio, <em>Metamorfosis</em> I.452-567</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('ovidio-dafne')">Practicar este texto</button></td>
+                </tr>
+
+                <!-- GÉNERO 4: ORATORIA -->
+                <tr class="fila-genero"><td colspan="4">4. Oratoria</td></tr>
+                <tr>
+                  <td>16</td>
+                  <td><strong>Invectiva contra Catilina en el Senado</strong></td>
+                  <td>Cicerón, <em>Primera Catilinaria</em> 1.1-2</td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('ciceron-catilinaria')">Practicar este texto</button></td>
+                </tr>
+
+                <!-- GÉNERO 5: COMEDIA -->
+                <tr class="fila-genero"><td colspan="4">5. Comedia Latina</td></tr>
+                <tr>
+                  <td>17</td>
+                  <td><strong>Gorgojo (<em>Curculio</em>)</strong></td>
+                  <td>Plauto, <em>Gorgojo</em></td>
+                  <td><button class="btn-practicar" onclick="abrirFichaTexto('plauto-gorgojo')">Practicar este texto</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CONTENEDOR DINÁMICO DE FICHA DE TEXTO SELECCIONADO -->
+        <div id="vista-detalle-literatura" style="display: none;">
+          <button onclick="volverAlIndice()" class="btn-practicar" style="margin-bottom: 1rem;">← Volver al índice de los 17 textos</button>
+          <div id="contenido-ficha-dinamica" class="ficha-texto"></div>
+        </div>
+      </div>
+
+      <!-- SUBPESTAÑA 1.2: TRADUCCIÓN (EUTROPIO I-V Y ANTOLOGÍA POÉTICA) -->
+      <div id="subpanel-lat-trad" style="display: none;">
+        <div class="banner-destacado" style="grid-template-columns: 1fr; margin-bottom: 1.5rem;">
+          <div>
+            <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">Textos de Traducción PAU Andalucía: Eutropio (Libros I–V) y Antología Poética</h3>
+            <p style="font-size: 0.95rem;">
+              En la prueba de Latín II el alumnado elige entre un texto en prosa de <strong>Eutropio (<em>Breviarium ab Urbe condita</em>, libros I–V)</strong> o un pasaje de la <strong>Antología Poética oficial</strong> (Virgilio, Catulo, Ovidio, Marcial y Fedro). Practica aquí con pasajes reales:
+            </p>
+          </div>
+        </div>
+
+        <!-- Práctica 1: Eutropio -->
+        <details class="texto-guiado" open style="border-left: 5px solid var(--azul-oscuro); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">📜 Prosa · Eutropio, <em>Breviarium</em> I.1-2 (Fundación de Roma por Rómulo)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              Romanum imperium, quo neque ab exordio ullum fere minus neque incrementis toto orbe amplius humana potest memoria recordari, a Romulo exordium habet, qui Reae Silviae, Vestalis virginis, filius et, quantum putatus est, Martis cum Remo fratre uno partu editus est. Is cum inter pastores latrocinaretur, decem et octo annos natus urbem exiguam in Palatino monte constituit.
+            </div>
+            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.6rem;">
+              <strong>Cuestiones morfosintácticas tipo PAU:</strong> 1) Analiza sintácticamente: <em>«a Romulo exordium habet»</em> y <em>«cum inter pastores latrocinaretur»</em>. 2) Indica el caso, número y función de <em>urbem exiguam</em>.
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-eutropio-1')">Ver traducción y solución sintáctica</button>
+            <div id="trad-eutropio-1" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «El Imperio romano, que la memoria humana apenas puede recordar ninguno más pequeño desde su comienzo ni más extenso en todo el orbe por su crecimiento, tiene su origen en Rómulo, quien, hijo de Rea Silvia, virgen vestal, y, según se creyó, de Marte, fue dado a luz en un mismo parto junto con su hermano Remo. Este, mientras vivía del bandidaje entre pastores, a los dieciocho años fundó una pequeña ciudad en el monte Palatino.»<br>
+              <strong>Solución sintáctica:</strong> <em>cum ... latrocinaretur</em>: oración subordinada adverbial temporal-causal (cum histórico + subjuntivo imperfecto). <em>urbem exiguam</em>: acusativo singular femenino, Complemento Directo de <em>constituit</em>.
+            </div>
+          </div>
+        </details>
+
+        <!-- Práctica 2: Virgilio Eneida I.1-7 -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">⚔️ Antología Poética · Virgilio, <em>Eneida</em> I.1-7 (Proemio)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              Arma virumque cano, Troiae qui primus ab oris<br>
+              Italiam, fato profugus, Laviniaque venit<br>
+              litora, multum ille et terris iactatus et alto<br>
+              vi superum saevae memorem Iunonis ob iram;<br>
+              multa quoque et bello passus, dum conderet urbem,<br>
+              inferretque deos Latio, genus unde Latinum,<br>
+              Albanique patres, atque altae moenia Romae.
+            </div>
+            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.6rem;">
+              <strong>Cuestiones tipo PAU:</strong> 1) Escande los dos primeros versos (hexámetros dactílicos). 2) Identifica el caso y función de <em>Arma virumque</em> y <em>saevae memorem Iunonis ob iram</em>.
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-virgilio-1')">Ver traducción y análisis</button>
+            <div id="trad-virgilio-1" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Canto las armas y al hombre que, prófugo por el destino, llegó el primero desde las costas de Troya a Italia y a las playas lavinias, muy zarandeado tanto por tierra como por mar por la fuerza de los dioses superiores a causa de la rencorosa ira de la cruel Juno; habiendo sufrido también mucho en la guerra, hasta que fundó una ciudad e introdujo sus dioses en el Lacio, de donde procede el linaje latino, los padres albanos y las murallas de la alta Roma.»
+            </div>
+          </div>
+        </details>
+
+        <!-- Práctica 3: Catulo 5 -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">💘 Antología Poética · Catulo, <em>Poesías</em> 5 (<em>Vivamus, mea Lesbia</em>)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              Vivamus, mea Lesbia, atque amemus,<br>
+              rumoresque senum severiorum<br>
+              omnes unius aestimemus assis!<br>
+              Soles occidere et redire possunt:<br>
+              nobis, cum semel occidit brevis lux,<br>
+              nox est perpetua una dormienda.
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-catulo-5')">Ver traducción y notas gramaticales</button>
+            <div id="trad-catulo-5" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Vivamos, Lesbia mía, y amemos, y todas las habladurías de los viejos demasiado severos valorémoslas en un solo as. Los soles pueden ponerse y volver a salir: nosotros, una vez que se apaga nuestra breve luz, tenemos que dormir una única noche eterna.»<br>
+              <strong>Notas:</strong> <em>Vivamus, amemus, aestimemus</em>: subjuntivos exhortativos. <em>unius ... assis</em>: genitivo de precio/estima. <em>nox est perpetua una dormienda</em>: conjugación perifrástica pasiva (gerundivo + <em>sum</em>) con dativo agente (<em>nobis</em>).
+            </div>
+          </div>
+        </details>
+
+        <!-- Práctica 4: Marcial y Fedro -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">🦊 Antología Poética · Marcial (<em>Epigramas</em> I.10) y Fedro (<em>Fábulas</em> I.4)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              <strong>Marcial I.10:</strong><br>
+              Petit Gemellus nuptias Maronillae / et cupit et instat et precatur et donat. / Adeone pulchra est? Immo foedius nil est. / Quid ergo in illa petitur et placet? Tussit.<br><br>
+              <strong>Fedro I.4:</strong><br>
+              Amittit merito proprium qui alienum adpetit. / Canis, per fluvium carnem cum ferret, natans / lympharum in speculo vidit simulacrum suum...
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-marcial-fedro')">Ver traducción</button>
+            <div id="trad-marcial-fedro" class="contenido-ayuda contenido-respuesta">
+              <strong>Marcial I.10:</strong> «Gemelo pide en matrimonio a Maronila, y la desea e insiste y suplica y le hace regalos. ¿Tan hermosa es? Al contrario, no hay nada más feo. ¿Qué es entonces lo que en ella se busca y gusta? Que tose.»<br>
+              <strong>Fedro I.4:</strong> «Pierde con razón lo suyo quien codicia lo ajeno. Un perro, mientras llevaba nadando un trozo de carne a través de un río, vio su propio reflejo en el espejo de las aguas...»
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- SUBPESTAÑA 1.3: EVOLUCIÓN FONÉTICA Y LÉXICO -->
+      <div id="subpanel-lat-fon" style="display: none;">
+        <div class="ficha-texto">
+          <h3 style="color: var(--azul-oscuro); margin-bottom: 0.6rem;">🔤 Ejercicios de Evolución Fonética y Léxico Patrimonial / Cultismos</h3>
+          <p style="margin-bottom: 1rem;">Practica la evolución del latín al castellano enunciando los cambios fonéticos paso a paso:</p>
+          <div class="bloque-pregunta-guia">
+            <h5>1. Evoluciona al castellano y explica los cambios: <strong>PORTAM &gt; puerta</strong> / <strong>NOCTEM &gt; noche</strong> / <strong>FILIUM &gt; hijo</strong></h5>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-fonetica-1')">Ver explicación fonética modelo PAU</button>
+            <div id="sol-fonetica-1" class="contenido-ayuda contenido-respuesta">
+              • <strong>PORTAM &gt; puerta:</strong> 1) Pérdida de <em>-m</em> final en acusativo. 2) Diptongación de la vocal breve tónica <em>ŏ &gt; ue</em>.<br>
+              • <strong>NOCTEM &gt; noche:</strong> 1) Pérdida de <em>-m</em> final. 2) Palatalización del grupo consonántico interior <em>-ct- &gt; -ch-</em>.<br>
+              • <strong>FILIUM &gt; hijo:</strong> 1) Pérdida de <em>-m</em> final y apertura de <em>-ŭ &gt; -o</em>. 2) Aspiración y pérdida de <em>f-</em> inicial latina (<em>f- &gt; h-</em>). 3) Palatalización del grupo <em>-li- + vocal (yod) &gt; j</em>.
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <section class="hero">
-    <h1>Preparar la PAU: Latín II y Griego II</h1>
-    <p>Guía completa según las orientaciones de las Universidades de Andalucía: estructura de la prueba, textos de Eutropio, Jenofonte y antologías literarias, léxico y simulacros.</p>
-  </section>
-  
-  <!-- CALCULADORA DE NOTA DE ADMISIÓN PAU POR GRADO UNIVERSITARIO -->
-    <section id="calculadora-pau">
-      <h2>🧮 Calculadora de nota de admisión PAU (Andalucía)</h2>
-      <div class="panel-practica">
-        <p style="margin-bottom: 1rem; color: var(--texto-suave);">
-          Selecciona el <strong>grado universitario</strong> que te interesa para aplicar automáticamente las ponderaciones vigentes de <strong>Latín II</strong> y <strong>Griego II</strong> en el Distrito Único Andaluz (DUA):
-        </p>
-
-        <!-- SELECTOR DE CARRERA -->
-        <div style="margin-bottom: 1.2rem;">
-          <label for="grado-universitario" style="display: block; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--azul-oscuro);">
-            🎓 Elige el Grado Universitario:
-          </label>
-          <select id="grado-universitario" onchange="calcularNotaPAU()" style="width: 100%; padding: 0.75rem 1rem; border: 2px solid var(--azul-claro); border-radius: 10px; font-size: 1rem; font-weight: 600; background-color: var(--blanco); color: var(--azul-oscuro);">
-            <optgroup label="1. Máxima ponderación en ambas (Latín 0,2 · Griego 0,2)">
-              <option value="0.2|0.2" selected>Filología Clásica / Filología Hispánica / Estudios Ingleses / Estudios Franceses</option>
-              <option value="0.2|0.2">Lenguas Modernas / Estudios Árabes e Islámicos / Estudios de Asia Oriental</option>
-              <option value="0.2|0.2">Traducción e Interpretación (Inglés, Francés, Alemán, Árabe y sus dobles grados)</option>
-              <option value="0.2|0.2">Lingüística y Lenguas Aplicadas / Literaturas Comparadas / Industrias del Español</option>
-              <option value="0.2|0.2">Historia / Historia del Arte / Geografía e Historia / Arqueología</option>
-              <option value="0.2|0.2">Humanidades / Filosofía / Gestión Cultural / Información y Documentación</option>
-              <option value="0.2|0.2">Educación Infantil / Educación Primaria / Educación Social (y menciones bilingües)</option>
-              <option value="0.2|0.2">Periodismo / Doble Grado Periodismo + Comunicación Audiovisual</option>
-              <option value="0.2|0.2">Cine y Cultura / Historia y Ciencias de la Música</option>
-              <option value="0.2|0.2">Dobles Grados: Derecho + Filosofía / Trabajo Social + Educación Social</option>
-              <option value="0.2|0.2">Dobles Grados: CAFD + Educación Primaria / Matemáticas + Filosofía / CC. Ambientales + Geografía e Historia</option>
-            </optgroup>
-
-            <optgroup label="2. Máxima ponderación en Latín (Latín 0,2 · Griego 0,1)">
-              <option value="0.2|0.1">Derecho (y Dobles Grados con Derecho: ADE, Criminología, Economía, RRLL, RRII, Gestión Pública...)</option>
-              <option value="0.2|0.1">Publicidad y Relaciones Públicas (y Dobles Grados con Marketing o Turismo)</option>
-              <option value="0.2|0.1">Relaciones Internacionales (y Doble Grado con Ciencias Políticas)</option>
-              <option value="0.2|0.1">Bellas Artes / Conservación y Restauración de Bienes Culturales</option>
-            </optgroup>
-
-            <optgroup label="3. Máxima ponderación en Griego (Latín 0,1 · Griego 0,2)">
-              <option value="0.1|0.2">Antropología Social y Cultural</option>
-            </optgroup>
-
-            <optgroup label="4. Ponderación 0,1 en ambas (Latín 0,1 · Griego 0,1)">
-              <option value="0.1|0.1">Administración y Dirección de Empresas (ADE) / Economía / Análisis Económico / Finanzas y Contabilidad</option>
-              <option value="0.1|0.1">Marketing e Investigación de Mercados / Relaciones Laborales y Recursos Humanos</option>
-              <option value="0.1|0.1">Turismo / Turismo Bilingüe / Doble Grado Turismo + ADE</option>
-              <option value="0.1|0.1">Comunicación / Comunicación Audiovisual / Comunicación Digital / Diseño Gráfico</option>
-              <option value="0.1|0.1">Criminología / Ciencias Políticas y de la Administración / Gestión y Administración Pública</option>
-              <option value="0.1|0.1">Sociología / Trabajo Social / Geografía y Gestión del Territorio</option>
-              <option value="0.1|0.1">Pedagogía / Ciencias Gastronómicas y Gestión Hostelera</option>
-              <option value="0.1|0.1">Ciencias de la Actividad Física y del Deporte (CAFD) / Fisioterapia</option>
-            </optgroup>
-
-            <optgroup label="5. Otros grados">
-              <option value="0|0">Grados técnicos, ingenierías o biosanitarios sin ponderación en Clásicas (0,0 · 0,0)</option>
-            </optgroup>
-          </select>
-
-          <div id="info-ponderacion-grado" style="margin-top: 0.6rem; font-size: 0.88rem; font-weight: 700; color: var(--azul-medio); background-color: var(--dorado-suave); padding: 0.55rem 0.9rem; border-radius: 8px; border-left: 4px solid var(--dorado);">
-            En este grado: <strong>Latín II pondera × 0,2</strong> y <strong>Griego II pondera × 0,2</strong>.
-          </div>
-        </div>
-
-        <!-- ENTRADA DE CALIFICACIONES -->
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.2rem;">
-          <div>
-            <label for="nota-bach" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Media Bachillerato (60%):</label>
-            <input type="number" id="nota-bach" min="5" max="10" step="0.01" value="8.00" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
-          </div>
-          <div>
-            <label for="nota-fase-acceso" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Media Fase de Acceso (40%):</label>
-            <input type="number" id="nota-fase-acceso" min="4" max="10" step="0.01" value="7.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
-          </div>
-          <div>
-            <label for="nota-latin" id="label-nota-latin" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Latín II (× 0,2):</label>
-            <input type="number" id="nota-latin" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
-          </div>
-          <div>
-            <label for="nota-griego" id="label-nota-griego" style="display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.3rem; color: var(--azul-oscuro);">Nota Griego II (× 0,2):</label>
-            <input type="number" id="nota-griego" min="0" max="10" step="0.01" value="8.50" oninput="calcularNotaPAU()" style="width: 100%; padding: 0.65rem; border: 2px solid var(--borde); border-radius: 8px; font-size: 1rem;">
-          </div>
-        </div>
-
-        <!-- RESULTADOS -->
-        <div style="background: var(--azul-suave); border-left: 5px solid var(--azul-oscuro); padding: 1.1rem; border-radius: 0 10px 10px 0; display: flex; flex-wrap: wrap; justify-content: space-around; gap: 1rem; text-align: center;">
-          <div>
-            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ACCESO (SOBRE 10)</span>
-            <strong id="res-nota-acceso" style="font-size: 1.7rem; color: var(--azul-oscuro);">7,80</strong>
-          </div>
-          <div>
-            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">PUNTOS EXTRA CLÁSICAS</span>
-            <strong id="res-puntos-extra" style="font-size: 1.7rem; color: var(--verde-ok);">+ 3,40</strong>
-          </div>
-          <div>
-            <span style="display: block; font-size: 0.82rem; font-weight: 700; color: var(--azul-medio);">NOTA DE ADMISIÓN (SOBRE 14)</span>
-            <strong id="res-nota-admision" style="font-size: 1.9rem; color: var(--azul-oscuro);">11,20</strong>
-          </div>
-        </div>
-
-        <p style="font-size: 0.83rem; color: var(--texto-suave); margin-top: 0.8rem;">
-          <em>Nota orientativa:</em> Solo suman puntos en la fase de admisión las asignaturas en las que se obtenga al menos un <strong>5,00</strong>. Algunas universidades andaluzas concretas pueden aplicar variaciones puntuales en dobles grados; consulta siempre las tablas oficiales del Distrito Único Andaluz (DUA).
-        </p>
+   <!-- ===================================================================
+         BLOQUE 2: GRIEGO II
+    ==================================================================== -->
+    <div id="seccion-griego" style="display: none;">
+      <div class="subnav-pau">
+        <button id="subbtn-gr-trad" class="btn-subtab activo" onclick="cambiarSubtabGriego('trad')">📜 Traducción (Jenofonte, Apolodoro, Esopo)</button>
+        <button id="subbtn-gr-lex" class="btn-subtab" onclick="cambiarSubtabGriego('lex')">🔤 Léxico y Etimologías</button>
+        <button id="subbtn-gr-lit" class="btn-subtab" onclick="cambiarSubtabGriego('lit')">🏛️ Literatura Griega (12 Fichas)</button>
+        <button id="subbtn-gr-ref" class="btn-subtab" onclick="cambiarSubtabGriego('ref')">🏺 Referentes Griegos</button>
       </div>
-    </section>
 
-  <main id="contenido-principal">
-    <!-- Estructura del examen -->
-    <section>
-      <h2>Estructura oficial de la prueba y puntuación</h2>
-      <table class="tabla-curricular">
-        <thead>
-          <tr>
-            <th>Bloque del examen</th>
-            <th>Latín II</th>
-            <th>Griego II</th>
-            <th>Puntuación</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>1. Traducción</strong></td>
-            <td>Fragmento en prosa de Eutropio o antología poética (con diccionario).</td>
-            <td>Fragmento en prosa de Jenofonte o antología de textos (con diccionario).</td>
-            <td><strong>5 puntos</strong></td>
-          </tr>
-          <tr>
-            <td><strong>2. Cuestiones lingüísticas</strong></td>
-            <td>Análisis morfológico, sintáctico y evolución fonética / léxico.</td>
-            <td>Análisis morfológico, sintáctico y etimología (étimos oficiales).</td>
-            <td><strong>3 puntos</strong></td>
-          </tr>
-          <tr>
-            <td><strong>3. Literatura y legado</strong></td>
-            <td>Pregunta sobre géneros/autores latinos y relación de conceptos.</td>
-            <td>Pregunta sobre géneros/autores griegos y relación de conceptos.</td>
-            <td><strong>2 puntos</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <!-- Descargas específicas PAU -->
-    <section>
-      <h2>Antologías oficiales y guías PAU (PDF y Word)</h2>
-      <div class="grid-cards">
-        <article class="tarjeta">
-          <div class="tarjeta-cabecera">
-            <span class="etiqueta">PAU Latín II</span>
-            <h3>Materiales de examen</h3>
-          </div>
-          <div class="tarjeta-cuerpo">
-            <ul class="lista-recursos">
-              <li><span>Orientaciones oficiales PAU Latín II</span><a href="descargas/pau-orientaciones-latin.pdf" class="btn-descarga" download>PDF</a></li>
-              <li><span>Antología de los 25 textos literarios traducidos y comentados</span><a href="descargas/pau-25-textos-latin.docx" class="btn-descarga" download>Word</a></li>
-              <li><span>Guía paso a paso para traducir a Eutropio</span><a href="descargas/pau-guia-eutropio.pdf" class="btn-descarga" download>PDF</a></li>
-              <li><span>Modelos de examen resueltos (2024-2026)</span><a href="descargas/pau-modelos-latin.pdf" class="btn-descarga" download>PDF</a></li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="tarjeta">
-          <div class="tarjeta-cabecera">
-            <span class="etiqueta">PAU Griego II</span>
-            <h3>Materiales de examen</h3>
-          </div>
-          <div class="tarjeta-cuerpo">
-            <ul class="lista-recursos">
-              <li><span>Orientaciones oficiales PAU Griego II</span><a href="descargas/pau-orientaciones-griego.pdf" class="btn-descarga" download>PDF</a></li>
-              <li><span>Antología de los 20 fragmentos literarios por géneros</span><a href="descargas/pau-20-fragmentos-griego.docx" class="btn-descarga" download>Word</a></li>
-              <li><span>Guía paso a paso para traducir a Jenofonte</span><a href="descargas/pau-guia-jenofonte.pdf" class="btn-descarga" download>PDF</a></li>
-              <li><span>Listado oficial de étimos griegos PAU</span><a href="descargas/pau-etimos-griego.pdf" class="btn-descarga" download>PDF</a></li>
-            </ul>
-          </div>
-        </article>
+      <!-- SUBPANEL 2.1: TRADUCCIÓN GRIEGA -->
+      <div id="subpanel-gr-trad">
+        <h3 style="color: var(--azul-oscuro); margin-bottom: 0.5rem;">Textos de Traducción y Análisis Morfosintáctico</h3>
+        <p style="color: var(--texto-suave); margin-bottom: 1.2rem;">Selecciona un pasaje oficial de la ponencia PAU Andalucía para practicar la traducción con ayudas léxicas y solución comentada:</p>
+        <div id="lista-textos-griego" style="display: grid; gap: 1rem;"></div>
       </div>
-    </section>
 
-    <!-- Textos guiados para practicar traducción -->
-    <section>
-      <h2>Practica la traducción guiada (con análisis y solución desplegable)</h2>
+      <!-- SUBPANEL 2.2: LÉXICO Y ETIMOLOGÍAS -->
+      <div id="subpanel-gr-lex" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+          <div>
+            <h3 style="color: var(--azul-oscuro);">Vocabulario Oficial y Etimologías (PAU)</h3>
+            <p style="color: var(--texto-suave); font-size: 0.95rem;">Las 68 palabras oficiales del manual con sus significados y derivados en castellano.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="buscador-lexico-gr" onkeyup="filtrarLexicoGriego()" placeholder="Buscar término o derivado..." style="padding: 0.5rem 0.8rem; border-radius: 8px; border: 1px solid var(--borde);">
+            <button class="btn-practicar" onclick="generarQuizLexicoGriego()">🎲 Nuevo Test (10 palabras)</button>
+          </div>
+        </div>
 
-      <details class="texto-guiado">
-        <summary>Latín II · Texto de práctica 1: Eutropio (Breviarium, I, 1)</summary>
-        <div class="texto-clasico">
-          «Romanum imperium, quo neque ab exordio ullum fere minus neque incrementis toto orbe amplius humana potest memoria recordari, a Romulo exordium habet.»
-        </div>
-        <p><strong>Pistas sintácticas:</strong> Localiza el verbo principal (<em>habet</em>), su sujeto (<em>Romanum imperium</em>) y delimita la oración de relativo introducida por <em>quo</em> (ablativo segundo término de comparación).</p>
-        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«El imperio romano, que la memoria humana no puede recordar casi ninguno más pequeño desde su origen ni más extenso en todo el orbe por su crecimiento, tiene su comienzo en Rómulo.»</em></p>
-      </details>
+        <div id="zona-quiz-lexico-gr" style="display: none; background: #f8fafc; border: 1px solid var(--borde); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.5rem;"></div>
 
-      <details class="texto-guiado">
-        <summary>Griego II · Texto de práctica 1: Jenofonte (Anábasis, I, 1, 1)</summary>
-        <div class="texto-clasico">
-          «Δαρείου καὶ Παρυσάτιδος γίγνονται παῖδες δύο, πρεσβύτερος μὲν Ἀρταξέρξης, νεώτερος δὲ Κῦρος.»
+        <div style="overflow-x: auto;">
+          <table class="tabla-literatura">
+            <thead>
+              <tr>
+                <th>Término Griego</th>
+                <th>Significado</th>
+                <th>Derivados en español</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-lexico-griego"></tbody>
+          </table>
         </div>
-        <p><strong>Pistas sintácticas:</strong> El verbo <em>γίγνονται</em> (3.ª pl. presente) lleva sujeto plural (<em>παῖδες δύο</em>); los genitivos <em>Δαρείου καὶ Παρυσάτιδος</em> indican origen/filiación.</p>
-        <p style="margin-top:0.6rem;"><strong>Traducción orientativa:</strong> <em>«De Darío y de Parisátide nacen dos hijos, el mayor Artajerjes y el menor Ciro.»</em></p>
-      </details>
-    </section>
-
-    <!-- Simulacro interactivo PAU -->
-    <section>
-      <h2>Simulacro de cuestiones PAU (Morfología, Sintaxis y Léxico)</h2>
-      <div class="panel-practica">
-        <div class="bloques-nav">
-          <button class="bloque-btn activo" id="btn-blq-morfologia" onclick="cambiarBloque('morfologia')">Morfología PAU</button>
-          <button class="bloque-btn" id="btn-blq-sintaxis" onclick="cambiarBloque('sintaxis')">Sintaxis PAU</button>
-          <button class="bloque-btn" id="btn-blq-etimologia" onclick="cambiarBloque('etimologia')">Fonética y Étimos PAU</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; margin-bottom:0.8rem; font-weight:600; color:var(--texto-suave);">
-          <span id="indicador-progreso"></span>
-          <span id="indicador-puntuacion"></span>
-        </div>
-        <div class="pregunta-card">
-          <div class="enunciado" id="texto-pregunta"></div>
-          <div class="opciones-lista" id="lista-opciones"></div>
-          <div class="explicacion-box" id="caja-explicacion"></div>
-        </div>
-        <button class="btn-principal" id="btn-siguiente" onclick="siguientePregunta()" style="display:none;">Siguiente →</button>
       </div>
-    </section>
+
+      <!-- SUBPANEL 2.3: LITERATURA GRIEGA -->
+      <div id="subpanel-gr-lit" style="display: none;">
+        <div id="vista-indice-lit-gr">
+          <h3 style="color: var(--azul-oscuro); margin-bottom: 0.5rem;">Literatura Griega: Géneros, Autores y Textos</h3>
+          <p style="color: var(--texto-suave); margin-bottom: 1.2rem;">Pulsa en cualquiera de los 12 autores/bloques oficiales para abrir su ficha completa de estudio, guía de comentario PAU y cuestionario:</p>
+          <div id="grid-fichas-lit-gr" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem;"></div>
+        </div>
+
+        <div id="vista-detalle-lit-gr" style="display: none;">
+          <button class="btn-practicar" onclick="volverAlIndiceGriego()" style="margin-bottom: 1rem;">← Volver al índice de Literatura Griega</button>
+          <div id="contenido-ficha-lit-gr" class="ficha-texto"></div>
+        </div>
+      </div>
+
+      <!-- SUBPANEL 2.4: REFERENTES GRIEGOS -->
+      <div id="subpanel-gr-ref" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.2rem;">
+          <div>
+            <h3 style="color: var(--azul-oscuro);">Referentes Griegos: Personajes, Autores y Géneros</h3>
+            <p style="color: var(--texto-suave); font-size: 0.95rem;">Glosario oficial de los referentes clave para el examen PAU.</p>
+          </div>
+          <input type="text" id="buscador-ref-gr" onkeyup="filtrarReferentesGriego()" placeholder="Filtrar por nombre o categoría..." style="padding: 0.5rem 0.8rem; border-radius: 8px; border: 1px solid var(--borde);">
+        </div>
+        <div id="grid-referentes-gr" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;"></div>
+      </div>
+    </div>
+
   </main>
 
-<footer id="contacto">
-    <div class="footer-grid">
-      <div>
-        <h4>IES Turaniana</h4>
-        <p>Departamento de Lenguas Clásicas (Latín y Griego)<br>
-        Roquetas de Mar (Almería)<br>
-        Tel. Secretaría / Centro: <a href="tel:+34950156721">950 15 67 21</a></p>
-      </div>
-      <div>
-        <h4>Contacto del Departamento</h4>
-        <p><strong>Laura Boix López</strong><br>
-        Jefa del Departamento de Lenguas Clásicas<br>
-        Correo: <a href="mailto:lboilop247@g.educaand.es">lboilop247@g.educaand.es</a></p>
-      </div>
-      <div>
-        <h4>Navegación</h4>
-        <p><a href="index.html">Inicio</a> · <a href="materias.html">Materias</a> · <a href="alumnado.html">Alumnado</a><br>
-        <a href="eso4.html">4.º ESO</a> · <a href="bach1.html">1.º Bach</a> · <a href="bach2.html">2.º Bach</a> · <a href="pau.html">PAU</a></p>
-      </div>
-    </div>
-  </footer>
-  <script src="js/app.js"></script>
+  <script>
+    // =========================================================
+    // 1. NAVEGACIÓN PRINCIPAL, CALCULADORA Y AYUDAS COMUNES
+    // =========================================================
+    function cambiarMateria(materia) {
+      document.getElementById('seccion-latin').style.display = (materia === 'latin') ? 'block' : 'none';
+      document.getElementById('seccion-griego').style.display = (materia === 'griego') ? 'block' : 'none';
+      document.getElementById('tab-btn-latin').classList.toggle('activo', materia === 'latin');
+      document.getElementById('tab-btn-griego').classList.toggle('activo', materia === 'griego');
+    }
+
+    function toggleAyuda(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    function calcularNotaPAU() {
+      const bach = parseFloat(document.getElementById('nota-bach').value) || 0;
+      const fase = parseFloat(document.getElementById('nota-fase-acceso').value) || 0;
+      const latin = parseFloat(document.getElementById('nota-latin').value) || 0;
+      const griego = parseFloat(document.getElementById('nota-griego').value) || 0;
+
+      const acceso = (bach * 0.6) + (fase * 0.4);
+      const pondLatin = (latin >= 5) ? latin * 0.2 : 0;
+      const pondGriego = (griego >= 5) ? griego * 0.2 : 0;
+      const total = acceso + pondLatin + pondGriego;
+
+      document.getElementById('resultado-pau').textContent =
+        `Nota de Acceso: ${acceso.toFixed(3)} / 10  |  Nota de Admisión: ${total.toFixed(3)} / 14`;
+    }
+
+    // =========================================================
+    // 2. SUBNAVEGACIÓN DE LATÍN II (El diccionario de 17 textos va en el siguiente bloque)
+    // =========================================================
+    function cambiarSubtabLatin(sub) {
+      ['lit', 'trad', 'fon'].forEach(id => {
+        document.getElementById('subpanel-lat-' + id).style.display = (id === sub) ? 'block' : 'none';
+        document.getElementById('subbtn-lat-' + id).classList.toggle('activo', id === sub);
+      });
+    }
+
+    function volverAlIndice() {
+      document.getElementById('vista-detalle-literatura').style.display = 'none';
+      document.getElementById('vista-indice-literatura').style.display = 'block';
+    }
+  </script>
 </body>
 </html>
+  <footer>
+    <p>Departamento de Latín y Griego · IES Turaniana (Roquetas de Mar, Almería)</p>
+  </footer>
+
+  <!-- =====================================================================
+       SCRIPT INTERACTIVO (PESTAÑAS, FICHAS DE LITERATURA, QUIZ Y CALCULADORA)
+  ====================================================================== -->
+  <!-- =====================================================================
+       SCRIPT INTERACTIVO COMPLETO (17 FICHAS OFICIALES PAU 2027)
+  ====================================================================== -->
+  <script>
+    // 1. Calculadora PAU
+    function calcularNotaPAU() {
+      const bach = parseFloat(document.getElementById('nota-bach').value) || 0;
+      const fase = parseFloat(document.getElementById('nota-fase-acceso').value) || 0;
+      const latin = parseFloat(document.getElementById('nota-latin').value) || 0;
+      const griego = parseFloat(document.getElementById('nota-griego').value) || 0;
+      const notaBase = (bach * 0.6) + (fase * 0.4);
+      const notaFinal = notaBase + (latin * 0.2) + (griego * 0.2);
+      document.getElementById('resultado-pau').textContent =
+        `Nota de admisión estimada: ${notaFinal.toFixed(3)} / 14 (Base: ${notaBase.toFixed(3)})`;
+    }
+
+    // 2. Cambio entre Latín II y Griego II
+    function cambiarMateria(materia) {
+      document.getElementById('seccion-latin').style.display = (materia === 'latin') ? 'block' : 'none';
+      document.getElementById('seccion-griego').style.display = (materia === 'griego') ? 'block' : 'none';
+      document.getElementById('tab-btn-latin').classList.toggle('activo', materia === 'latin');
+      document.getElementById('tab-btn-griego').classList.toggle('activo', materia === 'griego');
+    }
+
+    // 3. Cambio de subpestañas dentro de Latín II
+    function cambiarSubtabLatin(sub) {
+      ['lit', 'trad', 'fon'].forEach(id => {
+        document.getElementById('subpanel-lat-' + id).style.display = (id === sub) ? 'block' : 'none';
+        document.getElementById('subbtn-lat-' + id).classList.toggle('activo', id === sub);
+      });
+    }
+
+    // 4. Mostrar/Ocultar pistas y respuestas
+    function toggleAyuda(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // 5. Base de datos completa con las 17 fichas oficiales de Literatura Latina (PAU 2027)
+    const fichasLiteratura = {
+      'cesar-galia': {
+        titulo: '1. Toda la Galia está dividida en tres partes',
+        autorObra: 'Julio César, Guerra de las Galias I.1 (Historiografía · Siglo I a. C.)',
+        resumen: [
+          'César abre su obra describiendo la Galia como un geógrafo y etnógrafo: delimita sus regiones, pueblos y fronteras naturales.',
+          'Divide la Galia en tres partes: belgas, aquitanos y galos (llamados celtas en su propia lengua).',
+          'Destaca que los belgas son los más valientes porque viven lejos del lujo de la Provincia romana y luchan continuamente contra los germanos.',
+          'Estilo sobrio, objetivo en tercera persona y estructurado propio de los commentarii militares.'
+        ],
+        palabrasClave: '<strong>Galia:</strong> Territorio de las actuales Francia, Bélgica y parte de Suiza. · <strong>Commentarii:</strong> Informes o memorias de campaña. · <strong>Provincia:</strong> La Galia Narbonense, ya romanizada.',
+        textoEspanol: '«Toda la Galia está dividida en tres partes, de las que una la habitan los belgas, otra los aquitanos y una tercera los que en su propia lengua se llaman celtas y en la nuestra galos. Todos estos se diferencian entre sí en la lengua, las instituciones y las leyes. El río Garuna separa a los galos de los aquitanos, el Mátrona y Sécuana de los belgas. Los belgas son los más valientes de todos ellos, porque se encuentran muy lejos de la cultura y civilización de la Provincia, porque con muy poca frecuencia se acercan a ellos los mercaderes y no importan los productos que sirven para afeminar el carácter, y porque también están muy próximos a los germanos que habitan al otro lado del Rin, con los que hacen continuamente la guerra. Por esta razón los helvecios aventajan también al resto de los galos en valor, pues se enfrentan con los germanos en batallas casi diarias...»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y su contexto histórico',
+            pista: 'General y político romano del siglo I a. C. que conquistó la Galia entre el 58 y el 51 a. C.',
+            respuesta: 'Pertenece al inicio de la <em>Guerra de las Galias</em> (<em>De bello Gallico</em>, libro I, 1), escrita por <strong>Cayo Julio César</strong> en el siglo I a. C. durante sus campañas en la Galia.'
+          },
+          {
+            pregunta: '2. ¿A qué género pertenece? Explica sus características y dónde se ven en el texto',
+            pista: 'Observa el uso de la tercera persona, los datos geográficos y la ausencia de adornos retóricos.',
+            respuesta: 'Pertenece a la <strong>Historiografía</strong> (subgénero de los <em>commentarii</em>). En el texto se aprecia: 1) <strong>Excurso geográfico y etnográfico</strong> al delimitar pueblos y ríos (Garona, Marne, Sena, Rin); 2) <strong>Estilo claro, preciso y sobrio</strong> (<em>brevitas</em>); 3) <strong>Aparente objetividad en tercera persona</strong> («en nuestra lengua se llaman galos»), que sirve para justificar su intervención militar en Roma.'
+          },
+          {
+            pregunta: '3. ¿Qué ideas o tópicos aparecen en el pasaje?',
+            pista: 'Fíjate en la relación entre comercio/lujo y debilidad militar.',
+            respuesta: 'El tópico moral romano de que <strong>el lujo y el refinamiento debilitan el valor guerrero</strong> («no importan los productos que sirven para afeminar el carácter»), frente a la austeridad y el combate constante que fortalecen a belgas y helvecios.'
+          },
+          {
+            pregunta: '4. Resume el contenido y menciona los pueblos y ríos citados',
+            pista: 'Cita los tres pueblos principales de la Galia, dos pueblos vecinos y los ríos.',
+            respuesta: 'César divide la Galia en tres zonas habitadas por <strong>belgas, aquitanos y galos (celtas)</strong>, distintos en lengua, instituciones y leyes. Menciona también a los <strong>germanos</strong> y los <strong>helvecios</strong>, y delimita las regiones mediante los ríos <strong>Garona, Marne, Sena, Ródano y Rin</strong>, junto a los <strong>Pirineos</strong>.'
+          }
+        ],
+        quiz: [
+          { q: '¿En cuántas partes divide César la Galia al inicio de su obra?', opciones: ['En dos', 'En tres', 'En cuatro'], correcta: 1, explicacion: '«Toda la Galia está dividida en tres partes» (belgas, aquitanos y galos/celtas).' },
+          { q: '¿Por qué son los belgas los más valientes según César?', opciones: ['Porque tienen mejores armas de hierro', 'Porque viven lejos del lujo de la Provincia y luchan continuamente con los germanos', 'Porque son más numerosos'], correcta: 1, explicacion: 'La lejanía de los mercaderes de la Provincia y la guerra continua contra los germanos explican su valor.' },
+          { q: '¿Qué río separa a los galos de los aquitanos?', opciones: ['El Rin', 'El Ródano', 'El Garona'], correcta: 2, explicacion: 'El río Garona (Garumna) marca el límite entre galos y aquitanos.' }
+        ]
+      },
+
+      'salustio-catilina': {
+        titulo: '2. Retrato de Catilina',
+        autorObra: 'Salustio, La Conjuración de Catilina I.5 (Historiografía · Siglo I a. C.)',
+        resumen: [
+          'Salustio traza un retrato físico, psicológico y moral de Lucio Sergio Catilina, jefe de la conspiración del año 63 a. C.',
+          'Destaca sus extraordinarias dotes físicas (aguante ante el hambre, el frío y el insomnio) puestas al servicio de una mente perversa y ambiciosa.',
+          'Presenta a Catilina como síntoma de una Roma corrompida por dos lacras opuestas: el derroche y la avaricia.'
+        ],
+        palabrasClave: '<strong>Monografía histórica:</strong> Relato centrado en un único episodio histórico relevante. · <strong>Retrato moral:</strong> Análisis psicológico de un personaje como reflejo de su época.',
+        textoEspanol: '«Lucio Catilina, nacido de linaje noble, poseía gran fuerza física y espiritual, pero su carácter era perverso y depravado. Desde su adolescencia resultábanle gratas las guerras intestinas, las muertes, los saqueos, la discordia civil; y en ello ejercitó su juventud. Su cuerpo soportaba la falta de comida, el frío, el insomnio, por encima de lo que uno pueda creer. Espíritu audaz, taimado, versátil, fingidor y disimulador de cuanto quería, codicioso de lo ajeno, pródigo con lo propio, inflamado de pasiones. Bastante elocuencia; sabiduría, escasa... Le estimulaban además las costumbres corruptas de la Ciudad, las cuales desgarraban dos lacras pésimas y antitéticas, el derroche y la avaricia.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y su contexto',
+            pista: 'Historiador romano del siglo I a. C., creador de la monografía histórica en Roma.',
+            respuesta: 'Pertenece a <em>La Conjuración de Catilina</em> (<em>De Catilinae coniuratione</em>, cap. 5), escrita por <strong>Cayo Salustio Crispo</strong> en el siglo I a. C.'
+          },
+          {
+            pregunta: '2. Características del género historiográfico visibles en el texto',
+            pista: 'Fíjate en las antítesis, la brevedad expresiva y la intención moralizante.',
+            respuesta: 'Es una <strong>monografía histórica</strong> con enfoque moralizante: 1) Uso del <strong>retrato psicológico</strong> para explicar los hechos históricos; 2) Estilo conciso, nervioso y lleno de <strong>antítesis</strong> («codicioso de lo ajeno, pródigo con lo propio»; «bastante elocuencia; sabiduría, escasa»); 3) Crítica a la <strong>decadencia moral</strong> de Roma.'
+          },
+          {
+            pregunta: '3. ¿Qué relación establece Salustio entre Catilina y la sociedad romana?',
+            pista: 'Observa las dos lacras mencionadas al final del párrafo.',
+            respuesta: 'Catilina es el fruto de una sociedad romana degenerada tras la dictadura de Sila, corroída por dos vicios contrarios: <strong>el derroche (<em>luxuria</em>) y la avaricia (<em>avaritia</em>)</strong>.'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué dos lacras morales desgarraban la ciudad de Roma según Salustio?', opciones: ['La cobardía y la pereza', 'El derroche y la avaricia', 'La ignorancia y el miedo'], correcta: 1, explicacion: 'Salustio señala dos vicios antitéticos: el derroche y la avaricia.' },
+          { q: '¿Qué dictador romano sirve de precedente a las ambiciones de Catilina?', opciones: ['Julio César', 'Lucio Sila', 'Cayo Mario'], correcta: 1, explicacion: '«Tras la dictadura de Lucio Sila le había entrado a este hombre un deseo imperioso de conquistar el Estado».' }
+        ]
+      },
+
+      'livio-romulo': {
+        titulo: '3. Rómulo y Remo',
+        autorObra: 'Tito Livio, Historia de Roma desde su fundación I.4 (Historiografía · Época de Augusto)',
+        resumen: [
+          'Tito Livio narra el origen mítico de los fundadores de Roma: Rea Silvia, vestal forzada, da a luz a los gemelos Rómulo y Remo y atribuye su paternidad al dios Marte.',
+          'Arrojados por orden del rey a una charca del Tíber desbordado, la canastilla queda en seco y una loba los amamanta hasta que los recoge el pastor Fáustulo y los cría su esposa Larentia.',
+          'Livio combina el relato legendario con una explicación racionalista (el apodo "loba" aplicado a Larentia) y destaca el carácter vigoroso y justiciero de los jóvenes.'
+        ],
+        palabrasClave: '<strong>Ab Urbe condita:</strong> Historia analística desde la fundación de Roma. · <strong>Fatum / Destino:</strong> Protección divina sobre los orígenes de Roma.',
+        textoEspanol: '«Pero tenía que ser, en mi opinión, cosa del destino el nacimiento de tan gran ciudad y el comienzo de la mayor potencia después de la de los dioses. La vestal fue forzada, dio a luz dos gemelos y, bien por creerlo así, bien por cohonestar la falta remitiendo su responsabilidad a un dios, proclama a Marte padre de esta dudosa descendencia... La tradición sostiene que, cuando el agua, al ser de poco nivel, depositó en seco la canastilla a la deriva en que habían sido colocados los niños, una loba, que había salido de los montes circundantes para calmar la sed, volvió sus pasos hacia los vagidos infantiles; que se abajó y ofreció sus mamas a los niños, amansada hasta tal punto que la encontró lamiéndolos el mayoral del ganado del rey —dicen que se llamaba Fáustulo—, y que el mismo los llevó a los establos y los encomendó a su mujer Larentia para que los criase...»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y su época',
+            pista: 'Gran historiador de época de Augusto que escribió la historia completa de Roma en 142 libros.',
+            respuesta: 'Pertenece al Libro I (cap. 4) de <em>Historia de Roma desde su fundación</em> (<em>Ab Urbe condita</em>), escrita por <strong>Tito Livio</strong> en época de Augusto (finales del siglo I a. C. - principios del I d. C.).'
+          },
+          {
+            pregunta: '2. Rasgos de la historiografía de Tito Livio visibles en el fragmento',
+            pista: 'Fíjate en cómo trata los mitos fundacionales y el tono patriótico.',
+            respuesta: '1) <strong>Exaltación patriótica y providencialismo</strong>: la grandeza de Roma estaba marcada por el destino («cosa del destino el nacimiento de tan gran ciudad»); 2) <strong>Actitud crítica ante la leyenda</strong>: recoge la tradición maravillosa de la loba («la tradición sostiene»), pero añade también una versión racionalista sobre Larentia («hay quienes opinan...»); 3) <strong>Estilo narrativo fluido y dramático</strong>.'
+          },
+          {
+            pregunta: '3. Resume el contenido y menciona a los personajes que intervienen',
+            pista: 'Nombra a la madre, al dios padre, al pastor, a su esposa y a los gemelos.',
+            respuesta: 'La vestal <strong>Rea Silvia</strong> da a luz a los gemelos <strong>Rómulo y Remo</strong>, cuyo padre atribuye a <strong>Marte</strong>. Abandonados en el río Tíber por orden del rey (Amulio), sobreviven gracias a una loba y son criados por el mayoral <strong>Fáustulo</strong> y su mujer <strong>Larentia</strong>, creciendo como jóvenes cazadores que repartían entre los pastores el botín arrebatado a los salteadores.'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué explicación racionalista recoge Tito Livio sobre la "loba" que crió a los gemelos?', opciones: ['Que era una perra pastora', 'Que llamaban "loba" a Larentia, la esposa del pastor Fáustulo', 'Que los crió una sacerdotisa'], correcta: 1, explicacion: 'Livio recoge la opinión de quienes decían que Larentia era llamada "loba" por los pastores.' },
+          { q: '¿Dónde quedó depositada la canastilla con los recién nacidos?', opciones: ['En una charca del Tíber desbordado, junto a la higuera Ruminal', 'En la cima del Capitolio', 'En la costa del mar Tirreno'], correcta: 0, explicacion: 'Al estar el Tíber desbordado en remansos, los abandonaron en una charca donde luego estuvo la higuera Ruminal.' }
+        ]
+      },
+
+      'livio-sabinas': {
+        titulo: '4. El rapto de las sabinas',
+        autorObra: 'Tito Livio, Historia de Roma desde su fundación I.9 (Historiografía · Época de Augusto)',
+        resumen: [
+          'La recién fundada Roma tiene fuerza militar, pero carece de mujeres para asegurar su continuidad más allá de una generación.',
+          'Ante el desprecio de los pueblos vecinos a las embajadas matrimoniales de Rómulo, este organiza los juegos solemnes Consualia en honor de Neptuno Ecuestre.',
+          'Durante el espectáculo, los jóvenes romanos raptan a las doncellas sabinas; Rómulo las tranquiliza prometiéndoles derechos plenos como esposas, ciudadanía e hijos.'
+        ],
+        palabrasClave: '<strong>Consualia:</strong> Juegos en honor de Neptuno Ecuestre. · <strong>Talasio:</strong> Grito nupcial romano originado según la leyenda en este episodio.',
+        textoEspanol: '«Roma era ya tan fuerte, que su potencial bélico estaba a la altura del de cualquiera de los Estados vecinos; pero, debido a la falta de mujeres, su grandeza estaba abocada a durar una generación... Rómulo disimula su resentimiento y dispone con toda intención unos juegos solemnes en honor de Neptuno Ecuestre: los llama Consualia... Cuando llegó la hora del espectáculo y estaban concentradas en él las miradas y la atención, se puso en marcha según lo previsto el golpe de fuerza: a una señal dada, los jóvenes romanos se lanzan a raptar a las doncellas...»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el contexto del episodio',
+            pista: 'Libro I de la historia de Roma escrita en época de Augusto.',
+            respuesta: 'Pertenece a <em>Historia de Roma desde su fundación</em> (<em>Ab Urbe condita</em>, I.9), de <strong>Tito Livio</strong> (época de Augusto).'
+          },
+          {
+            pregunta: '2. Características de la historiografía liviana en este pasaje',
+            pista: 'Observa el uso del discurso indirecto, la dramatización escénica y la explicación de costumbres romanas (etiología).',
+            respuesta: '1) <strong>Dramatización narrativa</strong> (preparación de la trampa, la señal durante los juegos, la huida de los padres); 2) <strong>Uso de discursos</strong> (el discurso de Rómulo consolando a las sabinas con argumentos políticos y afectivos); 3) <strong>Explicación etiológica de ritos romanos</strong> (el origen del grito nupcial «¡A Talasio!»).'
+          },
+          {
+            pregunta: '3. ¿Cómo justifica Rómulo el rapto ante las propias sabinas?',
+            pista: 'Lee el discurso final de Rómulo a las doncellas raptadas.',
+            respuesta: 'Culpa a la soberbia de los padres sabinos por haber rechazado matrimonios legítimos y les promete que serán <strong>esposas legítimas con plena ciudadanía</strong>, compartirán todos los bienes y los hijos, y tendrán maridos afectuosos.'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué juegos organizó Rómulo para atraer a los pueblos vecinos?', opciones: ['Los Juegos Olímpicos', 'Los Consualia, en honor de Neptuno Ecuestre', 'Las Saturnales'], correcta: 1, explicacion: 'Rómulo convocó los juegos solemnes Consualia en honor de Neptuno Ecuestre.' },
+          { q: '¿Qué costumbre romana posterior explica Tito Livio en este episodio?', opciones: ['El grito nupcial "¡A Talasio!"', 'El uso de la toga viril', 'El triunfo en el Capitolio'], correcta: 0, explicacion: 'Al llevarse una joven muy hermosa para un tal Talasio, gritaban "¡A Talasio!", origen del grito tradicional en las bodas romanas.' }
+        ]
+      },
+
+      'livio-anibal': {
+        titulo: '5. La guerra más memorable: el juramento de Aníbal',
+        autorObra: 'Tito Livio, Historia de Roma desde su fundación XXI.1-2 (Historiografía · Época de Augusto)',
+        resumen: [
+          'Al iniciar la tercera década de su obra (Libro XXI), Tito Livio anuncia el relato de la Segunda Guerra Púnica como la guerra más memorable jamás librada.',
+          'Explica el odio mutuo entre romanos y cartagineses tras la pérdida de Sicilia y Cerdeña.',
+          'Relata la célebre anécdota de Aníbal niño (con nueve años), obligado por su padre Amílcar ante el altar a jurar que sería enemigo eterno del pueblo romano.'
+        ],
+        palabrasClave: '<strong>Segunda Guerra Púnica (218-201 a. C.):</strong> Conflicto decisivo entre Roma y Cartago. · <strong>Amílcar Barca:</strong> Padre de Aníbal y artífice de la expansión cartaginesa en Hispania.',
+        textoEspanol: '«En este punto de mi obra tengo derecho a decir por adelantado lo que muchos historiadores manifiestan en los inicios del conjunto de la suya: que voy a narrar por escrito la guerra más memorable de cuantas se llevaron jamás a cabo, la que hicieron los cartagineses, capitaneados por Aníbal, contra el pueblo romano... Se cuenta, por otra parte, que Aníbal, cuando tenía nueve años, al pedir a su padre Amílcar, entre carantoñas infantiles, que lo llevase a Hispania, en el momento en que estaba ofreciendo un sacrificio... fue acercado al altar y con la mano puesta sobre la víctima obligado a jurar que tan pronto como pudiera se convertiría en enemigo del pueblo romano.»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el acontecimiento histórico',
+            pista: 'Comienzo de la narración de la Segunda Guerra Púnica en la obra de Tito Livio.',
+            respuesta: 'Pertenece al Libro XXI (caps. 1-2) de <em>Historia de Roma desde su fundación</em> (<em>Ab Urbe condita</em>), de <strong>Tito Livio</strong>. Introduce la <strong>Segunda Guerra Púnica</strong>.'
+          },
+          {
+            pregunta: '2. Rasgos historiográficos presentes en este prólogo interno',
+            pista: 'Fíjate en el tópico del proemio (la magnitud de la guerra), el análisis de las causas y la escena biográfica.',
+            respuesta: '1) <strong>Tópico historiográfico de la grandeza del tema</strong> (al modo de Tucídides o Salustio, declara que narrará la guerra más memorable); 2) <strong>Análisis de causas profundas</strong> (el resentimiento de Amílcar por la pérdida de Sicilia y Cerdeña y el tributo impuesto por Roma); 3) <strong>Escena dramática de gran fuerza visual</strong> (el juramento infantil de Aníbal sobre la víctima del sacrificio).'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué edad tenía Aníbal cuando su padre Amílcar le hizo jurar odio eterno a Roma?', opciones: ['Nueve años', 'Quince años', 'Veinte años'], correcta: 0, explicacion: '«Aníbal, cuando tenía nueve años, al pedir a su padre Amílcar... que lo llevase a Hispania».' },
+          { q: '¿Qué dos islas había perdido Cartago tras la Primera Guerra Púnica, causando el rencor de Amílcar?', opciones: ['Creta y Chipre', 'Sicilia y Cerdeña', 'Córcega y Malta'], correcta: 1, explicacion: 'Amílcar estaba indignado por la entrega de Sicilia y la apropiación romana de Cerdeña.' }
+        ]
+      },
+
+      'tacito-anales': {
+        titulo: '6. Sin ira ni parcialidad: de los reyes a Augusto',
+        autorObra: 'Tácito, Anales I.1-2 (Historiografía · Siglos I-II d. C.)',
+        resumen: [
+          'Tácito resume en unas líneas toda la evolución política de Roma: de los reyes a la República establecida por Lucio Bruto, las dictaduras temporales, las guerras civiles y finalmente el Principado de Augusto.',
+          'Formula su célebre declaración de imparcialidad histórica: escribir «sin encono ni parcialidad» (sine ira et studio).',
+          'Analiza con lucidez cómo Augusto concentró todos los poderes del Estado seduciendo al ejército con premios, al pueblo con trigo y a todos con la paz.'
+        ],
+        palabrasClave: '<strong>Princeps:</strong> Título adoptado por Augusto para encubrir su poder absoluto bajo formas republicanas. · <strong>Sine ira et studio:</strong> «Sin odio ni favoritismo», lema de objetividad histórica.',
+        textoEspanol: '«La ciudad de Roma estuvo al principio bajo el poder de reyes; la libertad y el consulado los estableció Lucio Bruto... el poder de Pompeyo y de Craso pasó pronto a manos de César, y las armas de Lépido y de Antonio a las de Augusto, el cual recibió bajo su imperio, con el nombre de príncipe, el mundo agotado por las discordias civiles... De ahí mi designio de tratar brevemente y sólo de los postreros momentos de Augusto, y luego el principado de Tiberio y lo demás sin encono ni parcialidad, para los que no tengo causas próximas... Tras seducir al ejército con recompensas, al pueblo con repartos de trigo, a todos con las delicias de la paz, se fue elevando paulatinamente...»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y su época',
+            pista: 'El mayor historiador de época imperial (dinastía Antonina, siglos I-II d. C.).',
+            respuesta: 'Es el comienzo de los <strong><em>Anales</em></strong> (<em>Ab excessu divi Augusti</em>, I.1-2), escritos por <strong>Cornelio Tácito</strong> a comienzos del siglo II d. C.'
+          },
+          {
+            pregunta: '2. Características del género y del estilo de Tácito visibles en el texto',
+            pista: 'Observa el formato analístico, la concisión extrema y la mirada crítica hacia el poder.',
+            respuesta: '1) <strong>Historiografía analística</strong> centrada en los emperadores de la dinastía Julio-Claudia; 2) <strong>Declaración programática de objetividad</strong> («sin encono ni parcialidad» / <em>sine ira et studio</em>), criticando a historiadores anteriores deformados por el miedo o el odio; 3) <strong>Estilo denso, conciso y mordaz</strong> (<em>brevitas</em> y <em>variatio</em>) que desvela los mecanismos reales del poder de Augusto.'
+          },
+          {
+            pregunta: '3. ¿Cómo explica Tácito el triunfo político de Augusto y la aceptación del Principado?',
+            pista: 'Fíjate en cómo se ganó a cada grupo social: ejército, pueblo, nobles y provincias.',
+            respuesta: 'Augusto se ganó al <strong>ejército</strong> con recompensas, al <strong>pueblo</strong> con repartos de trigo y a todos con las <strong>delicias de la paz</strong> tras las guerras civiles. Los nobles sobrevivientes prefirieron la seguridad presente y los honores antes que el peligroso pasado republicano, y las provincias desconfiaban de la corrupción del antiguo gobierno senatorial.'
+          }
+        ],
+        quiz: [
+          { q: '¿Qué famosa expresión emplea Tácito para prometer objetividad histórica?', opciones: ['Veni, vidi, vici', 'Sin encono ni parcialidad (sine ira et studio)', 'O tempora! O mores!'], correcta: 1, explicacion: 'Promete narrar los hechos «sin encono ni parcialidad, para los que no tengo causas próximas».' },
+          { q: '¿Con qué medios sedujo Augusto al ejército y al pueblo según Tácito?', opciones: ['Al ejército con recompensas y al pueblo con repartos de trigo', 'Con juegos de gladiadores y templos', 'Con nuevas conquistas en Britania'], correcta: 0, explicacion: '«Tras seducir al ejército con recompensas, al pueblo con repartos de trigo, a todos con las delicias de la paz».' }
+        ]
+      },
+
+      'virgilio-caballo': {
+        titulo: '7. El caballo de Troya y el aviso de Laocoonte',
+        autorObra: 'Virgilio, Eneida II.1-57 (Poesía Épica · Siglo I a. C.)',
+        resumen: [
+          'En el banquete de la reina Dido en Cartago, Eneas inicia el relato retrospectivo (flashback) de la última noche de Troya.',
+          'Los griegos construyen un gigantesco caballo de madera hueco lleno de guerreros escogidos y fingen zarpar escondiéndose en la isla de Ténedos.',
+          'Mientras los troyanos dudan sobre qué hacer con el caballo, baja de la ciudadela el sacerdote Laocoonte advirtiendo contra el engaño griego y clava su lanza en el costado del caballo.'
+        ],
+        palabrasClave: '<strong>Timeo Danaos et dona ferentes:</strong> «Temo a los dánaos incluso ofreciendo presentes». · <strong>Ténedos:</strong> Isla frente a Troya donde se oculta la flota griega.',
+        textoEspanol: '«Todos callaron y en tensión mantenían la mirada; luego el padre Eneas así comenzó desde su alto lecho: "Un dolor, reina, me mandas renovar innombrable... Quebrados por la guerra, por el hado rechazados los jefes de los dánaos al pasar ya tantos años, como una montaña un caballo con arte divina de Palas levantan... Y, mira, el primero de todos seguido de gran compañía baja Laocoonte encendido de lo alto de la fortaleza, y a lo lejos: ¡Qué locura tan grande, pobres ciudadanos!... teucros, no os fiéis del caballo. Sea lo que sea, temo a los dánaos incluso ofreciendo presentes."»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y el marco narrativo',
+            pista: 'Libro II de la epopeya nacional romana; habla el héroe troyano ante Dido.',
+            respuesta: 'Pertenece a la <strong><em>Eneida</em></strong> (Libro II, vv. 1-57), de <strong>Publio Virgilio Marón</strong> (siglo I a. C.). Eneas narra en primera persona a la reina Dido en Cartago la destrucción de Troya.'
+          },
+          {
+            pregunta: '2. Rasgos de la poesía épica visibles en este pasaje',
+            pista: 'Fíjate en el tono solemne, la mención del hado (fatum), los epítetos y el discurso directo.',
+            respuesta: '1) <strong>Estilo elevado y solemne</strong> con epítetos épicos («el padre Eneas», «cruel Ulises», «arte divina de Palas»); 2) <strong>Presencia del destino (<em>fatum</em>)</strong> («si los hados de los dioses y nuestra mente no hubieran estado contra nosotros...»); 3) <strong>Alternancia de narración y discurso directo dramático</strong> (el parlamento de Laocoonte).'
+          },
+          {
+            pregunta: '3. ¿Qué dos posturas surgen entre los troyanos ante el caballo y qué hace Laocoonte?',
+            pista: 'Compara la propuesta de Timetes con la de Capis y la acción de Laocoonte.',
+            respuesta: '<strong>Timetes</strong> propone meter el caballo dentro de las murallas y subirlo a la ciudadela, mientras que <strong>Capis</strong> y los más sensatos aconsejan arrojarlo al mar, quemarlo o perforar su panza. <strong>Laocoonte</strong> advierte del engaño de Ulises y dispara una enorme lanza contra el costado del caballo, haciendo resonar las armas ocultas en su interior.'
+          }
+        ],
+        quiz: [
+          { q: '¿Dónde se escondió realmente la flota griega tras fingir que regresaba a Grecia?', opciones: ['En la isla de Ténedos, frente a Troya', 'En Creta', 'En Ítaca'], correcta: 0, explicacion: '«Enfrente está Ténedos... lanzados aquí en la playa desierta se ocultan».' },
+          { q: '¿Qué célebre advertencia pronuncia Laocoonte ante el caballo?', opciones: ['«Temo a los dánaos incluso ofreciendo presentes»', '«La suerte está echada»', '«Aprovecha el día»'], correcta: 0, explicacion: '«Teucros, no os fiéis del caballo. Sea lo que sea, temo a los dánaos incluso ofreciendo presentes».' }
+        ]
+      },
+
+      'virgilio-laocoonte': {
+        titulo: '8. Laocoonte y las serpientes; el caballo entra en Troya',
+        autorObra: 'Virgilio, Eneida II.199-267 (Poesía Épica · Siglo I a. C.)',
+        resumen: [
+          'Mientras Laocoonte sacrifica un toro a Neptuno, dos monstruosas serpientes marinas emergen desde Ténedos y devoran primero a sus dos hijos y luego estrangulan al propio sacerdote.',
+          'Las serpientes se refugian bajo el escudo de la estatua de Palas (Minerva), lo que lleva a los troyanos a creer erróneamente que Laocoonte fue castigado por herir el caballo sagrado.',
+          'Derriban sus propias murallas para introducir el caballo en medio de cantos festivos; por la noche, Sinón abre el vientre del caballo y los griegos saquean Troya.'
+        ],
+        palabrasClave: '<strong>Prodigio divino:</strong> Las serpientes marinas enviadas por los dioses. · <strong>Casandra:</strong> Profetisa troyana condenada a no ser creída nunca.',
+        textoEspanol: '«Laocoonte, sacado a suertes sacerdote de Neptuno, degollaba en su ara festiva un toro tremendo. Y mira por dónde (me muero al contarlo), dos grandes serpientes se lanzan al mar desde Ténedos por la quieta llanura... primero rodean con su abrazo los pequeños cuerpos de sus dos hijos y a mordiscos devoran sus pobres miembros; se abalanzan después sobre aquel que acudía en su ayuda... Rompemos los muros y de la ciudad abrimos las murallas...»',
+        guia: [
+          {
+            pregunta: '1. Identifica la obra, el autor y su género',
+            pista: 'E
