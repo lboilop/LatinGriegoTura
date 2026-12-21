@@ -351,34 +351,264 @@
     <!-- ===================================================================
          BLOQUE 1: LATÍN II
     ==================================================================== -->
+  <!-- ===================================================================
+         BLOQUE 1: LATÍN II (ORDEN OFICIAL MODELO PAU ANDALUCÍA 2026/2027)
+    ==================================================================== -->
     <div id="seccion-latin">
-      <!-- Subnavegación interna de Latín II -->
+      <!-- Subnavegación interna ordenada según el examen PAU -->
       <div class="subnav-pau">
-        <button id="subbtn-lat-lit" class="btn-subtab activo" onclick="cambiarSubtabLatin('lit')">
-         📚 Literatura Latina (25 textos oficiales PAU 2027)
+        <button id="subbtn-lat-trad" class="btn-subtab activo" onclick="cambiarSubtabLatin('trad')">
+          1️⃣ Apartado A.1 · Traducción (5 ptos)
         </button>
-        <button id="subbtn-lat-trad" class="btn-subtab" onclick="cambiarSubtabLatin('trad')">
-          ✍️ Traducción: Eutropio (Libros I–V) y Antología Poética
+        <button id="subbtn-lat-morf" class="btn-subtab" onclick="cambiarSubtabLatin('morf')">
+          2️⃣ Apartado A.2–A.3 · Morfología y Sintaxis (1 pto)
         </button>
         <button id="subbtn-lat-fon" class="btn-subtab" onclick="cambiarSubtabLatin('fon')">
-          🔤 Evolución Fonética y Léxico
+          3️⃣ Apartado B · Léxico y Evolución Fonética (1,5 ptos)
+        </button>
+        <button id="subbtn-lat-lit" class="btn-subtab" onclick="cambiarSubtabLatin('lit')">
+          4️⃣ Apartado C · Literatura (25 textos) e Historia/Legado (2,5 ptos)
         </button>
       </div>
 
-      <!-- SUBPESTAÑA 1.1: LITERATURA LATINA (TABLA ÍNDICE + FICHA INTERACTIVA) -->
-      <div id="subpanel-lat-lit">
+      <!-- =================================================================
+           SUBPESTAÑA 1: APARTADO A.1 · TRADUCCIÓN (5 PUNTOS)
+      ================================================================== -->
+      <div id="subpanel-lat-trad">
+        <div class="banner-destacado" style="grid-template-columns: 1fr; margin-bottom: 1.5rem;">
+          <div>
+            <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">Apartado A.1 · Traducción de un texto latino (5 puntos)</h3>
+            <p style="font-size: 0.95rem;">
+              En el examen se plantean dos opciones (~30 palabras, con diccionario): <strong>Opción 1 (Prosa):</strong> <em>Breviario de historia romana</em> de <strong>Eutropio (Libros I–V)</strong>; <strong>Opción 2 (Verso):</strong> <strong>Antología Poética oficial</strong> (Virgilio, Catulo, Ovidio, Marcial y Fedro).
+            </p>
+          </div>
+        </div>
+
+        <!-- Modelo Oficial PAU 2026/2027 · Opción 1 (Eutropio IV 6, 1) -->
+        <details class="texto-guiado" open style="border-left: 5px solid var(--azul-oscuro); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">🏛️ Modelo Oficial PAU 2027 (Opción 1) · Eutropio, <em>Breviario</em> IV.6.1</summary>
+          <div style="margin-top: 0.9rem;">
+            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.5rem;"><em>Perseo, hijo del rey Filipo, se rebela contra los romanos.</em></p>
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              <u>Philippo</u>, rege Macedoniae, mortuo, qui et adversum Romanos bellum gesserat et postea Romanis contra Antiochum auxilium <u>tulerat</u>, filius eius Perseus in Macedonia rebellavit, ingentibus copiis ad bellum paratis.
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-modelo-eutropio')">Ver traducción oficial</button>
+            <div id="trad-modelo-eutropio" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Muerto Filipo, rey de Macedonia, que había hecho la guerra contra los romanos y después había prestado auxilio a los romanos contra Antíoco, su hijo Perseo se rebeló en Macedonia, tras haber preparado enormes tropas para la guerra.»
+            </div>
+          </div>
+        </details>
+
+        <!-- Modelo Oficial PAU 2026/2027 · Opción 2 (Marcial I 64) -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">🎭 Modelo Oficial PAU 2027 (Opción 2) · Marcial, <em>Epigramas</em> I.64</summary>
+          <div style="margin-top: 0.9rem;">
+            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.5rem;"><em>Autoalabanza excesiva de Fabula (Fabulla, -ae f., nombre propio).</em></p>
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              Bella es, novimus, et <u>puella</u>, verum est,<br>
+              et dives, quis enim potest <u>negare</u>?<br>
+              Sed cum te nimium, Fabulla, laudas,<br>
+              nec dives neque bella nec puella es.
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-modelo-marcial')">Ver traducción oficial</button>
+            <div id="trad-modelo-marcial" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Eres hermosa, lo sabemos, y joven, es verdad, y rica, pues ¿quién puede negarlo? Pero cuando te alabas demasiado, Fabula, ni eres rica, ni hermosa, ni joven.»
+            </div>
+          </div>
+        </details>
+
+        <!-- Práctica extra: Eutropio I.1-2 -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--azul-oscuro); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">📜 Práctica Extra Prosa · Eutropio, <em>Breviarium</em> I.1-2 (Rómulo funda Roma)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              Romanum imperium, quo neque ab exordio ullum fere minus neque incrementis toto orbe amplius humana potest memoria recordari, a Romulo exordium habet, qui Reae Silviae, Vestalis virginis, filius et, quantum putatus est, Martis cum Remo fratre uno partu editus est. Is cum inter pastores latrocinaretur, decem et octo annos natus urbem exiguam in Palatino monte constituit.
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-eutropio-1')">Ver traducción</button>
+            <div id="trad-eutropio-1" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «El Imperio romano, que la memoria humana apenas puede recordar ninguno más pequeño desde su comienzo ni más extenso en todo el orbe por su crecimiento, tiene su origen en Rómulo, quien, hijo de Rea Silvia, virgen vestal, y, según se creyó, de Marte, fue dado a luz en un mismo parto junto con su hermano Remo. Este, mientras vivía del bandidaje entre pastores, a los dieciocho años fundó una pequeña ciudad en el monte Palatino.»
+            </div>
+          </div>
+        </details>
+
+        <!-- Práctica extra: Virgilio Eneida I.1-7 -->
+        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
+          <summary style="font-weight: 700; font-size: 1.05rem;">⚔️ Práctica Extra Verso · Virgilio, <em>Eneida</em> I.1-7 (Proemio)</summary>
+          <div style="margin-top: 0.9rem;">
+            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
+              Arma virumque cano, Troiae qui primus ab oris<br>
+              Italiam, fato profugus, Laviniaque venit<br>
+              litora, multum ille et terris iactatus et alto<br>
+              vi superum saevae memorem Iunonis ob iram;<br>
+              multa quoque et bello passus, dum conderet urbem,<br>
+              inferretque deos Latio, genus unde Latinum,<br>
+              Albanique patres, atque altae moenia Romae.
+            </div>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-virgilio-1')">Ver traducción</button>
+            <div id="trad-virgilio-1" class="contenido-ayuda contenido-respuesta">
+              <strong>Traducción:</strong> «Canto las armas y al hombre que, prófugo por el destino, llegó el primero desde las costas de Troya a Italia y a las playas lavinias, muy zarandeado tanto por tierra como por mar por la fuerza de los dioses superiores a causa de la rencorosa ira de la cruel Juno; habiendo sufrido también mucho en la guerra, hasta que fundó una ciudad e introdujo sus dioses en el Lacio, de donde procede el linaje latino, los padres albanos y las murallas de la alta Roma.»
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- =================================================================
+           SUBPESTAÑA 2: APARTADO A.2 Y A.3 · MORFOLOGÍA Y SINTAXIS (1 PUNTO)
+      ================================================================== -->
+      <div id="subpanel-lat-morf" style="display: none;">
+        <div class="ficha-texto">
+          <h3 style="color: var(--azul-oscuro); margin-bottom: 0.5rem;">🧩 Apartado A.2 (Morfología · 0,5 ptos) y A.3 (Sintaxis · 0,5 ptos)</h3>
+          <p style="color: var(--texto-suave); margin-bottom: 1.2rem;">
+            En el examen debes responder únicamente sobre el texto elegido en la Pregunta 1: <strong>enunciar y analizar morfológicamente 2 palabras subrayadas</strong> (0,5 ptos) y <strong>analizar sintácticamente un fragmento</strong> sin necesidad de indicaciones morfológicas (0,5 ptos).
+          </p>
+
+          <!-- Bloque A.2: Morfología -->
+          <div class="bloque-pregunta-guia">
+            <h5>A.2 · Análisis Morfológico y Enunciado (Modelo Oficial PAU 2027)</h5>
+            <p style="font-size: 0.93rem; margin-bottom: 0.6rem;">
+              • <strong>Opción 1 (Eutropio):</strong> Analiza morfológicamente y escribe el enunciado de: <u>Philippo</u> y <u>tulerat</u>.<br>
+              • <strong>Opción 2 (Marcial):</strong> Analiza morfológicamente y escribe el enunciado de: <u>puella</u> y <u>negare</u>.
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-morf-pau')">Ver solución oficial de Morfología</button>
+            <div id="sol-morf-pau" class="contenido-ayuda contenido-respuesta">
+              <strong>Opción 1 (Eutropio):</strong><br>
+              • <strong>Philippo:</strong> Sustantivo propio, 2.ª declinación. Enunciado: <em>Philippus, -i</em> (m.). Análisis: Ablativo singular masculino.<br>
+              • <strong>tulerat:</strong> Verbo irregular. Enunciado: <em>fero, fers, ferre, tuli, latum</em>. Análisis: 3.ª persona del singular del pretérito pluscuamperfecto de indicativo activo.<br><br>
+              <strong>Opción 2 (Marcial):</strong><br>
+              • <strong>puella:</strong> Sustantivo, 1.ª declinación. Enunciado: <em>puella, -ae</em> (f.). Análisis: Nominativo singular femenino.<br>
+              • <strong>negare:</strong> Verbo, 1.ª conjugación. Enunciado: <em>nego, -as, -are, -avi, -atum</em>. Análisis: Infinitivo de presente activo.
+            </div>
+          </div>
+
+          <!-- Bloque A.3: Sintaxis -->
+          <div class="bloque-pregunta-guia">
+            <h5>A.3 · Análisis Sintáctico (Modelo Oficial PAU 2027)</h5>
+            <p style="font-size: 0.93rem; margin-bottom: 0.6rem;">
+              • <strong>Opción 1 (Eutropio):</strong> <em>Philippo, rege Macedoniae, mortuo, qui et adversum Romanos bellum gesserat.</em><br>
+              • <strong>Opción 2 (Marcial):</strong> <em>Bella es, novimus, et puella, verum est, et dives.</em>
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-sint-pau')">Ver solución oficial de Sintaxis</button>
+            <div id="sol-sint-pau" class="contenido-ayuda contenido-respuesta">
+              <strong>Opción 1 (Eutropio):</strong><br>
+              • <strong>Philippo, rege Macedoniae, mortuo:</strong> Oración subordinada adverbial de participio absoluto (ablativo absoluto). Sujeto: <em>Philippo</em> (con aposición <em>rege</em>, complementada por el CN <em>Macedoniae</em>); Núcleo verbal (participio): <em>mortuo</em>.<br>
+              • <strong>qui et adversum Romanos bellum gesserat:</strong> Oración subordinada adjetiva / de relativo (antecedente: <em>Philippo</em>). Nexo y Sujeto: <em>qui</em>; Nexo copulativo: <em>et</em>; CC: <em>adversum Romanos</em>; CD: <em>bellum</em>; Núcleo verbal: <em>gesserat</em>.<br><br>
+              <strong>Opción 2 (Marcial):</strong><br>
+              • <strong>Bella es ... et puella ... et dives:</strong> Oración principal copulativa. Sujeto omitido (2.ª pers. sg. <em>tu</em>); Núcleo verbal copulativo: <em>es</em>; Atributo múltiple unido por nexos copulativos (<em>et ... et</em>): <em>Bella</em>, <em>puella</em>, <em>dives</em>.<br>
+              • <strong>novimus:</strong> Oración parentética (inciso). Sujeto omitido (1.ª pers. pl. <em>nos</em>); Núcleo verbal: <em>novimus</em>.<br>
+              • <strong>verum est:</strong> Oración parentética copulativa (inciso). Atributo: <em>verum</em>; Núcleo verbal: <em>est</em>.
+            </div>
+          </div>
+
+          <!-- Práctica extra de Morfología y Sintaxis -->
+          <div class="bloque-pregunta-guia">
+            <h5>Práctica Extra · Eutropio I.1-2 (Cum histórico y construcciones de participio)</h5>
+            <p style="font-size: 0.93rem; margin-bottom: 0.6rem;">
+              Analiza sintácticamente: <em>Is cum inter pastores latrocinaretur, decem et octo annos natus urbem exiguam in Palatino monte constituit.</em>
+            </p>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-sint-extra')">Ver solución sintáctica</button>
+            <div id="sol-sint-extra" class="contenido-ayuda contenido-respuesta">
+              • <strong>Sujeto de la principal:</strong> <em>Is</em>.<br>
+              • <strong>cum inter pastores latrocinaretur:</strong> Oración subordinada adverbial temporal-causal (<em>cum</em> histórico). Nexo: <em>cum</em>; CCL: <em>inter pastores</em>; Núcleo verbal: <em>latrocinaretur</em>.<br>
+              • <strong>decem et octo annos natus:</strong> Construcción de participio concertado con el sujeto <em>Is</em> (Núcleo: <em>natus</em>; CC de extensión temporal: <em>decem et octo annos</em>).<br>
+              • <strong>Predicado principal:</strong> CD: <em>urbem exiguam</em>; CCL: <em>in Palatino monte</em>; Núcleo verbal: <em>constituit</em>.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           SUBPESTAÑA 3: APARTADO B · LÉXICO Y EVOLUCIÓN FONÉTICA (1,5 PUNTOS)
+      ================================================================== -->
+      <div id="subpanel-lat-fon" style="display: none;">
+        <div class="ficha-texto">
+          <h3 style="color: var(--azul-oscuro); margin-bottom: 0.5rem;">🔤 Apartado B · El Léxico Latino y su Evolución (1,5 puntos)</h3>
+          <p style="color: var(--texto-suave); margin-bottom: 1rem;">
+            Se proponen <strong>3 vocablos latinos</strong> de la lista oficial de 30 palabras de la Ponencia PAU 2026/2027. Por cada vocablo (0,5 ptos) debes dar <strong>al menos 1 derivado culto y 1 patrimonial</strong> y explicar los procedimientos fonéticos hasta el término patrimonial.
+          </p>
+
+          <!-- Modelo Oficial PAU 2027 -->
+          <div class="bloque-pregunta-guia" style="border-left: 4px solid var(--dorado);">
+            <h5>Modelo Oficial PAU 2027: <strong>CLAVEM</strong> · <strong>PLORARE</strong> · <strong>TERRAM</strong></h5>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-fon-modelo')">Ver solución oficial modelo PAU</button>
+            <div id="sol-fon-modelo" class="contenido-ayuda contenido-respuesta">
+              • <strong>CLAVEM:</strong><br>
+              &nbsp;&nbsp;- <em>Cultismo:</em> clave, clavícula, cónclave.<br>
+              &nbsp;&nbsp;- <em>Patrimonial:</em> <strong>llave</strong>. Evolución: 1) Apócope (pérdida) de <em>-m</em> final de acusativo. 2) Palatalización del grupo consonántico inicial <em>cl- &gt; ll-</em>. 3) Apócope de la vocal <em>-e</em> final tras consonante.<br><br>
+              • <strong>PLORARE:</strong><br>
+              &nbsp;&nbsp;- <em>Cultismo:</em> implorar, deplorar, deplorable.<br>
+              &nbsp;&nbsp;- <em>Patrimonial:</em> <strong>llorar</strong>. Evolución: 1) Palatalización del grupo consonántico inicial <em>pl- &gt; ll-</em>. 2) Apócope de la vocal <em>-e</em> final de infinitivo tras <em>-r</em>.<br><br>
+              • <strong>TERRAM:</strong><br>
+              &nbsp;&nbsp;- <em>Cultismo:</em> terrestre, territorio, subterráneo, terrícola.<br>
+              &nbsp;&nbsp;- <em>Patrimonial:</em> <strong>tierra</strong>. Evolución: 1) Apócope de <em>-m</em> final de acusativo. 2) Diptongación de la vocal breve tónica <em>ĕ &gt; ie</em>.
+            </div>
+          </div>
+
+          <!-- Listado completo de los 30 vocablos oficiales PAU 2026/2027 -->
+          <h4 style="color: var(--azul-oscuro); margin: 1.2rem 0 0.6rem;">📋 Lista oficial completa de los 30 vocablos PAU 2026/2027</h4>
+          <div style="overflow-x: auto;">
+            <table class="tabla-literatura">
+              <thead>
+                <tr>
+                  <th>Vocablo latino</th>
+                  <th>Cultismo(s)</th>
+                  <th>Patrimonial</th>
+                  <th>Reglas fonéticas clave</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>aperire</strong></td><td>apertura, aperitivo</td><td><strong>abrir</strong></td><td>Síncopa de <em>-e-</em> pretónica, sonorización <em>-p- &gt; -b-</em>, apócope de <em>-e</em> final.</td></tr>
+                <tr><td><strong>audire</strong></td><td>audición, auditorio</td><td><strong>oír</strong></td><td>Monoptongación <em>au &gt; o</em>, pérdida de <em>-d-</em> intervocálica, apócope de <em>-e</em>.</td></tr>
+                <tr><td><strong>auriculam</strong></td><td>auricular</td><td><strong>oreja</strong></td><td>Pérdida de <em>-m</em>, monoptongación <em>au &gt; o</em>, síncopa de <em>-u-</em> postónica, grupo <em>-c'l- &gt; j</em>.</td></tr>
+                <tr><td><strong>capillum</strong></td><td>capilar</td><td><strong>cabello</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, sonorización <em>-p- &gt; -b-</em>, apertura <em>ĭ &gt; e</em>, simplificación <em>-ll- &gt; ll</em>.</td></tr>
+                <tr><td><strong>clamare</strong></td><td>clamar, exclamar</td><td><strong>llamar</strong></td><td>Palatalización grupo inicial <em>cl- &gt; ll-</em>, apócope de <em>-e</em> final.</td></tr>
+                <tr><td><strong>clavem</strong></td><td>clave, clavícula</td><td><strong>llave</strong></td><td>Pérdida de <em>-m</em>, palatalización <em>cl- &gt; ll-</em>, apócope de <em>-e</em> final.</td></tr>
+                <tr><td><strong>delicatum</strong></td><td>delicado (semicult.)</td><td><strong>delgado</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, síncopa de <em>-i-</em> pretónica, sonorización <em>-c- &gt; -g-</em> y <em>-t- &gt; -d-</em>.</td></tr>
+                <tr><td><strong>directum</strong></td><td>directo, dirección</td><td><strong>derecho</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, apertura <em>ĭ &gt; e</em>, palatalización <em>-ct- &gt; -ch-</em>.</td></tr>
+                <tr><td><strong>dominum</strong></td><td>dominio, dominar</td><td><strong>dueño</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, diptongación <em>ŏ &gt; ue</em>, síncopa <em>-i-</em> y palatalización <em>-mn- &gt; ñ</em>.</td></tr>
+                <tr><td><strong>facere</strong></td><td>fácil, factor</td><td><strong>hacer</strong></td><td>Aspiración/pérdida <em>f- &gt; h-</em>, asibilación/evolución <em>-c(e)- &gt; -z- (-c-)</em>, apócope de <em>-e</em> final.</td></tr>
+                <tr><td><strong>filium</strong></td><td>filial, filiación</td><td><strong>hijo</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, <em>f- &gt; h-</em>, palatalización <em>-li- + vocal (yod) &gt; j</em>.</td></tr>
+                <tr><td><strong>flammam</strong></td><td>flamígero, inflamar</td><td><strong>llama</strong></td><td>Pérdida de <em>-m</em>, palatalización grupo inicial <em>fl- &gt; ll-</em>, simplificación geminada <em>-mm- &gt; -m-</em>.</td></tr>
+                <tr><td><strong>focum</strong></td><td>focal, foco</td><td><strong>fuego</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, diptongación <em>ŏ &gt; ue</em>, sonorización <em>-c- &gt; -g-</em>.</td></tr>
+                <tr><td><strong>hospitem</strong></td><td>hospital, inhóspito</td><td><strong>huésped</strong></td><td>Pérdida de <em>-m</em>, pérdida de <em>h-</em> (conservada en grafía), diptongación <em>ŏ &gt; ue</em>, síncopa <em>-i-</em>, sonorización <em>-t- &gt; -d</em> y apócope de <em>-e</em>.</td></tr>
+                <tr><td><strong>legalem</strong></td><td>legal, legalidad</td><td><strong>leal</strong></td><td>Pérdida de <em>-m</em>, pérdida de <em>-g-</em> intervocálica, apócope de <em>-e</em> final.</td></tr>
+                <tr><td><strong>litteram</strong></td><td>literal, literatura</td><td><strong>letra</strong></td><td>Pérdida de <em>-m</em>, simplificación geminada <em>-tt- &gt; -t-</em>, apertura <em>ĭ &gt; e</em>, síncopa de <em>-e-</em> postónica.</td></tr>
+                <tr><td><strong>multum</strong></td><td>multitud, múltiple</td><td><strong>mucho</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, vocalización de <em>l</em> + palatalización <em>-lt- &gt; -ch-</em>.</td></tr>
+                <tr><td><strong>mutare</strong></td><td>mutar, mutación</td><td><strong>mudar</strong></td><td>Sonorización de oclusiva sorda intervocálica <em>-t- &gt; -d-</em>, apócope de <em>-e</em> final.</td></tr>
+                <tr><td><strong>noctem</strong></td><td>nocturno, pernoctar</td><td><strong>noche</strong></td><td>Pérdida de <em>-m</em> final, palatalización del grupo consonántico interior <em>-ct- &gt; -ch-</em>.</td></tr>
+                <tr><td><strong>oculum</strong></td><td>ocular, oculista</td><td><strong>ojo</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, síncopa de <em>-u-</em> postónica, palatalización grupo <em>-c'l- &gt; j</em>.</td></tr>
+                <tr><td><strong>ovum</strong></td><td>óvulo, ovalado</td><td><strong>huevo</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, diptongación <em>ŏ &gt; ue</em> (con prótesis gráfica de <em>h-</em> inicial ante diptongo).</td></tr>
+                <tr><td><strong>petram</strong></td><td>pétreo, petrificar</td><td><strong>piedra</strong></td><td>Pérdida de <em>-m</em>, diptongación <em>ĕ &gt; ie</em>, sonorización <em>-t- &gt; -d-</em> ante líquida <em>r</em>.</td></tr>
+                <tr><td><strong>plenum</strong></td><td>pleno, plenitud</td><td><strong>lleno</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, palatalización grupo inicial <em>pl- &gt; ll-</em>.</td></tr>
+                <tr><td><strong>plorare</strong></td><td>implorar, deplorar</td><td><strong>llorar</strong></td><td>Palatalización grupo inicial <em>pl- &gt; ll-</em>, apócope de <em>-e</em> final.</td></tr>
+                <tr><td><strong>populum</strong></td><td>popular, populacho</td><td><strong>pueblo</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, diptongación <em>ŏ &gt; ue</em>, síncopa de <em>-u-</em> postónica, sonorización <em>-p- &gt; -b-</em>.</td></tr>
+                <tr><td><strong>rotam</strong></td><td>rotación, rotativo</td><td><strong>rueda</strong></td><td>Pérdida de <em>-m</em>, diptongación <em>ŏ &gt; ue</em>, sonorización de sorda intervocálica <em>-t- &gt; -d-</em>.</td></tr>
+                <tr><td><strong>somnum</strong></td><td>somnífero, insomnio</td><td><strong>sueño</strong></td><td>Pérdida de <em>-m</em>, apertura <em>-ŭ &gt; -o</em>, diptongación <em>ŏ &gt; ue</em>, palatalización grupo <em>-mn- &gt; ñ</em>.</td></tr>
+                <tr><td><strong>terram</strong></td><td>terrestre, territorio</td><td><strong>tierra</strong></td><td>Pérdida de <em>-m</em> final, diptongación de la vocal breve tónica <em>ĕ &gt; ie</em>.</td></tr>
+                <tr><td><strong>ventum</strong></td><td>ventilar, ventilador</td><td><strong>viento</strong></td><td>Pérdida de <em>-m</em> final, apertura <em>-ŭ &gt; -o</em>, diptongación de la vocal breve tónica <em>ĕ &gt; ie</em>.</td></tr>
+                <tr><td><strong>vitam</strong></td><td>vital, vitamina</td><td><strong>vida</strong></td><td>Pérdida de <em>-m</em> final, sonorización de oclusiva sorda intervocálica <em>-t- &gt; -d-</em>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================
+           SUBPESTAÑA 4: APARTADO C · LITERATURA (25 TEXTOS) E HISTORIA/LEGADO (2,5 PUNTOS)
+      ================================================================== -->
+      <div id="subpanel-lat-lit" style="display: none;">
         <div id="vista-indice-literatura">
+          <!-- BLOQUE C.1: EDUCACIÓN LITERARIA (2 PUNTOS) -->
           <div class="banner-destacado" style="grid-template-columns: 1fr; margin-bottom: 1.2rem;">
             <div>
-              <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">Selección oficial de lecturas de Literatura Latina (Ponencia PAU 2027)</h3>
+              <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">Apartado C.1 · Educación Literaria (2 puntos · Selección oficial de 25 pasajes)</h3>
               <p style="font-size: 0.95rem;">
-                Haz clic en <strong>«Practicar este texto»</strong> en cualquiera de los 25 pasajes oficiales para abrir su guía de comentario paso a paso (identificación, características del género en el texto, tópicos, cuestiones de contenido), un cuestionario tipo test autocorregible y un espacio para redactar y descargar tu comentario.
+                En la prueba se proponen 2 pasajes traducidos de géneros distintos para elegir 1 y responder a 4 preguntas (género [0,25], autor [0,25], características del género ejemplificadas en el texto [1,00] y contenido/tópicos/personajes [0,50]). Pulsa <strong>«Practicar este texto»</strong> en cualquiera de los 25 pasajes:
               </p>
             </div>
           </div>
 
           <div style="overflow-x: auto;">
-         <table class="tabla-literatura">
+            <table class="tabla-literatura">
               <thead>
                 <tr>
                   <th style="width: 50px;">N.º</th>
@@ -460,7 +690,7 @@
                   <td><button class="btn-practicar" onclick="abrirFichaTexto('lucano-farsalia')">Practicar este texto</button></td>
                 </tr>
 
-                <!-- 3. LÍRICA (11 textos: 7 de Catulo + 3 de Horacio + 2 de Ovidio) -->
+                <!-- 3. LÍRICA (12 textos) -->
                 <tr class="fila-genero"><td colspan="4">3. Poesía Lírica (y Épico-Mitológica de Ovidio)</td></tr>
                 <tr>
                   <td>12</td>
@@ -554,121 +784,45 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+
+          <!-- BLOQUE C.2: HISTORIA, LEGADO Y PATRIMONIO (0,5 PUNTOS · TABLA 5x3) -->
+          <div class="ficha-texto" style="margin-top: 1.5rem;">
+            <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">🏛️ Apartado C.2 · Historia, Legado y Patrimonio (0,5 puntos · Tabla 5×3)</h3>
+            <p style="font-size: 0.93rem; color: var(--texto-suave); margin-bottom: 0.8rem;">
+              En el examen aparece una tabla desordenada de 5 filas y 3 columnas (0,10 ptos por fila) sobre: <em>Historia de Roma, Instituciones y magistraturas, Clases sociales, Mitología clásica y Urbanismo y obras públicas</em>. Practica con el modelo oficial 2027:
+            </p>
+            <table class="tabla-literatura">
+              <thead>
+                <tr>
+                  <th>Personaje o concepto</th>
+                  <th>Categoría (desordenada)</th>
+                  <th>Descripción (desordenada)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Patricio</strong></td><td>Obras públicas y urbanismo</td><td>Mensajero de los dioses, dios del comercio, de los caminos y los viajeros.</td></tr>
+                <tr><td><strong>Aníbal</strong></td><td>Mitología clásica</td><td>Edificio del Foro donde se reunía el Senado.</td></tr>
+                <tr><td><strong>Curia</strong></td><td>Instituciones y magistraturas</td><td>Magistrados de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.</td></tr>
+                <tr><td><strong>Cónsules</strong></td><td>Historia época republicana</td><td>Miembro de la aristocracia, descendiente de las familias fundadoras de Roma.</td></tr>
+                <tr><td><strong>Mercurio</strong></td><td>Clases sociales</td><td>General cartaginés famoso por cruzar los Alpes con elefantes y humillar a Roma en batallas como Cannas.</td></tr>
+              </tbody>
+            </table>
+            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-tabla-c2')">Ver tabla ordenada correctamente (Solución oficial)</button>
+            <div id="sol-tabla-c2" class="contenido-ayuda contenido-respuesta">
+              • <strong>Patricio</strong> | <em>Clases sociales</em> | Miembro de la aristocracia, descendiente de las familias fundadoras de Roma.<br>
+              • <strong>Aníbal</strong> | <em>Historia época republicana</em> | General cartaginés famoso por cruzar los Alpes con elefantes y humillar a Roma en batallas como Cannas.<br>
+              • <strong>Curia</strong> | <em>Obras públicas y urbanismo</em> | Edificio del Foro donde se reunía el Senado.<br>
+              • <strong>Cónsules</strong> | <em>Instituciones y magistraturas</em> | Magistrados de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.<br>
+              • <strong>Mercurio</strong> | <em>Mitología clásica</em> | Mensajero de los dioses, dios del comercio, de los caminos y los viajeros.
             </div>
+          </div>
         </div>
 
         <!-- CONTENEDOR DINÁMICO DE FICHA DE TEXTO SELECCIONADO -->
         <div id="vista-detalle-literatura" style="display: none;">
-<button onclick="volverAlIndice()" class="btn-practicar" style="margin-bottom: 1rem;">← Volver al índice de los 25 textos</button>
+          <button onclick="volverAlIndice()" class="btn-practicar" style="margin-bottom: 1rem;">← Volver al índice de los 25 textos y Apartado C</button>
           <div id="contenido-ficha-dinamica" class="ficha-texto"></div>
-        </div>
-      </div>
-
-      <!-- SUBPESTAÑA 1.2: TRADUCCIÓN (EUTROPIO I-V Y ANTOLOGÍA POÉTICA) -->
-      <div id="subpanel-lat-trad" style="display: none;">
-        <div class="banner-destacado" style="grid-template-columns: 1fr; margin-bottom: 1.5rem;">
-          <div>
-            <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">Textos de Traducción PAU Andalucía: Eutropio (Libros I–V) y Antología Poética</h3>
-            <p style="font-size: 0.95rem;">
-              En la prueba de Latín II el alumnado elige entre un texto en prosa de <strong>Eutropio (<em>Breviarium ab Urbe condita</em>, libros I–V)</strong> o un pasaje de la <strong>Antología Poética oficial</strong> (Virgilio, Catulo, Ovidio, Marcial y Fedro). Practica aquí con pasajes reales:
-            </p>
-          </div>
-        </div>
-
-        <!-- Práctica 1: Eutropio -->
-        <details class="texto-guiado" open style="border-left: 5px solid var(--azul-oscuro); margin-bottom: 1rem;">
-          <summary style="font-weight: 700; font-size: 1.05rem;">📜 Prosa · Eutropio, <em>Breviarium</em> I.1-2 (Fundación de Roma por Rómulo)</summary>
-          <div style="margin-top: 0.9rem;">
-            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
-              Romanum imperium, quo neque ab exordio ullum fere minus neque incrementis toto orbe amplius humana potest memoria recordari, a Romulo exordium habet, qui Reae Silviae, Vestalis virginis, filius et, quantum putatus est, Martis cum Remo fratre uno partu editus est. Is cum inter pastores latrocinaretur, decem et octo annos natus urbem exiguam in Palatino monte constituit.
-            </div>
-            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.6rem;">
-              <strong>Cuestiones morfosintácticas tipo PAU:</strong> 1) Analiza sintácticamente: <em>«a Romulo exordium habet»</em> y <em>«cum inter pastores latrocinaretur»</em>. 2) Indica el caso, número y función de <em>urbem exiguam</em>.
-            </p>
-            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-eutropio-1')">Ver traducción y solución sintáctica</button>
-            <div id="trad-eutropio-1" class="contenido-ayuda contenido-respuesta">
-              <strong>Traducción:</strong> «El Imperio romano, que la memoria humana apenas puede recordar ninguno más pequeño desde su comienzo ni más extenso en todo el orbe por su crecimiento, tiene su origen en Rómulo, quien, hijo de Rea Silvia, virgen vestal, y, según se creyó, de Marte, fue dado a luz en un mismo parto junto con su hermano Remo. Este, mientras vivía del bandidaje entre pastores, a los dieciocho años fundó una pequeña ciudad en el monte Palatino.»<br>
-              <strong>Solución sintáctica:</strong> <em>cum ... latrocinaretur</em>: oración subordinada adverbial temporal-causal (cum histórico + subjuntivo imperfecto). <em>urbem exiguam</em>: acusativo singular femenino, Complemento Directo de <em>constituit</em>.
-            </div>
-          </div>
-        </details>
-
-        <!-- Práctica 2: Virgilio Eneida I.1-7 -->
-        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
-          <summary style="font-weight: 700; font-size: 1.05rem;">⚔️ Antología Poética · Virgilio, <em>Eneida</em> I.1-7 (Proemio)</summary>
-          <div style="margin-top: 0.9rem;">
-            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
-              Arma virumque cano, Troiae qui primus ab oris<br>
-              Italiam, fato profugus, Laviniaque venit<br>
-              litora, multum ille et terris iactatus et alto<br>
-              vi superum saevae memorem Iunonis ob iram;<br>
-              multa quoque et bello passus, dum conderet urbem,<br>
-              inferretque deos Latio, genus unde Latinum,<br>
-              Albanique patres, atque altae moenia Romae.
-            </div>
-            <p style="font-size: 0.9rem; color: var(--texto-suave); margin-bottom: 0.6rem;">
-              <strong>Cuestiones tipo PAU:</strong> 1) Escande los dos primeros versos (hexámetros dactílicos). 2) Identifica el caso y función de <em>Arma virumque</em> y <em>saevae memorem Iunonis ob iram</em>.
-            </p>
-            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-virgilio-1')">Ver traducción y análisis</button>
-            <div id="trad-virgilio-1" class="contenido-ayuda contenido-respuesta">
-              <strong>Traducción:</strong> «Canto las armas y al hombre que, prófugo por el destino, llegó el primero desde las costas de Troya a Italia y a las playas lavinias, muy zarandeado tanto por tierra como por mar por la fuerza de los dioses superiores a causa de la rencorosa ira de la cruel Juno; habiendo sufrido también mucho en la guerra, hasta que fundó una ciudad e introdujo sus dioses en el Lacio, de donde procede el linaje latino, los padres albanos y las murallas de la alta Roma.»
-            </div>
-          </div>
-        </details>
-
-        <!-- Práctica 3: Catulo 5 -->
-        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
-          <summary style="font-weight: 700; font-size: 1.05rem;">💘 Antología Poética · Catulo, <em>Poesías</em> 5 (<em>Vivamus, mea Lesbia</em>)</summary>
-          <div style="margin-top: 0.9rem;">
-            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
-              Vivamus, mea Lesbia, atque amemus,<br>
-              rumoresque senum severiorum<br>
-              omnes unius aestimemus assis!<br>
-              Soles occidere et redire possunt:<br>
-              nobis, cum semel occidit brevis lux,<br>
-              nox est perpetua una dormienda.
-            </div>
-            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-catulo-5')">Ver traducción y notas gramaticales</button>
-            <div id="trad-catulo-5" class="contenido-ayuda contenido-respuesta">
-              <strong>Traducción:</strong> «Vivamos, Lesbia mía, y amemos, y todas las habladurías de los viejos demasiado severos valorémoslas en un solo as. Los soles pueden ponerse y volver a salir: nosotros, una vez que se apaga nuestra breve luz, tenemos que dormir una única noche eterna.»<br>
-              <strong>Notas:</strong> <em>Vivamus, amemus, aestimemus</em>: subjuntivos exhortativos. <em>unius ... assis</em>: genitivo de precio/estima. <em>nox est perpetua una dormienda</em>: conjugación perifrástica pasiva (gerundivo + <em>sum</em>) con dativo agente (<em>nobis</em>).
-            </div>
-          </div>
-        </details>
-
-        <!-- Práctica 4: Marcial y Fedro -->
-        <details class="texto-guiado" style="border-left: 5px solid var(--dorado); margin-bottom: 1rem;">
-          <summary style="font-weight: 700; font-size: 1.05rem;">🦊 Antología Poética · Marcial (<em>Epigramas</em> I.10) y Fedro (<em>Fábulas</em> I.4)</summary>
-          <div style="margin-top: 0.9rem;">
-            <div class="caja-texto-fuente" style="font-family: Georgia, serif; font-style: italic;">
-              <strong>Marcial I.10:</strong><br>
-              Petit Gemellus nuptias Maronillae / et cupit et instat et precatur et donat. / Adeone pulchra est? Immo foedius nil est. / Quid ergo in illa petitur et placet? Tussit.<br><br>
-              <strong>Fedro I.4:</strong><br>
-              Amittit merito proprium qui alienum adpetit. / Canis, per fluvium carnem cum ferret, natans / lympharum in speculo vidit simulacrum suum...
-            </div>
-            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('trad-marcial-fedro')">Ver traducción</button>
-            <div id="trad-marcial-fedro" class="contenido-ayuda contenido-respuesta">
-              <strong>Marcial I.10:</strong> «Gemelo pide en matrimonio a Maronila, y la desea e insiste y suplica y le hace regalos. ¿Tan hermosa es? Al contrario, no hay nada más feo. ¿Qué es entonces lo que en ella se busca y gusta? Que tose.»<br>
-              <strong>Fedro I.4:</strong> «Pierde con razón lo suyo quien codicia lo ajeno. Un perro, mientras llevaba nadando un trozo de carne a través de un río, vio su propio reflejo en el espejo de las aguas...»
-            </div>
-          </div>
-        </details>
-      </div>
-
-      <!-- SUBPESTAÑA 1.3: EVOLUCIÓN FONÉTICA Y LÉXICO -->
-      <div id="subpanel-lat-fon" style="display: none;">
-        <div class="ficha-texto">
-          <h3 style="color: var(--azul-oscuro); margin-bottom: 0.6rem;">🔤 Ejercicios de Evolución Fonética y Léxico Patrimonial / Cultismos</h3>
-          <p style="margin-bottom: 1rem;">Practica la evolución del latín al castellano enunciando los cambios fonéticos paso a paso:</p>
-          <div class="bloque-pregunta-guia">
-            <h5>1. Evoluciona al castellano y explica los cambios: <strong>PORTAM &gt; puerta</strong> / <strong>NOCTEM &gt; noche</strong> / <strong>FILIUM &gt; hijo</strong></h5>
-            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-fonetica-1')">Ver explicación fonética modelo PAU</button>
-            <div id="sol-fonetica-1" class="contenido-ayuda contenido-respuesta">
-              • <strong>PORTAM &gt; puerta:</strong> 1) Pérdida de <em>-m</em> final en acusativo. 2) Diptongación de la vocal breve tónica <em>ŏ &gt; ue</em>.<br>
-              • <strong>NOCTEM &gt; noche:</strong> 1) Pérdida de <em>-m</em> final. 2) Palatalización del grupo consonántico interior <em>-ct- &gt; -ch-</em>.<br>
-              • <strong>FILIUM &gt; hijo:</strong> 1) Pérdida de <em>-m</em> final y apertura de <em>-ŭ &gt; -o</em>. 2) Aspiración y pérdida de <em>f-</em> inicial latina (<em>f- &gt; h-</em>). 3) Palatalización del grupo <em>-li- + vocal (yod) &gt; j</em>.
-            </div>
-          </div>
         </div>
       </div>
     </div>
