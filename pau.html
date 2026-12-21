@@ -786,38 +786,41 @@
             </table>
           </div>
 
-          <!-- BLOQUE C.2: HISTORIA, LEGADO Y PATRIMONIO (0,5 PUNTOS · TABLA 5x3) -->
-          <div class="ficha-texto" style="margin-top: 1.5rem;">
-            <h3 style="color: var(--azul-oscuro); margin-bottom: 0.4rem;">🏛️ Apartado C.2 · Historia, Legado y Patrimonio (0,5 puntos · Tabla 5×3)</h3>
-            <p style="font-size: 0.93rem; color: var(--texto-suave); margin-bottom: 0.8rem;">
-              En el examen aparece una tabla desordenada de 5 filas y 3 columnas (0,10 ptos por fila) sobre: <em>Historia de Roma, Instituciones y magistraturas, Clases sociales, Mitología clásica y Urbanismo y obras públicas</em>. Practica con el modelo oficial 2027:
-            </p>
-            <table class="tabla-literatura">
-              <thead>
-                <tr>
-                  <th>Personaje o concepto</th>
-                  <th>Categoría (desordenada)</th>
-                  <th>Descripción (desordenada)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr><td><strong>Patricio</strong></td><td>Obras públicas y urbanismo</td><td>Mensajero de los dioses, dios del comercio, de los caminos y los viajeros.</td></tr>
-                <tr><td><strong>Aníbal</strong></td><td>Mitología clásica</td><td>Edificio del Foro donde se reunía el Senado.</td></tr>
-                <tr><td><strong>Curia</strong></td><td>Instituciones y magistraturas</td><td>Magistrados de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.</td></tr>
-                <tr><td><strong>Cónsules</strong></td><td>Historia época republicana</td><td>Miembro de la aristocracia, descendiente de las familias fundadoras de Roma.</td></tr>
-                <tr><td><strong>Mercurio</strong></td><td>Clases sociales</td><td>General cartaginés famoso por cruzar los Alpes con elefantes y humillar a Roma en batallas como Cannas.</td></tr>
-              </tbody>
-            </table>
-            <button class="btn-ayuda btn-respuesta" onclick="toggleAyuda('sol-tabla-c2')">Ver tabla ordenada correctamente (Solución oficial)</button>
-            <div id="sol-tabla-c2" class="contenido-ayuda contenido-respuesta">
-              • <strong>Patricio</strong> | <em>Clases sociales</em> | Miembro de la aristocracia, descendiente de las familias fundadoras de Roma.<br>
-              • <strong>Aníbal</strong> | <em>Historia época republicana</em> | General cartaginés famoso por cruzar los Alpes con elefantes y humillar a Roma en batallas como Cannas.<br>
-              • <strong>Curia</strong> | <em>Obras públicas y urbanismo</em> | Edificio del Foro donde se reunía el Senado.<br>
-              • <strong>Cónsules</strong> | <em>Instituciones y magistraturas</em> | Magistrados de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.<br>
-              • <strong>Mercurio</strong> | <em>Mitología clásica</em> | Mensajero de los dioses, dios del comercio, de los caminos y los viajeros.
+         <!-- BLOQUE C.2: HISTORIA, LEGADO Y PATRIMONIO (0,5 PUNTOS · 40 TABLAS OFICIALES) -->
+          <div class="ficha-texto" style="margin-top: 1.5rem; border-top: 4px solid var(--azul-oscuro);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 0.8rem;">
+              <div>
+                <h3 style="color: var(--azul-oscuro); margin-bottom: 0.3rem;">🏛️ Apartado C.2 · Historia, Legado y Patrimonio (0,5 puntos · 40 Tablas Oficiales)</h3>
+                <p style="font-size: 0.93rem; color: var(--texto-suave);">
+                  Selecciona una de las 40 propuestas oficiales o genera una aleatoria. Empareja cada <strong>personaje o concepto</strong> con su <strong>categoría</strong> y su <strong>descripción</strong> (0,10 ptos por fila correcta):
+                </p>
+              </div>
+              <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+                <select id="selector-tabla-c2" onchange="cargarTablaC2(parseInt(this.value))" style="padding: 0.5rem 0.75rem; border-radius: 8px; border: 1px solid var(--borde); font-weight: 600;"></select>
+                <button class="btn-practicar" onclick="cargarTablaC2Aleatoria()">🎲 Tabla aleatoria</button>
+              </div>
             </div>
+
+            <div style="overflow-x: auto;">
+              <table class="tabla-literatura">
+                <thead>
+                  <tr>
+                    <th style="width: 190px;">Personaje o concepto</th>
+                    <th style="width: 220px;">Categoría</th>
+                    <th>Características, hechos o descripción</th>
+                  </tr>
+                </thead>
+                <tbody id="cuerpo-tabla-c2"></tbody>
+              </table>
+            </div>
+
+            <div style="display: flex; gap: 0.8rem; align-items: center; flex-wrap: wrap; margin-top: 0.8rem;">
+              <button class="btn-practicar" onclick="corregirTablaC2()">✅ Corregir tabla (0,50 ptos)</button>
+              <button class="btn-ayuda btn-pista" onclick="mostrarSolucionTablaC2()">👁️ Ver solución ordenada</button>
+              <span id="resultado-tabla-c2" style="font-weight: 700; font-size: 0.95rem;"></span>
+            </div>
+            <div id="solucion-tabla-c2" class="contenido-ayuda contenido-respuesta" style="margin-top: 0.9rem;"></div>
           </div>
-        </div>
 
         <!-- CONTENEDOR DINÁMICO DE FICHA DE TEXTO SELECCIONADO -->
         <div id="vista-detalle-literatura" style="display: none;">
@@ -949,6 +952,424 @@
       document.getElementById('vista-detalle-literatura').style.display = 'none';
       document.getElementById('vista-indice-literatura').style.display = 'block';
     }
+    
+    // =========================================================
+    // 4. GENERADOR INTERACTIVO APARTADO C.2 (40 TABLAS OFICIALES)
+    // =========================================================
+    const tablasC2 = [
+      // Tabla 1
+      [
+        { c: 'Senado', cat: 'Instituciones y magistraturas', d: 'Consejo de aristócratas que dirigía las finanzas y la política exterior.' },
+        { c: 'Foro', cat: 'Obras públicas y urbanismo', d: 'Plaza principal de la ciudad donde se concentraba la vida política, comercial, judicial y religiosa.' },
+        { c: 'Remo', cat: 'Historia antigua Roma', d: 'Hijo de la vestal Rea Silvia y del dios Marte. Con su hermano Rómulo fue uno de los dos fundadores de Roma.' },
+        { c: 'Lares', cat: 'Mitología clásica', d: 'Dioses protectores del hogar, de la familia, de los campos y de las fronteras.' },
+        { c: 'Patricio', cat: 'Clases sociales', d: 'Miembro de la aristocracia, descendiente de las familias fundadoras de Roma; esta élite poseía y controlaba las tierras, el poder político y el religioso.' }
+      ],
+      // Tabla 2
+      [
+        { c: 'Comicios', cat: 'Instituciones y magistraturas', d: 'Asambleas ciudadanas encargadas de votar leyes y elegir cargos.' },
+        { c: 'Penates', cat: 'Mitología clásica', d: 'Dioses originalmente protectores de las provisiones del hogar.' },
+        { c: 'Rómulo', cat: 'Historia antigua Roma', d: 'Hijo de la vestal Rea Silvia y del dios Marte. Con su hermano Remo, fue fundador de la ciudad de Roma. Primer rey de Roma.' },
+        { c: 'Anfiteatro', cat: 'Obras públicas y urbanismo', d: 'Edificio de planta elíptica y amplio graderío destinado a espectáculos como luchas de gladiadores y fieras.' },
+        { c: 'Plebeyo', cat: 'Clases sociales', d: 'Ciudadano libre que no pertenecía a la nobleza patricia y solía dedicarse a la agricultura, la artesanía y el comercio. Inicialmente no tenía derechos políticos.' }
+      ],
+      // Tabla 3
+      [
+        { c: 'Saturno', cat: 'Mitología clásica', d: 'Dios del cielo y del tiempo. Se le representa con el reloj de arena y la hoz.' },
+        { c: 'Cónsul', cat: 'Instituciones y magistraturas', d: 'Magistrado de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.' },
+        { c: 'Numa Pompilio', cat: 'Historia antigua Roma', d: 'Segundo rey legendario de Roma, conocido por su religiosidad. Sucedió a Rómulo.' },
+        { c: 'Manumisión', cat: 'Clases sociales', d: 'Acto jurídico mediante el cual un amo liberaba a un esclavo convirtiéndolo en liberto, hombre libre que mantenía obligaciones con su antiguo amo.' },
+        { c: 'Basílica', cat: 'Obras públicas y urbanismo', d: 'Edificio rectangular situado en el foro destinado a la administración de justicia y a los intercambios comerciales.' }
+      ],
+      // Tabla 4
+      [
+        { c: 'Manes', cat: 'Mitología clásica', d: 'Almas de los muertos de la familia. Se las veneraba para que no atormentaran a los vivos.' },
+        { c: 'Anco Marcio', cat: 'Historia antigua Roma', d: 'Cuarto rey legendario de Roma, de origen sabino. Apenas incrementó el territorio de Roma, pero construyó el puerto romano de Ostia.' },
+        { c: 'Teatro', cat: 'Obras públicas y urbanismo', d: 'Edificio semicircular destinado a representaciones dramáticas —comedias y tragedias—, dotado de graderío (cavea), orchestra y escenario.' },
+        { c: 'Equites', cat: 'Clases sociales', d: 'Originariamente se trataba de ciudadanos adinerados que podían costearse un caballo y constituían una unidad militar. Con el tiempo llegaron a formar una poderosa clase social dedicada al comercio y las finanzas.' },
+        { c: 'Cursus honorum', cat: 'Instituciones y magistraturas', d: 'Nombre que recibía la carrera política; establecía la jerarquía por la que se regían las magistraturas romanas.' }
+      ],
+      // Tabla 5
+      [
+        { c: 'Júpiter', cat: 'Mitología clásica', d: 'Dios del cielo y divinidad suprema. Se le representa con el rayo, el águila y el cetro.' },
+        { c: 'Domus', cat: 'Obras públicas y urbanismo', d: 'Vivienda unifamiliar urbana orientada hacia el interior (uno o dos patios) y habitada por familias acomodadas.' },
+        { c: 'Cliente', cat: 'Clases sociales', d: 'Ciudadano libre que se ponía bajo la protección de un patricio a cambio de apoyo político y económico; debía lealtad y servicios a su protector.' },
+        { c: 'Cuestor', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de la administración, la recaudación de impuestos y la gestión del tesoro público.' },
+        { c: 'Junio Bruto', cat: 'Historia antigua Roma', d: 'Noble romano que organizó un motín del pueblo contra el rey Tarquinio el Soberbio, lo que supuso el final de la Monarquía.' }
+      ],
+      // Tabla 6
+      [
+        { c: 'Liberto', cat: 'Clases sociales', d: 'Antiguo esclavo que había comprado su libertad o había sido manumitido por su amo. Pasaba a ser una persona libre, pero con limitaciones legales y derechos restringidos.' },
+        { c: 'Sabinas', cat: 'Historia antigua Roma', d: 'Hijas y hermanas de unos pobladores vecinos a Roma. Los romanos las raptaron para hacerlas sus esposas.' },
+        { c: 'Plutón', cat: 'Mitología clásica', d: 'Dios del Inframundo. Se le representa con el Can Cérbero.' },
+        { c: 'Edil', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de supervisar los mercados, el abastecimiento de la ciudad, el mantenimiento de las calles y la organización de espectáculos públicos.' },
+        { c: 'Villa', cat: 'Obras públicas y urbanismo', d: 'Residencia rural que combinaba una zona de vivienda, parecida a la domus, con otra de explotación agrícola y ganadera.' }
+      ],
+      // Tabla 7
+      [
+        { c: 'Lucrecia', cat: 'Historia antigua Roma', d: 'Noble y virtuosa dama romana. Tras ser ultrajada por Sexto, hijo del rey Tarquinio el Soberbio, se suicidó. El escándalo llevó a la expulsión de este rey.' },
+        { c: 'Pretor', cat: 'Instituciones y magistraturas', d: 'Magistrado que administraba la justicia; tenía poder de mando (imperium) y, por tanto, podía liderar ejércitos y gobernar territorios.' },
+        { c: 'Juno', cat: 'Mitología clásica', d: 'Diosa protectora del matrimonio. Se la representa con el pavo real y la diadema.' },
+        { c: 'Curia', cat: 'Obras públicas y urbanismo', d: 'Edificio público que servía de lugar de reunión para el Senado en Roma o para los miembros de la asamblea local en las colonias.' },
+        { c: 'Esclavo', cat: 'Clases sociales', d: 'Persona que carecía de libertad y derechos; era propiedad de su amo. Realizaba todo tipo de tareas y su trabajo fue primordial en el desarrollo económico de Roma.' }
+      ],
+      // Tabla 8
+      [
+        { c: 'Servio Tulio', cat: 'Historia antigua Roma', d: 'Sexto rey legendario de Roma. Se le atribuye la creación del censo y de los comicios centuriados, así como las primeras murallas de la ciudad.' },
+        { c: 'Taberna', cat: 'Obras públicas y urbanismo', d: 'Local comercial o tienda abierta a la calle, frecuentemente situada en los bajos de las viviendas o en los pórticos del foro.' },
+        { c: 'Neptuno', cat: 'Mitología clásica', d: 'Dios del mar, de las aguas y de los terremotos. Se le representa con un tridente y el caballo.' },
+        { c: 'Proletario', cat: 'Clases sociales', d: 'Persona perteneciente al estrato más bajo de los ciudadanos libres; no poseía tierras ni riquezas; su única contribución al Estado eran sus hijos (prole), que servían como soldados en las legiones.' },
+        { c: 'Censor', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de la realización y revisión del censo, de la supervisión de las costumbres públicas y de la administración de las finanzas del estado.' }
+      ],
+      // Tabla 9
+      [
+        { c: 'Tulio Hostilio', cat: 'Historia antigua Roma', d: 'Tercer rey legendario de Roma, conocido por su belicosidad para ampliar el territorio de Roma.' },
+        { c: 'Tribuno de la plebe', cat: 'Instituciones y magistraturas', d: 'Magistrado creado exclusivamente para defender los derechos de los plebeyos frente a los patricios; tenía el poder de vetar leyes.' },
+        { c: 'Ceres', cat: 'Mitología clásica', d: 'Diosa de la agricultura. Se la representa con las espigas de trigo y una hoz.' },
+        { c: 'Circo', cat: 'Obras públicas y urbanismo', d: 'Edificio alargado con una barrera central (spina) destinado a espectáculos de carreras de carros tirados por caballos.' },
+        { c: 'Manumisión', cat: 'Clases sociales', d: 'Acto jurídico mediante el cual un amo liberaba a un esclavo convirtiéndolo en liberto, hombre libre que mantenía obligaciones con su antiguo amo.' }
+      ],
+      // Tabla 10
+      [
+        { c: 'Dictador', cat: 'Instituciones y magistraturas', d: 'Magistrado al que se confería poder absoluto en momentos de extrema gravedad durante un período máximo de seis meses.' },
+        { c: 'Insula', cat: 'Obras públicas y urbanismo', d: 'Bloque de pisos de varias plantas, construido con materiales sencillos, donde residían las clases populares urbanas.' },
+        { c: 'Tarquinio el Antiguo', cat: 'Historia antigua Roma', d: 'Quinto rey legendario de Roma y el primero de dinastía etrusca. Se le atribuye la construcción de la cloaca máxima de Roma, actualmente en funcionamiento.' },
+        { c: 'Ciudadanía romana', cat: 'Clases sociales', d: 'Posición social privilegiada que otorgaba determinados derechos como votar, ocupar cargos públicos o tener propiedades.' },
+        { c: 'Vesta', cat: 'Mitología clásica', d: 'Diosa del fuego del hogar. Se la representa con una antorcha y un asno.' }
+      ],
+      // Tabla 11
+      [
+        { c: 'Tarquinio el Soberbio', cat: 'Historia antigua Roma', d: 'Séptimo y último rey legendario de Roma. Su hijo Sexto ultrajó a la noble dama Lucrecia, lo que supuso el fin de la Monarquía.' },
+        { c: 'Esclavo', cat: 'Clases sociales', d: 'Persona que carecía de libertad y derechos; era propiedad de su amo. Realizaba todo tipo de tareas y su trabajo fue primordial en el desarrollo económico de Roma.' },
+        { c: 'Optimates', cat: 'Instituciones y magistraturas', d: 'Facción política aristocrática más conservadora entre los senadores, cuyo objetivo principal era mantener el poder político y económico del Senado.' },
+        { c: 'Venus', cat: 'Mitología clásica', d: 'Diosa del amor y de la belleza femenina. Se la representa con la concha y la manzana.' },
+        { c: 'Impluvio', cat: 'Obras públicas y urbanismo', d: 'Pequeño estanque rectangular situado en el centro del atrio, con una función decorativa y destinado también a almacenar el agua de lluvia.' }
+      ],
+      // Tabla 12
+      [
+        { c: 'Vulcano', cat: 'Mitología clásica', d: 'Dios del fuego y los metales. Se le representa con el martillo, las tenazas y el yunque.' },
+        { c: 'Macellum', cat: 'Obras públicas y urbanismo', d: 'Mercado público cubierto, situado generalmente cerca del foro y especializado en la venta de productos frescos.' },
+        { c: 'Aníbal', cat: 'Historia antigua Roma', d: 'General cartaginés que participó en la segunda guerra púnica. Tras cruzar los Alpes, obtuvo importantes victorias sobre los romanos, aunque fue derrotado finalmente en la batalla de Zama.' },
+        { c: 'Ciudadanía romana', cat: 'Clases sociales', d: 'Posición social privilegiada que otorgaba determinados derechos como votar, ocupar cargos públicos o tener propiedades.' },
+        { c: 'Populares', cat: 'Instituciones y magistraturas', d: 'Facción política de los senadores reformistas, que se apoyó en la plebe para llegar al poder.' }
+      ],
+      // Tabla 13
+      [
+        { c: 'Catón el Viejo', cat: 'Historia antigua Roma', d: 'Noble romano conocido por su posición conservadora. Como enemigo acérrimo de Cartago, acababa todos sus discursos con: "Y, por cierto, considero que Cartago debe ser destruida".' },
+        { c: 'Manumisión', cat: 'Clases sociales', d: 'Acto jurídico mediante el cual un amo liberaba a un esclavo convirtiéndolo en liberto, hombre libre que mantenía obligaciones con su antiguo amo.' },
+        { c: 'Apolo', cat: 'Mitología clásica', d: 'Dios de la belleza masculina, la música y la poesía. Se le representa con el laurel y la lira.' },
+        { c: 'Senado', cat: 'Instituciones y magistraturas', d: 'Consejo de aristócratas que dirigía las finanzas públicas y la política exterior.' },
+        { c: 'Termas', cat: 'Obras públicas y urbanismo', d: 'Edificio destinado a albergar los baños públicos que funcionaba como centro de higiene, ocio y relaciones sociales.' }
+      ],
+      // Tabla 14
+      [
+        { c: 'Yugurta', cat: 'Historia antigua Roma', d: 'Rey de Numidia contra el que los romanos lucharon a finales del siglo II a. C.' },
+        { c: 'Comicios', cat: 'Instituciones y magistraturas', d: 'Asambleas ciudadanas encargadas de votar leyes y elegir cargos.' },
+        { c: 'Minerva', cat: 'Mitología clásica', d: 'Diosa de la sabiduría. Se la representa con una lanza, un escudo y el olivo.' },
+        { c: 'Proletario', cat: 'Clases sociales', d: 'Persona perteneciente al estrato más bajo de los ciudadanos libres; no poseía tierras ni riquezas; su única contribución al Estado eran sus hijos (prole), que servían como soldados en las legiones.' },
+        { c: 'Cloaca', cat: 'Obras públicas y urbanismo', d: 'Galería subterránea destinada a la evacuación de las aguas residuales y pluviales de la ciudad, como la alcantarilla de una ciudad actual.' }
+      ],
+      // Tabla 15
+      [
+        { c: 'Cónsul', cat: 'Instituciones y magistraturas', d: 'Magistrado de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.' },
+        { c: 'Sila', cat: 'Historia antigua Roma', d: 'General romano, perteneciente al partido aristocrático (optimates). Después de luchar contra Mitridates, rey del Ponto, se enfrentó a Mario en una guerra civil y estableció en Roma una dictadura sangrienta.' },
+        { c: 'Letrinas', cat: 'Obras públicas y urbanismo', d: 'Baño o retretes públicos dotados de un sistema de agua corriente para la evacuación de residuos.' },
+        { c: 'Cliente', cat: 'Clases sociales', d: 'Ciudadano libre que se ponía bajo la protección de un patricio a cambio de apoyo político y económico; debía lealtad y servicios a su protector.' },
+        { c: 'Marte', cat: 'Mitología clásica', d: 'Dios de la guerra. Se le representa con un casco, las armas, un escudo o un gallo.' }
+      ],
+      // Tabla 16
+      [
+        { c: 'Mercurio', cat: 'Mitología clásica', d: 'Dios mensajero de los dioses. Se le representa con un sombrero, unas sandalias aladas y el caduceo.' },
+        { c: 'Cursus honorum', cat: 'Instituciones y magistraturas', d: 'Nombre que recibía la carrera política; establecía la jerarquía por la que se regían las magistraturas romanas.' },
+        { c: 'Pompeyo', cat: 'Historia antigua Roma', d: 'Noble cónsul romano, llamado El Grande. Derrotó a los piratas y a Mitridates, rey del Ponto. Con Craso y con Julio César, acordó el Primer Triunvirato. Luchó contra Julio César en la guerra civil.' },
+        { c: 'Liberto', cat: 'Clases sociales', d: 'Antiguo esclavo que había comprado su libertad o había sido manumitido por su amo. Pasaba a ser una persona libre, pero con limitaciones legales y derechos restringidos.' },
+        { c: 'Mosaico', cat: 'Obras públicas y urbanismo', d: 'Pavimento decorativo de una habitación elaborado con teselas de piedra o vidrio, que formaban figuras y escenas de gran belleza.' }
+      ],
+      // Tabla 17
+      [
+        { c: 'Equites', cat: 'Clases sociales', d: 'Originariamente se trataba de ciudadanos adinerados que podían costearse un caballo y constituían una unidad militar. Con el tiempo llegaron a formar una poderosa clase social dedicada al comercio y las finanzas.' },
+        { c: 'Cicerón', cat: 'Historia antigua Roma', d: 'Orador y cónsul romano. Aplastó la conjuración de Catilina, pero fue asesinado en las proscripciones decretadas por el Segundo Triunvirato.' },
+        { c: 'Baco', cat: 'Mitología clásica', d: 'Dios del vino y del desenfreno. Se le representa con uvas, una corona de yedra o de vid y el tirso.' },
+        { c: 'Cuestor', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de la administración, la recaudación de impuestos y la gestión del tesoro público.' },
+        { c: 'Atrio', cat: 'Obras públicas y urbanismo', d: 'Patio central y abierto de la casa romana en torno al cual se distribuían las principales habitaciones y solía tener en su parte central un pequeño estanque o impluvio.' }
+      ],
+      // Tabla 18
+      [
+        { c: 'Octavio', cat: 'Historia antigua Roma', d: 'Sobrino-nieto de Julio César. Formó parte del Segundo Triunvirato, con Marco Antonio y Lépido. Derrotó a las tropas de Marco Antonio en la batalla naval de Accio y fue nombrado primer emperador, con el título de Augusto.' },
+        { c: 'Edil', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de supervisar los mercados, el abastecimiento de la ciudad, el mantenimiento de las calles y la organización de espectáculos públicos.' },
+        { c: 'Culina', cat: 'Obras públicas y urbanismo', d: 'Estancia de la casa romana utilizada como cocina; solía estar más apartada que las habitaciones principales.' },
+        { c: 'Prosérpina', cat: 'Mitología clásica', d: 'Hija de Ceres y esposa de Plutón. Simboliza la muerte y la renovación de la naturaleza.' },
+        { c: 'Plebeyo', cat: 'Clases sociales', d: 'Ciudadano libre que no pertenecía a la nobleza patricia y solía dedicarse a la agricultura, la artesanía y el comercio. Inicialmente no tenía derechos políticos.' }
+      ],
+      // Tabla 19
+      [
+        { c: 'Catilina', cat: 'Historia antigua Roma', d: 'Noble romano que tramó una conjuración o golpe de estado, pero fue descubierto y derrotado por el cónsul Cicerón.' },
+        { c: 'Patricio', cat: 'Clases sociales', d: 'Miembro de la aristocracia, descendiente de las familias fundadoras de Roma; esta élite poseía y controlaba las tierras, el poder político y el religioso.' },
+        { c: 'Pretor', cat: 'Instituciones y magistraturas', d: 'Magistrado que administraba la justicia; tenía poder de mando (imperium) y, por tanto, podía liderar ejércitos y gobernar territorios.' },
+        { c: 'Cupido', cat: 'Mitología clásica', d: 'Dios del deseo amoroso. Se le representa como un muchacho con alas, arco y flechas.' },
+        { c: 'Larario', cat: 'Obras públicas y urbanismo', d: 'Pequeño altar doméstico, a menudo ubicado en un rincón del atrio, destinado a rendir culto a los dioses protectores del hogar.' }
+      ],
+      // Tabla 20
+      [
+        { c: 'Censor', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de la realización y revisión del censo, de la supervisión de las costumbres públicas y de la administración de las finanzas del estado.' },
+        { c: 'Triclinio', cat: 'Obras públicas y urbanismo', d: 'Comedor de la casa romana provisto de tres lechos, dispuestos en forma de U, donde los comensales se recostaban para celebrar banquetes.' },
+        { c: 'Marco Antonio', cat: 'Historia antigua Roma', d: 'Partidario de Julio César. Formó parte del Segundo Triunvirato, con Lépido y con Octavio. Fue derrotado por Octavio en la batalla de Accio.' },
+        { c: 'Fauno', cat: 'Mitología clásica', d: 'Divinidad campestre de naturaleza doble: mitad hombre, mitad cabra. Se le representaba con cuernos y pezuñas. Le estaba consagrado el pino y el olivo salvaje.' },
+        { c: 'Ciudadanía romana', cat: 'Clases sociales', d: 'Posición social privilegiada que otorgaba determinados derechos como votar, ocupar cargos públicos o tener propiedades.' }
+      ],
+      // Tabla 21
+      [
+        { c: 'Julio César', cat: 'Historia antigua Roma', d: 'Noble, cónsul y general romano. Conquistó la Galia. Formó parte del Primer Triunvirato, con Pompeyo y Craso. Derrotó a Pompeyo en la guerra civil. Quiso declararse dictador perpetuo y murió asesinado.' },
+        { c: 'Tribuno de la plebe', cat: 'Instituciones y magistraturas', d: 'Magistrado creado exclusivamente para defender los derechos de los plebeyos frente a los patricios; tenía el poder de vetar leyes.' },
+        { c: 'Diana', cat: 'Mitología clásica', d: 'Diosa de la caza y los bosques. Se la representa como cazadora y acompañada de una cierva.' },
+        { c: 'Patricio', cat: 'Clases sociales', d: 'Miembro de la aristocracia, descendiente de las familias fundadoras de Roma; esta élite poseía y controlaba las tierras, el poder político y el religioso.' },
+        { c: 'Cubículo', cat: 'Obras públicas y urbanismo', d: 'Habitación de la casa romana utilizada principalmente como dormitorio.' }
+      ],
+      // Tabla 22
+      [
+        { c: 'Mario', cat: 'Historia antigua Roma', d: 'Noble cónsul romano, perteneciente al partido de los populares. Dirigió la guerra contra Yugurta, rey de Numidia, y lo venció. Más tarde se enfrentó con Sila en una guerra civil.' },
+        { c: 'Dictador', cat: 'Instituciones y magistraturas', d: 'Magistrado al que se confería poder absoluto en momentos de extrema gravedad durante un período máximo de seis meses.' },
+        { c: 'Silvano', cat: 'Mitología clásica', d: 'Divinidad que preside los bosques. Se distingue con dificultad de Fauno. Es representado como un anciano, pero dotado de la fuerza de un joven.' },
+        { c: 'Plebeyo', cat: 'Clases sociales', d: 'Ciudadano libre que no pertenecía a la nobleza patricia y solía dedicarse a la agricultura, la artesanía y el comercio. Inicialmente no tenía derechos políticos.' },
+        { c: 'Peristilo', cat: 'Obras públicas y urbanismo', d: 'Patio interior de la casa romana, abierto y ajardinado, rodeado por una galería de columnas de influencia griega.' }
+      ],
+      // Tabla 23
+      [
+        { c: 'Europa', cat: 'Mitología clásica', d: 'Princesa fenicia de la que Júpiter se enamoró y a la que raptó, transformándose en un toro.' },
+        { c: 'Espártaco', cat: 'Historia antigua Roma', d: 'Gladiador de origen tracio. Lideró una sublevación de gladiadores y esclavos contra el estado romano, y fue derrotado por Craso y por Pompeyo.' },
+        { c: 'Tablino', cat: 'Obras públicas y urbanismo', d: 'Habitación de la casa romana destinada a despacho o estudio del pater familias.' },
+        { c: 'Equites', cat: 'Clases sociales', d: 'Originariamente se trataba de ciudadanos adinerados que podían costearse un caballo y constituían una unidad militar. Con el tiempo llegaron a formar una poderosa clase social dedicada al comercio y las finanzas.' },
+        { c: 'Optimates', cat: 'Instituciones y magistraturas', d: 'Facción política aristocrática más conservadora entre los senadores, cuyo objetivo principal era mantener el poder político y económico del Senado.' }
+      ],
+      // Tabla 24
+      [
+        { c: 'Sertorio', cat: 'Historia antigua Roma', d: 'En su origen, oficial de Mario. Se enfrentó a Sila y pretendió establecer en Hispania un territorio independiente de Roma.' },
+        { c: 'Alcmena', cat: 'Mitología clásica', d: 'Esposa de Anfitrión. De ella se enamoró Júpiter, transformándose en su marido, el propio Anfitrión.' },
+        { c: 'Cliente', cat: 'Clases sociales', d: 'Ciudadano libre que se ponía bajo la protección de un patricio a cambio de apoyo político y económico; debía lealtad y servicios a su protector.' },
+        { c: 'Populares', cat: 'Instituciones y magistraturas', d: 'Facción política de los senadores reformistas, que se apoyó en la plebe para llegar al poder.' },
+        { c: 'Acueducto', cat: 'Obras públicas y urbanismo', d: 'Obra de ingeniería hidráulica construida para canalizar y transportar agua potable desde los manantiales hasta las ciudades.' }
+      ],
+      // Tabla 25
+      [
+        { c: 'Teodosio', cat: 'Historia antigua Roma', d: 'Emperador romano de finales del siglo IV d. C. que, con el edicto de Tesalónica, estableció el cristianismo como religión oficial del Imperio Romano.' },
+        { c: 'Dánae', cat: 'Mitología clásica', d: 'Hija del rey de Argos; de ella se enamoró Júpiter, transformándose en lluvia de oro.' },
+        { c: 'Cónsul', cat: 'Instituciones y magistraturas', d: 'Magistrado de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.' },
+        { c: 'Liberto', cat: 'Clases sociales', d: 'Antiguo esclavo que había comprado su libertad o había sido manumitido por su amo. Pasaba a ser una persona libre, pero con limitaciones legales y derechos restringidos.' },
+        { c: 'Arco de triunfo', cat: 'Obras públicas y urbanismo', d: 'Monumento conmemorativo de grandes dimensiones que se erigía para celebrar las victorias militares de un general o emperador.' }
+      ],
+      // Tabla 26
+      [
+        { c: 'Tribuno de la plebe', cat: 'Instituciones y magistraturas', d: 'Magistrado creado exclusivamente para defender los derechos de los plebeyos frente a los patricios; tenía el poder de vetar leyes.' },
+        { c: 'Amílcar Barca', cat: 'Historia antigua Roma', d: 'General cartaginés que participó en la primera guerra púnica. Fue derrotado por los romanos en la batalla de las Islas Egates.' },
+        { c: 'Esclavo', cat: 'Clases sociales', d: 'Persona que carecía de libertad y derechos; era propiedad de su amo. Realizaba todo tipo de tareas y su trabajo fue primordial en el desarrollo económico de Roma.' },
+        { c: 'Penates', cat: 'Mitología clásica', d: 'Dioses originalmente protectores de las provisiones del hogar.' },
+        { c: 'Templo', cat: 'Obras públicas y urbanismo', d: 'Edificio religioso consagrado a una divinidad, alzado sobre un podio y destinado a albergar la estatua del dios o la diosa.' }
+      ],
+      // Tabla 27
+      [
+        { c: 'Dafne', cat: 'Mitología clásica', d: 'Ninfa de la que se enamoró el dios Apolo y resultó transformada en laurel.' },
+        { c: 'Ara', cat: 'Obras públicas y urbanismo', d: 'Altar ubicado junto a un templo donde se celebraban determinados ritos religiosos, como sacrificios y libaciones.' },
+        { c: 'Publio Cornelio Escipión el Africano', cat: 'Historia antigua Roma', d: 'Noble y general romano. Actuó en la segunda guerra púnica, principalmente en Hispania, y derrotó a Aníbal en la batalla de Zama.' },
+        { c: 'Manumisión', cat: 'Clases sociales', d: 'Acto jurídico mediante el cual un amo liberaba a un esclavo convirtiéndolo en liberto, hombre libre que mantenía obligaciones con su antiguo amo.' },
+        { c: 'Cursus honorum', cat: 'Instituciones y magistraturas', d: 'Nombre que recibía la carrera política; establecía la jerarquía por la que se regían las magistraturas romanas.' }
+      ],
+      // Tabla 28
+      [
+        { c: 'Pirro', cat: 'Historia antigua Roma', d: 'Rey del reino helenístico del Epiro. Se enfrentó a Roma en apoyo de los tarentinos.' },
+        { c: 'Proletario', cat: 'Clases sociales', d: 'Persona perteneciente al estrato más bajo de los ciudadanos libres; no poseía tierras ni riquezas; su única contribución al Estado eran sus hijos (prole), que servían como soldados en las legiones.' },
+        { c: 'Ganimedes', cat: 'Mitología clásica', d: 'Noble joven troyano del que se enamoró Júpiter, quien lo raptó para llevarlo al Olimpo.' },
+        { c: 'Cardo', cat: 'Obras públicas y urbanismo', d: 'Calle de una ciudad romana orientada de norte a sur.' },
+        { c: 'Optimates', cat: 'Instituciones y magistraturas', d: 'Facción política aristocrática más conservadora entre los senadores, cuyo objetivo principal era mantener el poder político y económico del Senado.' }
+      ],
+      // Tabla 29
+      [
+        { c: 'Eneas', cat: 'Mitología clásica', d: 'Héroe troyano que, tras viajar por el Mediterráneo, se estableció en el Lacio por designio divino.' },
+        { c: 'Rómulo Augústulo', cat: 'Historia antigua Roma', d: 'Se le considera el último emperador del Imperio Romano de Occidente. Fue depuesto por el rey godo Odoacro en el año 476 d. C.' },
+        { c: 'Manumisión', cat: 'Clases sociales', d: 'Acto jurídico mediante el cual un amo liberaba a un esclavo convirtiéndolo en liberto, hombre libre que mantenía obligaciones con su antiguo amo.' },
+        { c: 'Senado', cat: 'Instituciones y magistraturas', d: 'Consejo de aristócratas que dirigía las finanzas y la política exterior.' },
+        { c: 'Decumano', cat: 'Obras públicas y urbanismo', d: 'Calle de una ciudad romana orientada de este a oeste.' }
+      ],
+      // Tabla 30
+      [
+        { c: 'Calzada (via)', cat: 'Obras públicas y urbanismo', d: 'Carretera construida para conectar las ciudades del imperio y facilitar el desplazamiento del ejército y el transporte de personas y mercancías.' },
+        { c: 'Tiberio Graco', cat: 'Historia antigua Roma', d: 'El mayor de dos hermanos. Fue tribuno de la plebe, defendió una reforma agraria y fue asesinado por las fuerzas conservadoras.' },
+        { c: 'Hércules', cat: 'Mitología clásica', d: 'Héroe que llevó a cabo los doce trabajos con los que logró la fama e inmortalidad.' },
+        { c: 'Equites', cat: 'Clases sociales', d: 'Originariamente se trataba de ciudadanos adinerados que podían costearse un caballo y constituían una unidad militar. Con el tiempo llegaron a formar una poderosa clase social dedicada al comercio y las finanzas.' },
+        { c: 'Pretor', cat: 'Instituciones y magistraturas', d: 'Magistrado que administraba la justicia; tenía poder de mando (imperium) y, por tanto, podía liderar ejércitos y gobernar territorios.' }
+      ],
+      // Tabla 31
+      [
+        { c: 'Dido', cat: 'Mitología clásica', d: 'Reina de Cartago que se enamoró de Eneas. Al ser abandonada por este, se suicidó.' },
+        { c: 'Marco Aurelio', cat: 'Historia antigua Roma', d: 'Emperador romano del 161 al 180 d. C., perteneciente a la dinastía antonina. Conocido también como filósofo estoico.' },
+        { c: 'Populares', cat: 'Instituciones y magistraturas', d: 'Facción política de los senadores reformistas, que se apoyó en la plebe para llegar al poder.' },
+        { c: 'Macellum', cat: 'Obras públicas y urbanismo', d: 'Mercado público cubierto, situado generalmente cerca del foro y especializado en la venta de productos frescos.' },
+        { c: 'Patricio', cat: 'Clases sociales', d: 'Miembro de la aristocracia, descendiente de las familias fundadoras de Roma; esta élite poseía y controlaba las tierras, el poder político y el religioso.' }
+      ],
+      // Tabla 32
+      [
+        { c: 'Gayo Graco', cat: 'Historia antigua Roma', d: 'El más joven de dos hermanos. Fue tribuno de la plebe, pretendió continuar la labor de su hermano mayor y fue también asesinado.' },
+        { c: 'Neptuno', cat: 'Mitología clásica', d: 'Dios del mar, de las aguas y de los terremotos. Se le representa con un tridente y el caballo.' },
+        { c: 'Plebeyo', cat: 'Clases sociales', d: 'Ciudadano libre que no pertenecía a la nobleza patricia y solía dedicarse a la agricultura, la artesanía y el comercio. Inicialmente no tenía derechos políticos.' },
+        { c: 'Cuestor', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de la administración, la recaudación de impuestos y la gestión del tesoro público.' },
+        { c: 'Acueducto', cat: 'Obras públicas y urbanismo', d: 'Obra de ingeniería hidráulica construida para canalizar y transportar agua potable desde los manantiales hasta las ciudades.' }
+      ],
+      // Tabla 33
+      [
+        { c: 'Censor', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de la realización y revisión del censo, de la supervisión de las costumbres públicas y de la administración de las finanzas del estado.' },
+        { c: 'Augusto', cat: 'Historia antigua Roma', d: 'Título honorífico que el Senado concedió a Octavio en el año 27 a. C. como primer emperador de Roma.' },
+        { c: 'Venus', cat: 'Mitología clásica', d: 'Diosa del amor y de la belleza femenina. Se la representa con la concha y la manzana.' },
+        { c: 'Anfiteatro', cat: 'Obras públicas y urbanismo', d: 'Edificio de planta elíptica y amplio graderío destinado a espectáculos como luchas de gladiadores y fieras.' },
+        { c: 'Cliente', cat: 'Clases sociales', d: 'Ciudadano libre que se ponía bajo la protección de un patricio a cambio de apoyo político y económico; debía lealtad y servicios a su protector.' }
+      ],
+      // Tabla 34
+      [
+        { c: 'Dictador', cat: 'Instituciones y magistraturas', d: 'Magistrado al que se confería poder absoluto en momentos de extrema gravedad durante un período máximo de seis meses.' },
+        { c: 'Vespasiano', cat: 'Historia antigua Roma', d: 'Emperador romano, el primero de los tres emperadores de la dinastía Flavia. Ordenó la construcción del Coliseo.' },
+        { c: 'Júpiter', cat: 'Mitología clásica', d: 'Dios del cielo y divinidad suprema. Se le representa con el rayo, el águila y el cetro.' },
+        { c: 'Atrio', cat: 'Obras públicas y urbanismo', d: 'Patio central y abierto de la casa romana en torno al cual se distribuían las principales habitaciones y solía tener en su parte central un pequeño estanque o impluvio.' },
+        { c: 'Proletario', cat: 'Clases sociales', d: 'Persona perteneciente al estrato más bajo de los ciudadanos libres; no poseía tierras ni riquezas; su única contribución al Estado eran sus hijos (prole), que servían como soldados en las legiones.' }
+      ],
+      // Tabla 35
+      [
+        { c: 'Apolo', cat: 'Mitología clásica', d: 'Dios de la belleza masculina, la música y la poesía. Se le representa con el laurel y la lira.' },
+        { c: 'Constantino', cat: 'Historia antigua Roma', d: 'Emperador romano, llamado El Grande, de principios del siglo IV d. C. Decretó la libertad de culto con el edicto de Milán.' },
+        { c: 'Mosaico', cat: 'Obras públicas y urbanismo', d: 'Pavimento decorativo de una habitación elaborado con teselas de piedra o vidrio, que formaban figuras y escenas de gran belleza.' },
+        { c: 'Edil', cat: 'Instituciones y magistraturas', d: 'Magistrado encargado de supervisar los mercados, el abastecimiento de la ciudad, el mantenimiento de las calles y la organización de espectáculos públicos.' },
+        { c: 'Ciudadanía romana', cat: 'Clases sociales', d: 'Posición social privilegiada que otorgaba determinados derechos como votar, ocupar cargos públicos o tener propiedades.' }
+      ],
+      // Tabla 36
+      [
+        { c: 'Esclavo', cat: 'Clases sociales', d: 'Persona que carecía de libertad y derechos; era propiedad de su amo. Realizaba todo tipo de tareas y su trabajo fue primordial en el desarrollo económico de Roma.' },
+        { c: 'Claudio', cat: 'Historia antigua Roma', d: 'Emperador romano, cuarto de la dinastía julio-claudia. Fue también historiador.' },
+        { c: 'Mercurio', cat: 'Mitología clásica', d: 'Dios mensajero de los dioses. Se le representa con un sombrero, unas sandalias aladas y el caduceo.' },
+        { c: 'Impluvio', cat: 'Obras públicas y urbanismo', d: 'Pequeño estanque rectangular situado en el centro del atrio, con una función decorativa y destinado también a almacenar el agua de lluvia.' },
+        { c: 'Senado', cat: 'Instituciones y magistraturas', d: 'Consejo de aristócratas que dirigía las finanzas públicas y la política exterior.' }
+      ],
+      // Tabla 37
+      [
+        { c: 'Nerón', cat: 'Historia antigua Roma', d: 'Emperador romano, el último de la dinastía julio-claudia. Se le atribuye la responsabilidad del incendio de Roma.' },
+        { c: 'Cónsul', cat: 'Instituciones y magistraturas', d: 'Magistrado de mayor rango durante la República; se elegían dos anualmente para evitar la concentración de poder en una sola persona.' },
+        { c: 'Liberto', cat: 'Clases sociales', d: 'Antiguo esclavo que había comprado su libertad o había sido manumitido por su amo. Pasaba a ser una persona libre, pero con limitaciones legales y derechos restringidos.' },
+        { c: 'Diana', cat: 'Mitología clásica', d: 'Diosa de la caza y los bosques. Se la representa como cazadora y acompañada de una cierva.' },
+        { c: 'Termas', cat: 'Obras públicas y urbanismo', d: 'Edificio destinado a albergar los baños públicos que funcionaba como centro de higiene, ocio y relaciones sociales.' }
+      ],
+      // Tabla 38
+      [
+        { c: 'Adriano', cat: 'Historia antigua Roma', d: 'Emperador romano, sucesor de Trajano, perteneciente a la dinastía antonina. De origen hispano, gobernó en el siglo II d. C. y favoreció la ampliación de Itálica, su ciudad natal.' },
+        { c: 'Tribuno de la plebe', cat: 'Instituciones y magistraturas', d: 'Magistrado creado exclusivamente para defender los derechos de los plebeyos frente a los patricios; tenía el poder de vetar leyes.' },
+        { c: 'Esclavo', cat: 'Clases sociales', d: 'Persona que carecía de libertad y derechos; era propiedad de su amo. Fue primordial en el desarrollo económico de Roma.' },
+        { c: 'Arco de triunfo', cat: 'Obras públicas y urbanismo', d: 'Monumento conmemorativo de grandes dimensiones que se erigía para celebrar las victorias militares de un general o emperador.' },
+        { c: 'Ceres', cat: 'Mitología clásica', d: 'Diosa de la agricultura. Se la representa con las espigas de trigo y una hoz.' }
+      ],
+      // Tabla 39
+      [
+        { c: 'Tiberio', cat: 'Historia antigua Roma', d: 'Emperador romano, sucesor de Augusto, perteneciente a la dinastía julio-claudia. Durante su mandato murió Jesús de Nazaret.' },
+        { c: 'Baco', cat: 'Mitología clásica', d: 'Dios del vino y del desenfreno. Se le representa con uvas, una corona de yedra o de vid y el tirso.' },
+        { c: 'Patricio', cat: 'Clases sociales', d: 'Miembro de la aristocracia, descendiente de las familias fundadoras de Roma; esta élite poseía y controlaba las tierras, el poder político y el religioso.' },
+        { c: 'Cursus honorum', cat: 'Instituciones y magistraturas', d: 'Nombre que recibía la carrera política; establecía la jerarquía por la que se regían las magistraturas romanas.' },
+        { c: 'Cloaca', cat: 'Obras públicas y urbanismo', d: 'Galería subterránea destinada a la evacuación de las aguas residuales y pluviales de la ciudad, como la alcantarilla de una ciudad actual.' }
+      ],
+      // Tabla 40
+      [
+        { c: 'Trajano', cat: 'Historia antigua Roma', d: 'Primer emperador romano de origen hispano, originario de Itálica, perteneciente a la dinastía antonina. Fue emperador a principios del siglo II d. C.' },
+        { c: 'Dictador', cat: 'Instituciones y magistraturas', d: 'Magistrado al que se confería poder absoluto en momentos de extrema gravedad durante un período máximo de seis meses.' },
+        { c: 'Apolo', cat: 'Mitología clásica', d: 'Dios de la belleza masculina, la música y la poesía. Se le representa con el laurel y la lira.' },
+        { c: 'Curia', cat: 'Obras públicas y urbanismo', d: 'Edificio público que servía de lugar de reunión para el Senado en Roma o para los miembros de la asamblea local en las colonias.' },
+        { c: 'Equites', cat: 'Clases sociales', d: 'Originariamente se trataba de ciudadanos adinerados que podían costearse un caballo y constituían una unidad militar. Con el tiempo llegaron a formar una poderosa clase social dedicada al comercio y las finanzas.' }
+      ]
+    ];
+
+    let indiceTablaC2Actual = 0;
+
+    function inicializarSelectorC2() {
+      const sel = document.getElementById('selector-tabla-c2');
+      if (!sel) return;
+      sel.innerHTML = tablasC2.map((t, i) =>
+        `<option value="${i}">Propuesta ${i + 1} (${t.map(x => x.c).join(', ')})</option>`
+      ).join('');
+      cargarTablaC2(0);
+    }
+
+    function cargarTablaC2(idx) {
+      indiceTablaC2Actual = idx;
+      const sel = document.getElementById('selector-tabla-c2');
+      if (sel) sel.value = idx;
+
+      const tabla = tablasC2[idx];
+      const categorias = [
+        'Historia antigua Roma',
+        'Instituciones y magistraturas',
+        'Clases sociales',
+        'Mitología clásica',
+        'Obras públicas y urbanismo'
+      ];
+      // Desordenar descripciones
+      const descripcionesDesordenadas = [...tabla.map(r => r.d)].sort(() => Math.random() - 0.5);
+
+      const tbody = document.getElementById('cuerpo-tabla-c2');
+      tbody.innerHTML = tabla.map((fila, rIdx) => `
+        <tr id="fila-c2-${rIdx}">
+          <td><strong>${fila.c}</strong></td>
+          <td>
+            <select id="cat-c2-${rIdx}" style="width: 100%; padding: 0.45rem; border-radius: 6px; border: 1px solid var(--borde);">
+              <option value="">-- Elige categoría --</option>
+              ${categorias.map(cat => `<option value="${cat}">${cat}</option>`).join('')}
+            </select>
+          </td>
+          <td>
+            <select id="desc-c2-${rIdx}" style="width: 100%; padding: 0.45rem; border-radius: 6px; border: 1px solid var(--borde);">
+              <option value="">-- Elige descripción --</option>
+              ${descripcionesDesordenadas.map(d => `<option value="${d.replace(/"/g, '&quot;')}">${d}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+
+      document.getElementById('resultado-tabla-c2').textContent = '';
+      document.getElementById('solucion-tabla-c2').style.display = 'none';
+    }
+
+    function cargarTablaC2Aleatoria() {
+      const aleatoria = Math.floor(Math.random() * tablasC2.length);
+      cargarTablaC2(aleatoria);
+    }
+
+    function corregirTablaC2() {
+      const tabla = tablasC2[indiceTablaC2Actual];
+      let aciertos = 0;
+
+      tabla.forEach((fila, rIdx) => {
+        const catSel = document.getElementById(`cat-c2-${rIdx}`).value;
+        const descSel = document.getElementById(`desc-c2-${rIdx}`).value;
+        const tr = document.getElementById(`fila-c2-${rIdx}`);
+
+        if (catSel === fila.cat && descSel === fila.d) {
+          aciertos++;
+          tr.style.backgroundColor = '#dcfce7';
+        } else {
+          tr.style.backgroundColor = '#fee2e2';
+        }
+      });
+
+      const nota = (aciertos * 0.10).toFixed(2);
+      document.getElementById('resultado-tabla-c2').innerHTML =
+        `Resultado: <span style="color: ${aciertos === 5 ? '#15803d' : '#143a5c'};">${aciertos} / 5 filas correctas (${nota} / 0,50 puntos)</span>`;
+    }
+
+    function mostrarSolucionTablaC2() {
+      const solDiv = document.getElementById('solucion-tabla-c2');
+      if (solDiv.style.display === 'block') {
+        solDiv.style.display = 'none';
+        return;
+      }
+      const tabla = tablasC2[indiceTablaC2Actual];
+      solDiv.innerHTML = `<strong>Solución correcta (Propuesta ${indiceTablaC2Actual + 1}):</strong><br><br>` +
+        tabla.map(f => `• <strong>${f.c}</strong> | <em>${f.cat}</em> | ${f.d}`).join('<br>');
+      solDiv.style.display = 'block';
+    }
+
+    // Inicializar al cargar la página
+    document.addEventListener('DOMContentLoaded', inicializarSelectorC2);
   </script>
 </body>
 </html>
